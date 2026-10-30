@@ -14,9 +14,12 @@ That discrepancy is preserved as-is, not merged away - see EXPERIMENTS.md.
 
 import time
 import random
-import requests
+import os
+import warnings
+from copy import deepcopy
 
 from sentinelhub import SentinelHubStatistical
+from sentinelhub.exceptions import SHRateLimitWarning
 
 DEFAULT_BAND_NAMES = [
     "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B8A", "B11", "B12"
@@ -78,13 +81,42 @@ def make_request(geom, config, evalscript, time_range, aggregation_interval, dat
     )
 
 
+def _credential_pool(config):
+    """Use the current pair plus up to three optional .env credential pairs."""
+    primary = (os.environ.get("CDSE_CLIENT_ID"), os.environ.get("CDSE_CLIENT_SECRET"))
+    current = (config.sh_client_id, config.sh_client_secret)
+    pairs = [primary if all(primary) else current]
+    for number in range(2, 5):
+        pair = (os.environ.get(f"CDSE_CLIENT_ID_{number}"),
+                os.environ.get(f"CDSE_CLIENT_SECRET_{number}"))
+        if any(pair) and not all(pair):
+            raise ValueError(f"Both CDSE_CLIENT_ID_{number} and CDSE_CLIENT_SECRET_{number} are required")
+        if all(pair) and pair not in pairs:
+            pairs.append(pair)
+    if current not in pairs:
+        pairs = [current] + pairs
+    return pairs[:4]
+
+
 def request_with_retry(row_id, geom, config, evalscript, time_range, aggregation_interval,
                         data_collection, refresh_config_fn, max_retries=12, maxcc=0.3):
+    """Rotate configured credentials on HTTP 429, backing off after a full cycle.
+
+    The returned config retains the active credentials for the next object.
+    Additional pairs are CDSE_CLIENT_ID_2 / CDSE_CLIENT_SECRET_2 through _4.
+    """
+    credentials = _credential_pool(config)
+    credential_index = credentials.index((config.sh_client_id, config.sh_client_secret))
+    limited_credentials = set()
     for attempt in range(1, max_retries + 1):
         try:
             request = make_request(geom, config, evalscript, time_range, aggregation_interval,
                                     data_collection, maxcc=maxcc)
-            data = request.get_data()
+            # Interrupt the SDK's internal 429 retry loop so our credential
+            # rotation runs immediately. Restore warning filters afterward.
+            with warnings.catch_warnings():
+                warnings.simplefilter("error", SHRateLimitWarning)
+                data = request.get_data()
             return data, config
 
         except Exception as e:
@@ -97,15 +129,37 @@ def request_with_retry(row_id, geom, config, evalscript, time_range, aggregation
 
             if "401" in txt or "AccessToken signature expired" in txt or "Unauthorized" in txt:
                 print(f"401 token issue for object {row_id}, refreshing config ({attempt}/{max_retries})")
-                config = refresh_config_fn()
+                active_pair = (config.sh_client_id, config.sh_client_secret)
+                config = deepcopy(refresh_config_fn())
+                config.sh_client_id, config.sh_client_secret = active_pair
                 wait = min(2 * attempt, 20)
                 time.sleep(wait)
                 continue
 
-            if "429" in txt or "Too Many Requests" in txt or "RATE_LIMIT_EXCEEDED" in txt:
+            if (isinstance(e, SHRateLimitWarning) or "429" in txt
+                    or "Too Many Requests" in txt or "RATE_LIMIT_EXCEEDED" in txt):
+                limited_credentials.add(credential_index)
+                if len(limited_credentials) < len(credentials):
+                    previous_credential_index = credential_index
+                    credential_index = next(
+                        (credential_index + offset) % len(credentials)
+                        for offset in range(1, len(credentials))
+                        if (credential_index + offset) % len(credentials) not in limited_credentials
+                    )
+                    config = deepcopy(config)
+                    config.sh_client_id, config.sh_client_secret = credentials[credential_index]
+                    print(
+                        f"[CREDENTIAL SWITCH] Credential {previous_credential_index + 1} "
+                        f"hit the API limit (HTTP 429). Switching to credential "
+                        f"{credential_index + 1}/{len(credentials)} for object {row_id} "
+                        f"(attempt {attempt}/{max_retries}).",
+                        flush=True,
+                    )
+                    continue
                 wait = min((2 ** attempt) + random.uniform(0, 2), 90)
-                print(f"429 rate limit for object {row_id}, waiting {wait:.1f} s ({attempt}/{max_retries})")
+                print(f"All credentials rate limited for object {row_id}, waiting {wait:.1f} s ({attempt}/{max_retries})")
                 time.sleep(wait)
+                limited_credentials.clear()
                 continue
 
             if (
