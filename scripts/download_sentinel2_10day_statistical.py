@@ -44,7 +44,7 @@ SELECT_SPLIT = None#"test"            # e.g. "train", "val", "test" or None
 # =========================================================
 
 START = "2025-01-01"
-END   = "2025-04-30"
+END   = "2025-12-31"
 AGGREGATION_INTERVAL = "P10D"   # 10-day windows; e.g. "P1D" daily, "P5D", "P1M"
 INTERVAL_DAYS = 10            # must match AGGREGATION_INTERVAL (P1D -> 1, P10D -> 10)
 DATE_COL = "date_from"    # ASSUMPTION: name of the date column that parse_stats writes
@@ -54,7 +54,7 @@ DATE_COL = "date_from"    # ASSUMPTION: name of the date column that parse_stats
 # =========================================================
 
 MAX_RETRIES = 12
-SLEEP_BETWEEN_REQUESTS = 0.5
+SLEEP_BETWEEN_REQUESTS = 0.2
 
 DEBUG = False
 DEBUG_N_PER_SPLIT = 5
@@ -333,9 +333,11 @@ def main():
 
         windows = compute_windows(row_id_str, coverage, START, END)
 
+        
         if not windows:
             skipped_count += 1
-            print(f"Skip fully covered ({skipped_count}): {row_id}")
+            #print(f"Skip fully covered ({skipped_count}): {row_id}")
+            print(row_id_str, end="  ")
             continue
 
         id_ok = True

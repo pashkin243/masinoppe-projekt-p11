@@ -1,0 +1,6 @@
+.env
+requirements.txt
+
+*__pycache__/
+data/intermediate/sentinel2_10day_timeseries.csv
+data/processed/

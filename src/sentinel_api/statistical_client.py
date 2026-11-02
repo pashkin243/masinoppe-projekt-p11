@@ -17,6 +17,8 @@ import random
 import os
 import warnings
 from copy import deepcopy
+import requests
+import re
 
 from sentinelhub import SentinelHubStatistical
 from sentinelhub.exceptions import SHRateLimitWarning
@@ -25,6 +27,100 @@ DEFAULT_BAND_NAMES = [
     "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B8A", "B11", "B12"
 ]
 DEFAULT_INDEX_NAMES = ["NDVI", "NDRE", "NDMI", "NBR", "EVI", "CIRE"]
+
+
+COOLDOWN_SECONDS = 60      # how long a rate-limited credential rests (tune from your logs)
+MAX_RETRY_AFTER = 300      # cap if the server sends a Retry-After header
+
+_blocked_until = {}        # client_id -> time.monotonic() when it may be used again
+_disabled = set()   
+
+_STATUS_RE = re.compile(
+    r"\b(?:HTTP(?:\s+status)?(?:\s+code)?|status(?:\s+code)?)\W{0,3}(\d{3})\b", re.I
+)
+
+
+def _response_of(exc):
+    """Return the requests.Response attached to an exception (or its cause), if any."""
+    for holder in (
+        exc,
+        getattr(exc, "request_exception", None),
+        getattr(exc, "__cause__", None),
+        getattr(exc, "__context__", None),
+    ):
+        resp = getattr(holder, "response", None)
+        if resp is not None:          # not "if resp": a Response is falsy on 4xx/5xx
+            return resp
+    return None
+
+
+def _status_code(exc):
+    """HTTP status of a failed request, or None if it cannot be determined."""
+    resp = _response_of(exc)
+    if resp is not None and getattr(resp, "status_code", None):
+        return int(resp.status_code)
+    match = _STATUS_RE.search(str(exc))   # fallback, anchored to "HTTP"/"status", not bare digits
+    return int(match.group(1)) if match else None
+
+def _retry_after(exc):
+    """Seconds the server asked us to wait, or None."""
+    resp = _response_of(exc)
+    value = resp.headers.get("Retry-After") if resp is not None else None
+    try:
+        return min(float(value), MAX_RETRY_AFTER) if value is not None else None
+    except ValueError:
+        return None
+
+
+def _classify_error(exc):
+    """Return: rate_limit | bad_credentials | token_expired | server | fatal."""
+    txt = str(exc)
+    status = _status_code(exc)
+
+    if (isinstance(exc, SHRateLimitWarning) or status == 429
+            or "Too Many Requests" in txt or "RATE_LIMIT_EXCEEDED" in txt):
+        return "rate_limit"
+
+    if "unauthorized_client" in txt or "Invalid client or Invalid client credentials" in txt:
+        return "bad_credentials"
+
+    if status == 401 or "AccessToken signature expired" in txt or "Unauthorized" in txt:
+        return "token_expired"
+
+    if status is not None and status >= 500:
+        return "server"
+    if isinstance(exc, (requests.exceptions.ConnectionError, requests.exceptions.Timeout)):
+        return "server"
+    if status is None and any(s in txt for s in ("Bad Gateway", "Service Unavailable", "Gateway Timeout")):
+        return "server"
+
+    return "fatal"      # e.g. 400 bad geometry or evalscript: retrying will not help
+
+def _with_credential(config, pair):
+    config = deepcopy(config)
+    config.sh_client_id, config.sh_client_secret = pair
+    return config
+
+def _pick_credential(credentials, current_id):
+    """Stay on the current credential while it is free, else move to a free one.
+    If all are cooling down, wait for the earliest. Return None if none are usable."""
+    usable = [p for p in credentials if p[0] not in _disabled]
+    if not usable:
+        return None
+
+    now = time.monotonic()
+    free = [p for p in usable if _blocked_until.get(p[0], 0) <= now]
+    if free:
+        for pair in free:
+            if pair[0] == current_id:
+                return pair
+        return free[0]
+
+    soonest = min(usable, key=lambda p: _blocked_until.get(p[0], 0))
+    wait = max(_blocked_until[soonest[0]] - now, 0) + random.uniform(0, 1)
+    print(f"All credentials cooling down, waiting {wait:.0f} s", flush=True)
+    time.sleep(wait)
+    return soonest
 
 
 def normalize_filter_to_list(value):
@@ -99,88 +195,75 @@ def _credential_pool(config):
 
 
 def request_with_retry(row_id, geom, config, evalscript, time_range, aggregation_interval,
-                        data_collection, refresh_config_fn, max_retries=12, maxcc=0.3):
-    """Rotate configured credentials on HTTP 429, backing off after a full cycle.
+                       data_collection, refresh_config_fn, max_retries=12, maxcc=0.3):
+    """Request statistics for one object.
 
-    The returned config retains the active credentials for the next object.
-    Additional pairs are CDSE_CLIENT_ID_2 / CDSE_CLIENT_SECRET_2 through _4.
+    Rate-limited credentials rest for a cooldown that is remembered across objects.
+    Invalid credentials are disabled. Returns (data or None, config), where the
+    returned config keeps the active credential for the next object.
     """
     credentials = _credential_pool(config)
-    credential_index = credentials.index((config.sh_client_id, config.sh_client_secret))
-    limited_credentials = set()
+
     for attempt in range(1, max_retries + 1):
+        pair = _pick_credential(credentials, config.sh_client_id)
+        if pair is None:
+            print(f"No usable credentials left, object {row_id}")
+            return None, config
+
+        if pair[0] != config.sh_client_id:
+            old_no = next(i for i, p in enumerate(credentials) if p[0] == config.sh_client_id) + 1
+            new_no = credentials.index(pair) + 1
+            print(f"[CREDENTIAL SWITCH] {old_no} -> {new_no}/{len(credentials)} "
+                  f"for object {row_id} (attempt {attempt}/{max_retries})", flush=True)
+            config = _with_credential(config, pair)
+
         try:
             request = make_request(geom, config, evalscript, time_range, aggregation_interval,
-                                    data_collection, maxcc=maxcc)
-            # Interrupt the SDK's internal 429 retry loop so our credential
-            # rotation runs immediately. Restore warning filters afterward.
+                                   data_collection, maxcc=maxcc)
+            # Turn the SDK's internal 429 wait-and-retry into an exception,
+            # so the credential logic runs immediately.
             with warnings.catch_warnings():
                 warnings.simplefilter("error", SHRateLimitWarning)
                 data = request.get_data()
             return data, config
 
         except Exception as e:
-            txt = str(e)
+            print("DEBUG", type(e).__name__, _status_code(e), _classify_error(e), repr(e)[:200], flush=True)
+            kind = _classify_error(e)
+            client_id = config.sh_client_id
 
-            if "unauthorized_client" in txt or "Invalid client or Invalid client credentials" in txt:
-                print(f"Credential error for object {row_id}")
-                print(txt)
-                return None, config
+            if kind == "rate_limit":
+                wait = _retry_after(e) or COOLDOWN_SECONDS
+                _blocked_until[client_id] = time.monotonic() + wait
+                no = next(i for i, p in enumerate(credentials) if p[0] == client_id) + 1
+                print(f"[RATE LIMIT] Credential {no} rests {wait:.0f} s "
+                      f"(object {row_id}, attempt {attempt}/{max_retries})", flush=True)
+                continue
 
-            if "401" in txt or "AccessToken signature expired" in txt or "Unauthorized" in txt:
-                print(f"401 token issue for object {row_id}, refreshing config ({attempt}/{max_retries})")
+            if kind == "bad_credentials":
+                _disabled.add(client_id)
+                print(f"Credential rejected by server, disabled (object {row_id}): {e}", flush=True)
+                continue
+
+            if kind == "token_expired":
+                print(f"Token expired for object {row_id}, refreshing ({attempt}/{max_retries})")
                 active_pair = (config.sh_client_id, config.sh_client_secret)
-                config = deepcopy(refresh_config_fn())
-                config.sh_client_id, config.sh_client_secret = active_pair
-                wait = min(2 * attempt, 20)
-                time.sleep(wait)
+                config = _with_credential(refresh_config_fn(), active_pair)
+                time.sleep(min(2 * attempt, 20))
                 continue
 
-            if (isinstance(e, SHRateLimitWarning) or "429" in txt
-                    or "Too Many Requests" in txt or "RATE_LIMIT_EXCEEDED" in txt):
-                limited_credentials.add(credential_index)
-                if len(limited_credentials) < len(credentials):
-                    previous_credential_index = credential_index
-                    credential_index = next(
-                        (credential_index + offset) % len(credentials)
-                        for offset in range(1, len(credentials))
-                        if (credential_index + offset) % len(credentials) not in limited_credentials
-                    )
-                    config = deepcopy(config)
-                    config.sh_client_id, config.sh_client_secret = credentials[credential_index]
-                    print(
-                        f"[CREDENTIAL SWITCH] Credential {previous_credential_index + 1} "
-                        f"hit the API limit (HTTP 429). Switching to credential "
-                        f"{credential_index + 1}/{len(credentials)} for object {row_id} "
-                        f"(attempt {attempt}/{max_retries}).",
-                        flush=True,
-                    )
-                    continue
+            if kind == "server":
                 wait = min((2 ** attempt) + random.uniform(0, 2), 90)
-                print(f"All credentials rate limited for object {row_id}, waiting {wait:.1f} s ({attempt}/{max_retries})")
-                time.sleep(wait)
-                limited_credentials.clear()
-                continue
-
-            if (
-                "500" in txt or
-                "502" in txt or
-                "503" in txt or
-                "504" in txt or
-                "Bad Gateway" in txt or
-                "Service Unavailable" in txt
-            ):
-                wait = min((2 ** attempt) + random.uniform(0, 2), 90)
-                print(f"Temporary server error for object {row_id}, waiting {wait:.1f} s ({attempt}/{max_retries})")
+                print(f"Temporary server/network error for object {row_id} "
+                      f"(status {_status_code(e)}), waiting {wait:.1f} s ({attempt}/{max_retries})")
                 time.sleep(wait)
                 continue
 
-            print(f"Error for object {row_id}: {e}")
+            print(f"Error for object {row_id} (status {_status_code(e)}): {e}")
             return None, config
 
     print(f"Error for object {row_id}: max retry count reached")
     return None, config
-
 
 def get_stat_mean_and_median(stats_dict):
     mean_val = stats_dict.get("mean")
