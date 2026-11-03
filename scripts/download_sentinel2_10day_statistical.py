@@ -336,8 +336,9 @@ def main():
         
         if not windows:
             skipped_count += 1
+            # too much output, so comment out for now
             #print(f"Skip fully covered ({skipped_count}): {row_id}")
-            print(row_id_str, end="  ")
+            #print(row_id_str, end="  ")
             continue
 
         id_ok = True
@@ -353,6 +354,11 @@ def main():
                     refresh_config_fn=lambda: get_config(DIRECT_CLIENT_ID, DIRECT_CLIENT_SECRET, SH_BASE_URL, SH_TOKEN_URL),
                     max_retries=MAX_RETRIES
                 )
+
+                if DEBUG and data and data[0]["data"]:
+                    iv = next((d for d in data[0]["data"] if "bands" in d.get("outputs", {})), None)
+                    if iv:
+                        print("DEBUG stats", row_id, row.get("area"), iv["outputs"]["bands"]["bands"]["B0"]["stats"], flush=True)
 
                 if data is None:
                     id_ok = False
