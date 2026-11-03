@@ -143,7 +143,7 @@ def apply_filters(gdf, subregion, split, subregion_col="subregion", split_col="d
 
     return gdf
 
-
+# TODO CRITICAL: resolution (10, 10) uses degrees for pixel size, not meters.
 def make_request(geom, config, evalscript, time_range, aggregation_interval, data_collection,
                   maxcc=0.3, resolution=(10, 10)):
     start, end = time_range
