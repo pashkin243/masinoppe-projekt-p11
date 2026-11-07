@@ -56,8 +56,8 @@ DATE_COL = "date_from"    # ASSUMPTION: name of the date column that parse_stats
 MAX_RETRIES = 12
 SLEEP_BETWEEN_REQUESTS = 0.2
 
-DEBUG = False
-DEBUG_N_PER_SPLIT = 5
+DEBUG = False  
+DEBUG_N_PER_SPLIT = 1
 
 SAVE_EVERY_N_STANDS = 10
 
@@ -292,15 +292,20 @@ def main():
     if gdf.crs is None:
         raise RuntimeError("Input file has no CRS.")
 
-    if gdf.crs != "EPSG:4326":
-        gdf = gdf.to_crs(4326)
+    if gdf.crs != "EPSG:32635":
+        gdf = gdf.to_crs(32635)
 
     print("CRS after reprojection:", gdf.crs)
     print("Bounds after reprojection:", gdf.total_bounds)
 
     # One read of the CSV: duplicate keys + IDs (for the one-time coverage bootstrap)
-    bounds, existing_keys = load_existing(OUTPUT, id_col="id", date_col=DATE_COL)
-    coverage = load_coverage(COVERAGE_FILE, set(bounds), BOOTSTRAP_RANGE)
+    if DEBUG:
+        existing_keys = set()
+        coverage = {}
+        print("Debug mode: terminal output only; no results, coverage, or log files.")
+    else:
+        bounds, existing_keys = load_existing(OUTPUT, id_col="id", date_col=DATE_COL)
+        coverage = load_coverage(COVERAGE_FILE, set(bounds), BOOTSTRAP_RANGE)
     first_write = not os.path.exists(OUTPUT)
     print(f"Existing rows: {len(existing_keys)} | IDs with coverage: {len(coverage)}")
 
@@ -318,6 +323,8 @@ def main():
 
     def flush():
         nonlocal results_buffer, coverage_buffer, first_write, ids_since_save
+        if DEBUG:
+            return
         if results_buffer:
             write_results(pd.DataFrame(results_buffer), OUTPUT, first_write)
             first_write = False
@@ -346,7 +353,7 @@ def main():
 
         for (w_start, w_end) in windows:
             try:
-                geom = Geometry(row["geometry"], CRS.WGS84)
+                geom = Geometry(row["geometry"], CRS.UTM_35N)
 
                 data, config = request_with_retry(
                     row_id, geom, config,
@@ -355,14 +362,39 @@ def main():
                     max_retries=MAX_RETRIES
                 )
 
-                if DEBUG and data and data[0]["data"]:
-                    iv = next((d for d in data[0]["data"] if "bands" in d.get("outputs", {})), None)
-                    if iv:
-                        print("DEBUG stats", row_id, row.get("area"), iv["outputs"]["bands"]["bands"]["B0"]["stats"], flush=True)
+                if DEBUG and data:
+                    print("geometryPixelCount:", data[0].get("geometryPixelCount"), flush=True)
+                    area_m2 = geom.geometry.area  # UTM 35N uses metres.
+                    expected = area_m2 / 100  # 10 x 10 metre pixels.
+                    minx, miny, maxx, maxy = geom.geometry.bounds
+                    bbox_expected = ((maxx - minx) / 10) * ((maxy - miny) / 10)
+                    for interval in data[0].get("data", []):
+                        outputs = interval.get("outputs", {})
+                        if "bands" not in outputs:
+                            continue
+                        stats = outputs["bands"]["bands"]["B0"]["stats"]
+                        total = stats["sampleCount"]
+                        excluded = stats["noDataCount"]
+                        print(
+                            "Bounding-box expected pixels:", bbox_expected,
+                            "sampleCount:", total,
+                            flush=True,
+                        )
+                        print(
+                            f"ID={row_id} | {interval['interval']['from']} | "
+                            f"area={area_m2:.0f} m² | expected≈{expected:.1f} | "
+                            f"sampleCount={total} | noDataCount={excluded} | "
+                            f"valid={total - excluded}",
+                            flush=True,
+                        )
 
                 if data is None:
                     id_ok = False
                     failed.append((row_id_str, w_start, w_end, "no data returned"))
+                    continue
+
+                if DEBUG:
+                    time.sleep(SLEEP_BETWEEN_REQUESTS)
                     continue
 
                 parsed = parse_stats(data, row)
@@ -402,7 +434,7 @@ def main():
 
     flush()
 
-    if failed:
+    if failed and not DEBUG:
         with open(FAILED_LOG, "a", encoding="utf-8") as f:
             f.write(f"# run {run_ts} | range {START} -> {END} | interval {AGGREGATION_INTERVAL}\n")
             for fid, ws, we, reason in failed:
@@ -413,7 +445,10 @@ def main():
     print(f"Fully processed this run: {processed_count}")
     print(f"Skipped (fully covered): {skipped_count}")
     print(f"Failed entries: {len(failed)}")
-    print(f"Saved to: {OUTPUT}")
+    if DEBUG:
+        print("Debug run complete; no output files written.")
+    else:
+        print(f"Saved to: {OUTPUT}")
 
 
 if __name__ == "__main__":

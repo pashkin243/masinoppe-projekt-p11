@@ -5,3 +5,5 @@ requirements.txt
 data/intermediate/sentinel2_10day_timeseries.csv
 data/processed/
 *~lock
+
+.DS_Store
