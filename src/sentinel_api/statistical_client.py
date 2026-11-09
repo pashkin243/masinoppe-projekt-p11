@@ -40,6 +40,9 @@ _STATUS_RE = re.compile(
 )
 
 
+class NoCredentialsLeft(RuntimeError):
+    """Every credential is disabled (bad or out of quota)."""
+
 def _response_of(exc):
     """Return the requests.Response attached to an exception (or its cause), if any."""
     for holder in (
@@ -73,14 +76,17 @@ def _retry_after(exc):
 
 
 def _classify_error(exc):
-    """Return: rate_limit | bad_credentials | token_expired | server | fatal."""
+    """Return: rate_limit | bad_credentials | token_expired | server | quota | fatal."""
     txt = str(exc)
     status = _status_code(exc)
 
     if (isinstance(exc, SHRateLimitWarning) or status == 429
             or "Too Many Requests" in txt or "RATE_LIMIT_EXCEEDED" in txt):
         return "rate_limit"
-
+    
+    if status == 403 and ("ACCESS_INSUFFICIENT_PROCESSING_UNITS" in txt or "Insufficient processing units" in txt):
+        return "quota"
+    
     if "unauthorized_client" in txt or "Invalid client or Invalid client credentials" in txt:
         return "bad_credentials"
 
@@ -89,8 +95,10 @@ def _classify_error(exc):
 
     if status is not None and status >= 500:
         return "server"
+    
     if isinstance(exc, (requests.exceptions.ConnectionError, requests.exceptions.Timeout)):
         return "server"
+    
     if status is None and any(s in txt for s in ("Bad Gateway", "Service Unavailable", "Gateway Timeout")):
         return "server"
 
@@ -206,8 +214,7 @@ def request_with_retry(row_id, geom, config, evalscript, time_range, aggregation
     for attempt in range(1, max_retries + 1):
         pair = _pick_credential(credentials, config.sh_client_id)
         if pair is None:
-            print(f"No usable credentials left, object {row_id}")
-            return None, config
+            raise NoCredentialsLeft("all credentials disabled")
 
         if pair[0] != config.sh_client_id:
             old_no = next(i for i, p in enumerate(credentials) if p[0] == config.sh_client_id) + 1
@@ -227,7 +234,6 @@ def request_with_retry(row_id, geom, config, evalscript, time_range, aggregation
             return data, config
 
         except Exception as e:
-            print("DEBUG", type(e).__name__, _status_code(e), _classify_error(e), repr(e)[:200], flush=True)
             kind = _classify_error(e)
             client_id = config.sh_client_id
 
@@ -242,6 +248,13 @@ def request_with_retry(row_id, geom, config, evalscript, time_range, aggregation
             if kind == "bad_credentials":
                 _disabled.add(client_id)
                 print(f"Credential rejected by server, disabled (object {row_id}): {e}", flush=True)
+                continue
+
+            if kind == "quota":
+                _disabled.add(client_id)
+                no = next(i for i, p in enumerate(credentials) if p[0] == client_id) + 1
+                print(f"[QUOTA EXHAUSTED] Credential {no} disabled for this run "
+                        f"(object {row_id})", flush=True)
                 continue
 
             if kind == "token_expired":

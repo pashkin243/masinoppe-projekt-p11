@@ -18,6 +18,7 @@ from src.sentinel_api.statistical_client import (
     apply_filters,
     request_with_retry,
     parse_stats,
+    NoCredentialsLeft
 )
 from src.paths import PATHS
 
@@ -321,6 +322,8 @@ def main():
     ids_since_save = 0
     total_objects = len(gdf)
 
+    stop_run = False
+
     def flush():
         nonlocal results_buffer, coverage_buffer, first_write, ids_since_save
         if DEBUG:
@@ -412,13 +415,20 @@ def main():
 
                 # Successful request, even if it returned 0 rows (fully cloudy)
                 coverage_buffer.append((row_id_str, w_start, w_end))
-
+                
+            except NoCredentialsLeft:
+                print("All credentials exhausted, stopping the run.")
+                stop_run = True
+                break
             except Exception as e:
                 id_ok = False
                 failed.append((row_id_str, w_start, w_end, repr(e)))
                 print(f"Error {row_id} [{w_start} -> {w_end}]: {e}")
 
             time.sleep(SLEEP_BETWEEN_REQUESTS)
+            
+        if stop_run:
+            break
 
         if id_ok:
             processed_count += 1
