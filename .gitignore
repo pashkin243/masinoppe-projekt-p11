@@ -7,3 +7,8 @@ data/processed/
 *~lock
 
 .DS_Store
+
+merge_inputs/
+merge_outputs/
+sentinel2_uploads/
+sentinel2_merge*/
