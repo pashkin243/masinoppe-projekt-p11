@@ -1,0 +1,382 @@
+{
+  "dataset_filename": "sentinel2_10day_stand_species.npz",
+  "dataset_size_bytes": 90328885,
+  "sentinel_input": "sentinel2_combined.csv",
+  "stand_input": "Metsaregister_Eraldised.csv",
+  "composition_input": "Metsaregister_Eraldise_Koosseisud.csv",
+  "sentinel_input_rows": 976454,
+  "duplicate_sentinel_rows_removed": 0,
+  "nonfinite_or_out_of_range_features_set_missing": 0,
+  "sentinel_rows_without_features": 173633,
+  "sentinel_stands": 44083,
+  "first_layer_rows_without_stand_id_in_register_export": 0,
+  "label_status_counts": {
+    "valid": 38438,
+    "no_first_layer": 3656,
+    "no_register_stand": 1960,
+    "invalid_first_layer": 29
+  },
+  "stands_without_features": 0,
+  "valid_label_stands_without_features": 0,
+  "included_by_split": {
+    "train": 32281,
+    "val": 5641,
+    "test": 6161
+  },
+  "included_by_subregion_and_split": {
+    "Subregion1": {
+      "train": 5520,
+      "val": 1195,
+      "test": 1096
+    },
+    "Subregion2": {
+      "train": 6824,
+      "val": 1233,
+      "test": 1584
+    },
+    "Subregion3": {
+      "train": 7527,
+      "val": 1947,
+      "test": 1661
+    },
+    "Subregion4": {
+      "train": 8109,
+      "val": 1266,
+      "test": 1820
+    },
+    "Subregion5": {
+      "train": 4301,
+      "val": 0,
+      "test": 0
+    }
+  },
+  "X_shape": [
+    44083,
+    36,
+    32
+  ],
+  "window_start": [
+    "2025-01-01",
+    "2025-01-11",
+    "2025-01-21",
+    "2025-01-31",
+    "2025-02-10",
+    "2025-02-20",
+    "2025-03-02",
+    "2025-03-12",
+    "2025-03-22",
+    "2025-04-01",
+    "2025-04-11",
+    "2025-04-21",
+    "2025-05-01",
+    "2025-05-11",
+    "2025-05-21",
+    "2025-05-31",
+    "2025-06-10",
+    "2025-06-20",
+    "2025-06-30",
+    "2025-07-10",
+    "2025-07-20",
+    "2025-07-30",
+    "2025-08-09",
+    "2025-08-19",
+    "2025-08-29",
+    "2025-09-08",
+    "2025-09-18",
+    "2025-09-28",
+    "2025-10-08",
+    "2025-10-18",
+    "2025-10-28",
+    "2025-11-07",
+    "2025-11-17",
+    "2025-11-27",
+    "2025-12-07",
+    "2025-12-17"
+  ],
+  "feature_names": [
+    "B2_mean",
+    "B2_median",
+    "B3_mean",
+    "B3_median",
+    "B4_mean",
+    "B4_median",
+    "B5_mean",
+    "B5_median",
+    "B6_mean",
+    "B6_median",
+    "B7_mean",
+    "B7_median",
+    "B8_mean",
+    "B8_median",
+    "B8A_mean",
+    "B8A_median",
+    "B11_mean",
+    "B11_median",
+    "B12_mean",
+    "B12_median",
+    "NDVI_mean",
+    "NDVI_median",
+    "NDRE_mean",
+    "NDRE_median",
+    "NDMI_mean",
+    "NDMI_median",
+    "NBR_mean",
+    "NBR_median",
+    "EVI_mean",
+    "EVI_median",
+    "CIRE_mean",
+    "CIRE_median"
+  ],
+  "target_names": [
+    "pct_MA",
+    "pct_KS",
+    "pct_KU",
+    "pct_LV",
+    "pct_HB",
+    "pct_LM",
+    "pct_MUU"
+  ],
+  "dominant_species_by_split": {
+    "MA": {
+      "train": 13501,
+      "val": 2427,
+      "test": 2484
+    },
+    "KS": {
+      "train": 9174,
+      "val": 1596,
+      "test": 1792
+    },
+    "KU": {
+      "train": 5022,
+      "val": 700,
+      "test": 859
+    },
+    "LV": {
+      "train": 2854,
+      "val": 553,
+      "test": 643
+    },
+    "HB": {
+      "train": 1105,
+      "val": 233,
+      "test": 226
+    },
+    "LM": {
+      "train": 583,
+      "val": 122,
+      "test": 144
+    },
+    "MUU": {
+      "train": 42,
+      "val": 10,
+      "test": 13
+    }
+  },
+  "training_majority_species": "MA",
+  "majority_accuracy_by_split": {
+    "train": 0.4182336358848858,
+    "val": 0.4302428647402943,
+    "test": 0.40318130173673106
+  },
+  "composition_by_split": {
+    "train": 28116,
+    "val": 4908,
+    "test": 5414
+  },
+  "observed_windows_per_stand_percentiles": {
+    "min": 10.0,
+    "p25": 17.0,
+    "median": 18.0,
+    "p75": 20.0,
+    "max": 27.0
+  },
+  "missing_feature_fraction": 0.4941228289060787,
+  "missing_feature_fraction_by_split": {
+    "train": 0.4932020555607185,
+    "val": 0.49806476393074517,
+    "test": 0.49533805839600353
+  },
+  "missing_fraction_by_feature": {
+    "B2_mean": 0.4941228289060787,
+    "B2_median": 0.4941228289060787,
+    "B3_mean": 0.4941228289060787,
+    "B3_median": 0.4941228289060787,
+    "B4_mean": 0.4941228289060787,
+    "B4_median": 0.4941228289060787,
+    "B5_mean": 0.4941228289060787,
+    "B5_median": 0.4941228289060787,
+    "B6_mean": 0.4941228289060787,
+    "B6_median": 0.4941228289060787,
+    "B7_mean": 0.4941228289060787,
+    "B7_median": 0.4941228289060787,
+    "B8_mean": 0.4941228289060787,
+    "B8_median": 0.4941228289060787,
+    "B8A_mean": 0.4941228289060787,
+    "B8A_median": 0.4941228289060787,
+    "B11_mean": 0.4941228289060787,
+    "B11_median": 0.4941228289060787,
+    "B12_mean": 0.4941228289060787,
+    "B12_median": 0.4941228289060787,
+    "NDVI_mean": 0.4941228289060787,
+    "NDVI_median": 0.4941228289060787,
+    "NDRE_mean": 0.4941228289060787,
+    "NDRE_median": 0.4941228289060787,
+    "NDMI_mean": 0.4941228289060787,
+    "NDMI_median": 0.4941228289060787,
+    "NBR_mean": 0.4941228289060787,
+    "NBR_median": 0.4941228289060787,
+    "EVI_mean": 0.4941228289060787,
+    "EVI_median": 0.4941228289060787,
+    "CIRE_mean": 0.4941228289060787,
+    "CIRE_median": 0.4941228289060787
+  },
+  "stand_windows": {
+    "complete": 802821,
+    "partially_observed": 0,
+    "empty": 784167
+  },
+  "stands_with_observations_by_window": {
+    "2025-01-01": 2517,
+    "2025-01-11": 8073,
+    "2025-01-21": 0,
+    "2025-01-31": 17825,
+    "2025-02-10": 4530,
+    "2025-02-20": 35368,
+    "2025-03-02": 17362,
+    "2025-03-12": 35730,
+    "2025-03-22": 44002,
+    "2025-04-01": 42322,
+    "2025-04-11": 41332,
+    "2025-04-21": 8346,
+    "2025-05-01": 26061,
+    "2025-05-11": 31654,
+    "2025-05-21": 20186,
+    "2025-05-31": 41227,
+    "2025-06-10": 40873,
+    "2025-06-20": 23370,
+    "2025-06-30": 37733,
+    "2025-07-10": 32502,
+    "2025-07-20": 31628,
+    "2025-07-30": 30702,
+    "2025-08-09": 29642,
+    "2025-08-19": 8248,
+    "2025-08-29": 19680,
+    "2025-09-08": 35191,
+    "2025-09-18": 12327,
+    "2025-09-28": 36121,
+    "2025-10-08": 16990,
+    "2025-10-18": 35242,
+    "2025-10-28": 63,
+    "2025-11-07": 19452,
+    "2025-11-17": 2844,
+    "2025-11-27": 7794,
+    "2025-12-07": 0,
+    "2025-12-17": 5884
+  },
+  "example_stands": [
+    {
+      "id": "11031755",
+      "split": "train",
+      "subregion": "Subregion4",
+      "target": "KU",
+      "observed_windows": 18,
+      "first_observed_window": "2025-01-11",
+      "example_features": {
+        "B4_mean": 0.052454,
+        "NDVI_mean": 0.630894
+      },
+      "composition_pct": {
+        "pct_MA": 0.0,
+        "pct_KS": 6.0,
+        "pct_KU": 90.0,
+        "pct_LV": 3.0,
+        "pct_HB": 1.0,
+        "pct_LM": 0.0,
+        "pct_MUU": 0.0
+      }
+    },
+    {
+      "id": "11041437",
+      "split": "val",
+      "subregion": "Subregion1",
+      "target": "MA",
+      "observed_windows": 14,
+      "first_observed_window": "2025-02-20",
+      "example_features": {
+        "B4_mean": 0.074347,
+        "NDVI_mean": 0.798235
+      },
+      "composition_pct": {
+        "pct_MA": 99.0,
+        "pct_KS": 0.0,
+        "pct_KU": 1.0,
+        "pct_LV": 0.0,
+        "pct_HB": 0.0,
+        "pct_LM": 0.0,
+        "pct_MUU": 0.0
+      }
+    },
+    {
+      "id": "11044419",
+      "split": "test",
+      "subregion": "Subregion2",
+      "target": "KU",
+      "observed_windows": 18,
+      "first_observed_window": "2025-01-31",
+      "example_features": {
+        "B4_mean": 0.098773,
+        "NDVI_mean": 0.434017
+      },
+      "composition_pct": {
+        "pct_MA": 0.0,
+        "pct_KS": 10.0,
+        "pct_KU": 90.0,
+        "pct_LV": 0.0,
+        "pct_HB": 0.0,
+        "pct_LM": 0.0,
+        "pct_MUU": 0.0
+      }
+    },
+    {
+      "id": "11044933",
+      "split": "test",
+      "subregion": "Subregion2",
+      "target": "MA",
+      "observed_windows": 21,
+      "first_observed_window": "2025-01-31",
+      "example_features": {
+        "B4_mean": 0.046218,
+        "NDVI_mean": 0.459173
+      },
+      "composition_pct": null
+    },
+    {
+      "id": "11036115",
+      "split": "train",
+      "subregion": "Subregion5",
+      "target": "MA",
+      "observed_windows": 16,
+      "first_observed_window": "2025-01-31",
+      "example_features": {
+        "B4_mean": 0.074507,
+        "NDVI_mean": 0.456649
+      },
+      "composition_pct": {
+        "pct_MA": 98.0,
+        "pct_KS": 0.0,
+        "pct_KU": 2.0,
+        "pct_LV": 0.0,
+        "pct_HB": 0.0,
+        "pct_LM": 0.0,
+        "pct_MUU": 0.0
+      }
+    }
+  ],
+  "dominant_species_vs_composition": {
+    "unique_leader_matches": 38438,
+    "unique_leader_differs": 0,
+    "tied_leaders_include_source": 0,
+    "tied_leaders_exclude_source": 0
+  }
+}
