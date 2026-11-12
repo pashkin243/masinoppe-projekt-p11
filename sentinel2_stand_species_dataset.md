@@ -82,9 +82,68 @@ To rebuild the percentages, add `--stands data/intermediate/Metsaregister_Eraldi
 
 The script preserves the supplied splits and dominant labels, aligns the observations to the ten-day calendar, and checks for conflicting rows or labels. It produces the NPZ, `report.json`, and `stand_audit.csv`. The audit records whether each stand was included, its observed window count, and its composition quality checks.
 
+## Optional PCA inputs
+
+From the project root, run `python scripts/pca_analysis.py` with NumPy and
+scikit-learn installed. Configure `INPUT`, `OUTPUT`, and `VARIANCE` at the top
+of the script. The default `VARIANCE = 0.95`
+retains at least 95% of training explained variance. For a separate 99%
+experiment, set `VARIANCE = 0.99` and
+`OUTPUT = Path("data/processed/species_pca99.npz")`. Paths are relative to the
+current working directory. Rerunning replaces the output NPZ and matching
+`.pkl`; the script rejects using the input dataset as the output.
+
+The script flattens the windows, removes columns missing throughout training,
+median-imputes, standardizes, and fits PCA using only training stands. It writes
+`data/processed/sentinel2_10day_stand_species_pca.npz`, with two-dimensional `X`
+and every other original array preserved in the same order. `feature_names` and
+`window_start` describe the original input schema, not the PCA components. No
+missing-value indicators are added for PCA.
+
+The script fits PCA once at the selected variance threshold. It prints the
+retained component count and total explained variance, stand and split counts,
+original and retained feature counts, removed columns, missing-value counts and
+percentages, and output paths. 
+
+Choose the input file when loading model features:
+
+```python
+import numpy as np
+
+use_pca = True
+path = ("data/processed/sentinel2_10day_stand_species_pca.npz" if use_pca
+        else "data/intermediate/sentinel2_10day_stand_species.npz")
+with np.load(path, allow_pickle=False) as data:
+    inputs = data["X"].reshape(len(data["X"]), -1)
+    target, splits = data["target"], data["split"]
+train, val, test = (splits == name for name in ("train", "val", "test"))
+# PCA inputs are ready for training; original inputs still require the
+# training-only missing-value preprocessing shown below.
+```
+
+The matching `.pkl` stores the complete fitted scikit-learn pipeline, including
+flattening and column selection. For new stands, supply the same window/feature
+order and shape `(n_stands, 36, 32)`:
+
+```python
+import pickle
+
+with open("data/processed/sentinel2_10day_stand_species_pca.pkl", "rb") as handle:
+    preprocessing = pickle.load(handle)
+new_inputs = preprocessing.transform(new_X)
+```
+
+Only load trusted pickle files, using the same scikit-learn environment that
+created them. Keep the original NPZ for temporal models and comparisons.
+
 ## Fit and evaluate models
 
-Install scikit-learn for the examples and PyTorch for the optional neural network. Run the shared setup first. Use the path to the shared NPZ or to the file produced by your preprocessing run. The training split determines the usable columns, medians, and scaling. Each retained feature gets an accompanying missing-value flag.
+Install scikit-learn for the examples and PyTorch for the optional neural network.
+The shared setup below uses the original dataset. The training split determines
+the usable columns, medians, and scaling, and each retained feature gets a
+missing-value flag. To use the PCA dataset instead, load the same metadata but
+set `inputs = X.astype(np.float32)` and skip the flattening, imputation, scaling,
+and missing-value flags below. PCA inputs are already preprocessed.
 
 ```python
 import numpy as np
