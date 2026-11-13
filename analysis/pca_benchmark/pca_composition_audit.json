@@ -1,0 +1,12 @@
+{
+  "dataset_sha256": "255ba7dfcce34009dfb859bb30266c2de8ae7b959881c842e09f3d164cda0bcc",
+  "components": 94,
+  "supplied_splits": {
+    "train": 32281,
+    "test": 6161,
+    "val": 5641
+  },
+  "model_fit_stands": 32626,
+  "test_stands": 5337,
+  "prior_benchmark_stands": 5083
+}

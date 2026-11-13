@@ -1,0 +1,9 @@
+subregion,project_test_stands,export_test,export_train,export_val,dominant_scored_stands,dominant_with_height,dominant_with_soil,dominant_raster_height_fallback,composition_scored_stands,composition_with_height,composition_with_soil,composition_raster_height_fallback
+Subregion1,1096,1096,5520,1195,1092,8,3,5,972,12,7,5
+Subregion2,1615,1584,6824,1233,1479,1476,1479,4,1022,1019,1022,3
+Subregion3,1782,1661,7527,1947,1661,1,0,1,1464,1,0,1
+Subregion4,2452,1820,8109,1266,1820,11,0,11,1625,11,0,11
+Subregion5,1666,0,4301,0,0,0,0,0,0,0,0,0
+Subregion6,2273,0,0,0,0,0,0,0,0,0,0,0
+Subregion7,2342,0,0,0,0,0,0,0,0,0,0,0
+Subregion8,2795,0,0,0,0,0,0,0,0,0,0,0
