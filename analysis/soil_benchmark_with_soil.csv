@@ -1,0 +1,3 @@
+variant,split,accuracy,macro_f1
+sentinel2_soil,val,0.8629675589434498,0.6612715929898363
+sentinel2_soil_pca,val,0.7902854103882291,0.5730337906356311
