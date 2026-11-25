@@ -1,9 +1,5 @@
 """Download 2025 Sentinel-2 statistics from AWS with shared reads and checkpoints.
 
-Single-file version for the project repository. It preserves the tested AWS
-pilot method and writes completed stands' measurements and coverage separately.
-Requires geopandas, numpy, rasterio, requests, and shapely.
-
 Example from the repo root (one line):
 python scripts/download_sentinel2_aws.py --gpkg data/processed/final_split_clean.gpkg --coverage-file data/intermediate/sentinel2_10day_timeseries_coverage.csv --year 2025 --next 40000 --workers 2 --output-dir aws_fast_2025_next
 """
