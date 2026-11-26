@@ -13,6 +13,8 @@ merge_outputs/
 sentinel2_uploads/
 sentinel2_merge*/
 aws_fast_*/
-t_legacy/
-t_new
-t_old
+aws_metsaregister_*/
+data/intermediate/Metsaregister_*.csv
+data/intermediate/*.state.json
+data/intermediate/*.tmp
+*.tmp.gpkg
