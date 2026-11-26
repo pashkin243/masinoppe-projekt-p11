@@ -47,7 +47,9 @@ import csv
 import hashlib
 import json
 import math
+import random
 import shutil
+import traceback
 import time
 from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, ThreadPoolExecutor, wait
 from datetime import date, datetime, timedelta, timezone
@@ -82,6 +84,7 @@ COLUMNS = ["id", "date_from", "date_to"] + [f"{name}_{stat}" for name in NAMES f
 STAC_SEARCH = "https://earth-search.aws.element84.com/v1/search"
 WORK_CRS = "EPSG:32635"
 ASSET_THREADS = len(ASSETS)
+READ_ATTEMPTS = 5
 
 
 def utc_date(value):
@@ -328,6 +331,19 @@ class SharedSceneReader:
         self.bytes_read = 0
 
     def _read_asset(self, asset):
+        """Read one band window; retry truncated or failed downloads with a fresh open."""
+        for attempt in range(1, READ_ATTEMPTS + 1):
+            try:
+                return self._read_asset_once(asset)
+            except (rasterio.errors.RasterioError, OSError) as exc:
+                if attempt == READ_ATTEMPTS:
+                    raise
+                wait_seconds = 2 * attempt ** 2 + random.uniform(0, 1)
+                print(f"Read failed ({attempt}/{READ_ATTEMPTS}), retrying in {wait_seconds:.0f} s: "
+                      f"{asset['href']}: {str(exc).splitlines()[0][:200]}", flush=True)
+                time.sleep(wait_seconds)
+
+    def _read_asset_once(self, asset):
         left, bottom, right, top = self.group_bounds
         with rasterio.open(asset["href"]) as source:
             bounds = transform_bounds(WORK_CRS, source.crs, left - 40, bottom - 40, right + 40, top + 40)
@@ -418,7 +434,22 @@ def make_groups(frame, coverage, year, count, cell_size, group_size, subregion=N
     return groups, frame
 
 
-def process_group(folder, group, records, scenes, year, coverage, window_limit, legacy_reproject):
+def process_group(folder, group, *args):
+    """Run one group; an error fails only this group (retried on the next run), not the whole run."""
+    failed_path = folder / "groups" / group["key"] / "failed.json"
+    try:
+        result = _process_group(folder, group, *args)
+    except Exception as exc:
+        failed_path.parent.mkdir(parents=True, exist_ok=True)
+        atomic_json(failed_path, {"group": group["key"], "error": repr(exc)[:2000],
+                                  "traceback": traceback.format_exc()[-5000:]})
+        return {"group": group["key"], "status": "failed", "error": str(exc).splitlines()[0][:300]}
+    if failed_path.exists():
+        failed_path.unlink()
+    return result
+
+
+def _process_group(folder, group, records, scenes, year, coverage, window_limit, legacy_reproject):
     """One worker owns one group directory; a window file is its checkpoint."""
     group_dir = folder / "groups" / group["key"]
     group_dir.mkdir(parents=True, exist_ok=True)
@@ -649,10 +680,12 @@ def main():
                      args.max_windows_per_group, args.legacy_reproject))
     started = time.monotonic()
     stands_at_start = progress_only(folder, manifest)["stands_complete"]
+    failed = 0
     print(f"Groups this session: {len(jobs)}; workers: {args.workers}", flush=True)
     if args.workers == 1:
         for job in jobs:
             result = process_group(*job)
+            failed += result.get("status") == "failed"
             print(result, flush=True)
             progress_only(folder, manifest, started, stands_at_start)
     else:
@@ -668,7 +701,9 @@ def main():
             while active:
                 done, active = wait(active, return_when=FIRST_COMPLETED)
                 for future in done:
-                    print(future.result(), flush=True)
+                    result = future.result()
+                    failed += result.get("status") == "failed"
+                    print(result, flush=True)
                     progress = progress_only(folder, manifest, started, stands_at_start)
                     print(f"  stands {progress['stands_complete']}/{progress['stands_total']}, "
                           f"{progress.get('stands_per_hour_this_session', 0)} stands/hour this session",
@@ -685,6 +720,9 @@ def main():
             pool.shutdown(wait=True, cancel_futures=aborted)
     finalize(folder, manifest)
     print("Progress:", (folder / "progress.json").read_text(encoding="utf-8"), flush=True)
+    if failed:
+        print(f"{failed} group(s) failed (see groups/*/failed.json); run the same command again to retry them.",
+              flush=True)
 
 
 if __name__ == "__main__":
