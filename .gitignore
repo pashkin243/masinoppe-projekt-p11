@@ -18,3 +18,7 @@ data/intermediate/Metsaregister_*.csv
 data/intermediate/*.state.json
 data/intermediate/*.tmp
 *.tmp.gpkg
+*.log
+*.parquet
+data/intermediate/metsaregister_2022_sentinel2_split.csv
+data/intermediate/coverage_aws_downloads_only.csv

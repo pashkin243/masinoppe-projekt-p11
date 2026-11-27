@@ -28,5 +28,6 @@ the AWS downloader.
 | `scripts/download_metsaregister_valid_eraldis.py` | 2022+ stand polygons with complete composition |
 | `scripts/build_metsaregister_sentinel2_splits.py` | Unique and subregion-split GeoPackages |
 | `scripts/merge_sentinel2_stats_to_split.py` | Attach downloaded statistics to the split |
+| `scripts/csv_to_parquet.py` | Compress a large statistics CSV to Parquet for sharing |
 
 Large data files are not in git; see the data tables in the documents above.

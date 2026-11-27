@@ -122,16 +122,60 @@ About 48 h at ~13 000 stands/hour; stop and resume freely. See
 
 ## 5. Statistics onto the split
 
+All statistics should come from the same (AWS) method. The 2026-11 run did
+this: after step 4, the 52 872 reused stands whose measurements only existed
+in older CDSE Statistical API team files were re-downloaded with AWS (~1 h),
+using a coverage file that lists only AWS-downloaded stands:
+
+```bash
+python scripts/download_sentinel2_aws.py \
+  --gpkg <...>/Metsaregister_2022_valid_unique.gpkg --id-col id \
+  --coverage-file data/intermediate/coverage_aws_downloads_only.csv \
+  --next 100000 --workers 6 --output-dir aws_metsaregister_2022_reused
+```
+
+Then merge all AWS outputs onto the split:
+
 ```bash
 python scripts/merge_sentinel2_stats_to_split.py \
   --split <...>/Metsaregister_2022_valid_split.gpkg \
-  --stats merge_outputs/sentinel2_combined.csv aws_metsaregister_2022/sentinel2_aws_fast.csv \
+  --stats aws_metsaregister_2022/sentinel2_aws_fast.csv \
+          aws_metsaregister_2022_reused/sentinel2_aws_fast.csv \
+          aws_fast_2025_v2/sentinel2_aws_fast.csv \
+          aws_fast_2025_v3/sentinel2_aws_fast.csv \
+          aws_fast_2025_v4/sentinel2_aws_fast.csv \
   --output data/intermediate/metsaregister_2022_sentinel2_split.csv
 ```
 
-* Several `--stats` files are allowed: the team's merged CSV (for the reused
-  stands) and the new run. A stand found in an earlier file is skipped in
-  later files.
+* Several `--stats` files are allowed. A stand found in an earlier file is
+  skipped in later files.
 * IDs `11038209.0` and `11038209` are treated as the same stand.
-* `split` and `subregion` are filled from the split GeoPackage; output is
+* The download files' `target`, `split` and `subregion` columns are dropped;
+  `split` and `subregion` are filled from the split GeoPackage; output is
   written atomically and prints how many split stands have no statistics.
+
+## 6. Sharing the result
+
+The merged CSV is several GB, too large for git. Convert it to Parquet
+(zstd-compressed, same values, typically a fraction of the CSV size) and share
+it through a cloud drive link:
+
+```bash
+python scripts/csv_to_parquet.py data/intermediate/metsaregister_2022_sentinel2_split.csv
+```
+
+Read it with `pandas.read_parquet(path)` (needs `pyarrow`).
+
+## Run log (2026-11-27)
+
+* 622 086 new stands downloaded in ~9 h (161 groups of 20 km cells, ~71 000
+  stands/hour — dense cells share most image reads), 13 506 025 rows,
+  18–29 rows per stand, 20 % of rows without valid pixels (cloud/snow).
+* The other 81 416 stands were already downloaded for `final_split_clean`:
+  28 544 in the AWS runs v2–v4, 52 872 re-downloaded with AWS
+  (`aws_metsaregister_2022_reused`, 1 164 231 rows).
+* Merge result: 15 278 820 rows, 703 343 stands, 0 split stands without
+  statistics. Skipped as expected: 159 stands outside all subregions,
+  1 717 v2–v4 stands not in the 2022 set, and 254 726 rows of stands that
+  were downloaded twice in v2–v4 (verified identical).
+

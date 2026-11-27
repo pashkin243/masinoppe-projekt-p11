@@ -68,7 +68,8 @@ def main() -> None:
             chunk["id"] = normalise_ids(chunk["id"])
             repeated = chunk["id"].isin(earlier_ids)
             skipped_rows += int(repeated.sum())
-            chunk = chunk[~repeated].drop(columns=["split", "subregion"], errors="ignore")
+            # target/split/subregion in download files belong to their old input; split and subregion come from the GeoPackage.
+            chunk = chunk[~repeated].drop(columns=["target", "split", "subregion"], errors="ignore")
             file_ids.update(chunk["id"].dropna().unique())
             merged = chunk.merge(split, on="id", how="inner", validate="many_to_many")
             merged.to_csv(temporary, mode="w" if header else "a", header=header, index=False, encoding="utf-8")
