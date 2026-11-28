@@ -1,0 +1,1710 @@
+section,check,metric,value,severity,detail
+inputs,unique_gpkg,rows,703502,info,
+inputs,unique_gpkg,unique_ids,703502,info,
+inputs,unique_gpkg,unparseable_ids,0,info,
+inputs,unique_gpkg,duplicate_ids,0,info,
+inputs,split_gpkg,rows,703343,info,
+inputs,split_gpkg,unique_ids,703343,info,
+inputs,split_gpkg,ids_not_in_unique,0,info,
+file:aws_metsaregister_2022,inventory,size_bytes,7623491108,info,
+file:aws_metsaregister_2022,inventory,rows,13506025,info,
+file:aws_metsaregister_2022,inventory,columns,38,info,id;date_from;date_to;B2_mean;B2_median;B3_mean;B3_median;B4_mean;B4_median;B5_mean;B5_median;B6_mean;B6_median;B7_mean;B7_median;B8_mean;B8_median;B8A_mean;B8A_median;B11_mean;B11_median;B12_mean;B12_median;NDVI_mean;NDVI_median;NDRE_mean;NDRE_median;NDMI_mean;NDMI_median;NBR_mean;NBR_median;EVI_mean;EVI_median;CIRE_mean;CIRE_median;target;split;subregion
+file:aws_metsaregister_2022,inventory,date_from_min,2025-01-01,info,
+file:aws_metsaregister_2022,inventory,date_to_max,2025-12-31,info,
+file:aws_metsaregister_2022,inventory,unique_stands,622086,info,
+file:aws_metsaregister_2022,columns,missing_required_columns,0,info,
+file:aws_metsaregister_2022,columns,all_value_columns_numeric,1,info,
+file:aws_metsaregister_2022,dates,rows_with_unexpected_interval,0,info,date_from not a 2025 10-day window start or date_to not its end
+file:aws_metsaregister_2022,ids,unparseable_ids,0,info,
+file:aws_metsaregister_2022,values:B2_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:B2_mean,nan,0,info,
+file:aws_metsaregister_2022,values:B2_mean,inf,0,info,
+file:aws_metsaregister_2022,values:B2_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B2_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B2_mean,unusual_out_of_soft_range,16,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B2_mean,min,0.0,info,
+file:aws_metsaregister_2022,values:B2_mean,max,1.8696000576019287,info,
+file:aws_metsaregister_2022,values:B2_median,null,2725904,info,
+file:aws_metsaregister_2022,values:B2_median,nan,0,info,
+file:aws_metsaregister_2022,values:B2_median,inf,0,info,
+file:aws_metsaregister_2022,values:B2_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B2_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B2_median,unusual_out_of_soft_range,17,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B2_median,min,0.0,info,
+file:aws_metsaregister_2022,values:B2_median,max,1.8696000576019287,info,
+file:aws_metsaregister_2022,values:B3_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:B3_mean,nan,0,info,
+file:aws_metsaregister_2022,values:B3_mean,inf,0,info,
+file:aws_metsaregister_2022,values:B3_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B3_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B3_mean,unusual_out_of_soft_range,14,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B3_mean,min,0.0,info,
+file:aws_metsaregister_2022,values:B3_mean,max,1.7527999877929688,info,
+file:aws_metsaregister_2022,values:B3_median,null,2725904,info,
+file:aws_metsaregister_2022,values:B3_median,nan,0,info,
+file:aws_metsaregister_2022,values:B3_median,inf,0,info,
+file:aws_metsaregister_2022,values:B3_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B3_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B3_median,unusual_out_of_soft_range,16,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B3_median,min,0.0,info,
+file:aws_metsaregister_2022,values:B3_median,max,1.7527999877929688,info,
+file:aws_metsaregister_2022,values:B4_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:B4_mean,nan,0,info,
+file:aws_metsaregister_2022,values:B4_mean,inf,0,info,
+file:aws_metsaregister_2022,values:B4_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B4_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B4_mean,unusual_out_of_soft_range,33,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B4_mean,min,0.0,info,
+file:aws_metsaregister_2022,values:B4_mean,max,1.674399971961975,info,
+file:aws_metsaregister_2022,values:B4_median,null,2725904,info,
+file:aws_metsaregister_2022,values:B4_median,nan,0,info,
+file:aws_metsaregister_2022,values:B4_median,inf,0,info,
+file:aws_metsaregister_2022,values:B4_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B4_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B4_median,unusual_out_of_soft_range,37,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B4_median,min,0.0,info,
+file:aws_metsaregister_2022,values:B4_median,max,1.674399971961975,info,
+file:aws_metsaregister_2022,values:B5_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:B5_mean,nan,0,info,
+file:aws_metsaregister_2022,values:B5_mean,inf,0,info,
+file:aws_metsaregister_2022,values:B5_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B5_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B5_mean,unusual_out_of_soft_range,53,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B5_mean,min,0.0,info,
+file:aws_metsaregister_2022,values:B5_mean,max,1.6473000049591064,info,
+file:aws_metsaregister_2022,values:B5_median,null,2725904,info,
+file:aws_metsaregister_2022,values:B5_median,nan,0,info,
+file:aws_metsaregister_2022,values:B5_median,inf,0,info,
+file:aws_metsaregister_2022,values:B5_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B5_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B5_median,unusual_out_of_soft_range,56,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B5_median,min,0.0,info,
+file:aws_metsaregister_2022,values:B5_median,max,1.6473000049591064,info,
+file:aws_metsaregister_2022,values:B6_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:B6_mean,nan,0,info,
+file:aws_metsaregister_2022,values:B6_mean,inf,0,info,
+file:aws_metsaregister_2022,values:B6_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B6_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B6_mean,unusual_out_of_soft_range,71,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B6_mean,min,2.9182880537055345e-05,info,
+file:aws_metsaregister_2022,values:B6_mean,max,1.6353000402450562,info,
+file:aws_metsaregister_2022,values:B6_median,null,2725904,info,
+file:aws_metsaregister_2022,values:B6_median,nan,0,info,
+file:aws_metsaregister_2022,values:B6_median,inf,0,info,
+file:aws_metsaregister_2022,values:B6_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B6_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B6_median,unusual_out_of_soft_range,72,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B6_median,min,0.0,info,
+file:aws_metsaregister_2022,values:B6_median,max,1.6353000402450562,info,
+file:aws_metsaregister_2022,values:B7_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:B7_mean,nan,0,info,
+file:aws_metsaregister_2022,values:B7_mean,inf,0,info,
+file:aws_metsaregister_2022,values:B7_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B7_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B7_mean,unusual_out_of_soft_range,76,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B7_mean,min,0.00022957198735614623,info,
+file:aws_metsaregister_2022,values:B7_mean,max,1.5994999408721924,info,
+file:aws_metsaregister_2022,values:B7_median,null,2725904,info,
+file:aws_metsaregister_2022,values:B7_median,nan,0,info,
+file:aws_metsaregister_2022,values:B7_median,inf,0,info,
+file:aws_metsaregister_2022,values:B7_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B7_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B7_median,unusual_out_of_soft_range,82,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B7_median,min,0.0,info,
+file:aws_metsaregister_2022,values:B7_median,max,1.5994999408721924,info,
+file:aws_metsaregister_2022,values:B8_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:B8_mean,nan,0,info,
+file:aws_metsaregister_2022,values:B8_mean,inf,0,info,
+file:aws_metsaregister_2022,values:B8_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B8_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B8_mean,unusual_out_of_soft_range,164,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B8_mean,min,0.0,info,
+file:aws_metsaregister_2022,values:B8_mean,max,1.6103999614715576,info,
+file:aws_metsaregister_2022,values:B8_median,null,2725904,info,
+file:aws_metsaregister_2022,values:B8_median,nan,0,info,
+file:aws_metsaregister_2022,values:B8_median,inf,0,info,
+file:aws_metsaregister_2022,values:B8_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B8_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B8_median,unusual_out_of_soft_range,188,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B8_median,min,0.0,info,
+file:aws_metsaregister_2022,values:B8_median,max,1.6103999614715576,info,
+file:aws_metsaregister_2022,values:B8A_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:B8A_mean,nan,0,info,
+file:aws_metsaregister_2022,values:B8A_mean,inf,0,info,
+file:aws_metsaregister_2022,values:B8A_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B8A_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B8A_mean,unusual_out_of_soft_range,113,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B8A_mean,min,0.0008373540904393767,info,
+file:aws_metsaregister_2022,values:B8A_mean,max,1.500499963760376,info,
+file:aws_metsaregister_2022,values:B8A_median,null,2725904,info,
+file:aws_metsaregister_2022,values:B8A_median,nan,0,info,
+file:aws_metsaregister_2022,values:B8A_median,inf,0,info,
+file:aws_metsaregister_2022,values:B8A_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B8A_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B8A_median,unusual_out_of_soft_range,130,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B8A_median,min,0.0,info,
+file:aws_metsaregister_2022,values:B8A_median,max,1.534600019454956,info,
+file:aws_metsaregister_2022,values:B11_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:B11_mean,nan,0,info,
+file:aws_metsaregister_2022,values:B11_mean,inf,0,info,
+file:aws_metsaregister_2022,values:B11_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B11_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B11_mean,unusual_out_of_soft_range,130,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B11_mean,min,0.00013657587404627397,info,
+file:aws_metsaregister_2022,values:B11_mean,max,1.5003999471664429,info,
+file:aws_metsaregister_2022,values:B11_median,null,2725904,info,
+file:aws_metsaregister_2022,values:B11_median,nan,0,info,
+file:aws_metsaregister_2022,values:B11_median,inf,0,info,
+file:aws_metsaregister_2022,values:B11_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B11_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B11_median,unusual_out_of_soft_range,157,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B11_median,min,0.0,info,
+file:aws_metsaregister_2022,values:B11_median,max,1.5003999471664429,info,
+file:aws_metsaregister_2022,values:B12_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:B12_mean,nan,0,info,
+file:aws_metsaregister_2022,values:B12_mean,inf,0,info,
+file:aws_metsaregister_2022,values:B12_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B12_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B12_mean,unusual_out_of_soft_range,152,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B12_mean,min,0.0,info,
+file:aws_metsaregister_2022,values:B12_mean,max,1.4958000183105469,info,
+file:aws_metsaregister_2022,values:B12_median,null,2725904,info,
+file:aws_metsaregister_2022,values:B12_median,nan,0,info,
+file:aws_metsaregister_2022,values:B12_median,inf,0,info,
+file:aws_metsaregister_2022,values:B12_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:B12_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022,values:B12_median,unusual_out_of_soft_range,196,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022,values:B12_median,min,0.0,info,
+file:aws_metsaregister_2022,values:B12_median,max,1.4967000484466553,info,
+file:aws_metsaregister_2022,values:NDVI_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:NDVI_mean,nan,0,info,
+file:aws_metsaregister_2022,values:NDVI_mean,inf,0,info,
+file:aws_metsaregister_2022,values:NDVI_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:NDVI_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NDVI_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NDVI_mean,min,-0.9999979635079702,info,
+file:aws_metsaregister_2022,values:NDVI_mean,max,0.9999964833259583,info,
+file:aws_metsaregister_2022,values:NDVI_median,null,2725904,info,
+file:aws_metsaregister_2022,values:NDVI_median,nan,0,info,
+file:aws_metsaregister_2022,values:NDVI_median,inf,0,info,
+file:aws_metsaregister_2022,values:NDVI_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:NDVI_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NDVI_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NDVI_median,min,-0.9999980926513672,info,
+file:aws_metsaregister_2022,values:NDVI_median,max,0.999996542930603,info,
+file:aws_metsaregister_2022,values:NDRE_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:NDRE_mean,nan,0,info,
+file:aws_metsaregister_2022,values:NDRE_mean,inf,0,info,
+file:aws_metsaregister_2022,values:NDRE_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:NDRE_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NDRE_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NDRE_mean,min,-0.9999980926513672,info,
+file:aws_metsaregister_2022,values:NDRE_mean,max,0.9999926288922628,info,
+file:aws_metsaregister_2022,values:NDRE_median,null,2725904,info,
+file:aws_metsaregister_2022,values:NDRE_median,nan,0,info,
+file:aws_metsaregister_2022,values:NDRE_median,inf,0,info,
+file:aws_metsaregister_2022,values:NDRE_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:NDRE_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NDRE_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NDRE_median,min,-0.9999978542327881,info,
+file:aws_metsaregister_2022,values:NDRE_median,max,0.999994695186615,info,
+file:aws_metsaregister_2022,values:NDMI_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:NDMI_mean,nan,0,info,
+file:aws_metsaregister_2022,values:NDMI_mean,inf,0,info,
+file:aws_metsaregister_2022,values:NDMI_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:NDMI_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NDMI_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NDMI_mean,min,-0.999990185101827,info,
+file:aws_metsaregister_2022,values:NDMI_mean,max,0.9826146017421376,info,
+file:aws_metsaregister_2022,values:NDMI_median,null,2725904,info,
+file:aws_metsaregister_2022,values:NDMI_median,nan,0,info,
+file:aws_metsaregister_2022,values:NDMI_median,inf,0,info,
+file:aws_metsaregister_2022,values:NDMI_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:NDMI_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NDMI_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NDMI_median,min,-0.9999938607215881,info,
+file:aws_metsaregister_2022,values:NDMI_median,max,0.9999784231185913,info,
+file:aws_metsaregister_2022,values:NBR_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:NBR_mean,nan,0,info,
+file:aws_metsaregister_2022,values:NBR_mean,inf,0,info,
+file:aws_metsaregister_2022,values:NBR_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:NBR_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NBR_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NBR_mean,min,-0.9999882380167643,info,
+file:aws_metsaregister_2022,values:NBR_mean,max,0.9999839266141256,info,
+file:aws_metsaregister_2022,values:NBR_median,null,2725904,info,
+file:aws_metsaregister_2022,values:NBR_median,nan,0,info,
+file:aws_metsaregister_2022,values:NBR_median,inf,0,info,
+file:aws_metsaregister_2022,values:NBR_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:NBR_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NBR_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022,values:NBR_median,min,-0.9999868869781494,info,
+file:aws_metsaregister_2022,values:NBR_median,max,0.999983549118042,info,
+file:aws_metsaregister_2022,values:EVI_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:EVI_mean,nan,0,info,
+file:aws_metsaregister_2022,values:EVI_mean,inf,0,info,
+file:aws_metsaregister_2022,values:EVI_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:EVI_mean,invalid_out_of_hard_range,0,info,"bounds: (-inf, inf)"
+file:aws_metsaregister_2022,values:EVI_mean,unusual_out_of_soft_range,1849,warning,"bounds: (-1.0, 2.5)"
+file:aws_metsaregister_2022,values:EVI_mean,min,-4892.705965216139,info,
+file:aws_metsaregister_2022,values:EVI_mean,max,12866.319058232555,info,
+file:aws_metsaregister_2022,values:EVI_median,null,2725904,info,
+file:aws_metsaregister_2022,values:EVI_median,nan,0,info,
+file:aws_metsaregister_2022,values:EVI_median,inf,0,info,
+file:aws_metsaregister_2022,values:EVI_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:EVI_median,invalid_out_of_hard_range,0,info,"bounds: (-inf, inf)"
+file:aws_metsaregister_2022,values:EVI_median,unusual_out_of_soft_range,176,warning,"bounds: (-1.0, 2.5)"
+file:aws_metsaregister_2022,values:EVI_median,min,-18.597471237182617,info,
+file:aws_metsaregister_2022,values:EVI_median,max,43.86922073364258,info,
+file:aws_metsaregister_2022,values:CIRE_mean,null,2725904,info,
+file:aws_metsaregister_2022,values:CIRE_mean,nan,0,info,
+file:aws_metsaregister_2022,values:CIRE_mean,inf,0,info,
+file:aws_metsaregister_2022,values:CIRE_mean,non_numeric,0,info,
+file:aws_metsaregister_2022,values:CIRE_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, inf)"
+file:aws_metsaregister_2022,values:CIRE_mean,unusual_out_of_soft_range,3338,warning,"bounds: (-1.0, 20.0)"
+file:aws_metsaregister_2022,values:CIRE_mean,min,-1.0,info,
+file:aws_metsaregister_2022,values:CIRE_mean,max,154988.97591993332,info,
+file:aws_metsaregister_2022,values:CIRE_median,null,2725904,info,
+file:aws_metsaregister_2022,values:CIRE_median,nan,0,info,
+file:aws_metsaregister_2022,values:CIRE_median,inf,0,info,
+file:aws_metsaregister_2022,values:CIRE_median,non_numeric,0,info,
+file:aws_metsaregister_2022,values:CIRE_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, inf)"
+file:aws_metsaregister_2022,values:CIRE_median,unusual_out_of_soft_range,365,warning,"bounds: (-1.0, 20.0)"
+file:aws_metsaregister_2022,values:CIRE_median,min,-1.0,info,
+file:aws_metsaregister_2022,values:CIRE_median,max,188599.0,info,
+file:aws_metsaregister_2022,rows,rows_all_values_null(no_usable_pixels),2725904,info,
+file:aws_metsaregister_2022,rows,rows_partially_null,0,info,
+file:aws_metsaregister_2022_reused,inventory,size_bytes,676858438,info,
+file:aws_metsaregister_2022_reused,inventory,rows,1164231,info,
+file:aws_metsaregister_2022_reused,inventory,columns,38,info,id;date_from;date_to;B2_mean;B2_median;B3_mean;B3_median;B4_mean;B4_median;B5_mean;B5_median;B6_mean;B6_median;B7_mean;B7_median;B8_mean;B8_median;B8A_mean;B8A_median;B11_mean;B11_median;B12_mean;B12_median;NDVI_mean;NDVI_median;NDRE_mean;NDRE_median;NDMI_mean;NDMI_median;NBR_mean;NBR_median;EVI_mean;EVI_median;CIRE_mean;CIRE_median;target;split;subregion
+file:aws_metsaregister_2022_reused,inventory,date_from_min,2025-01-01,info,
+file:aws_metsaregister_2022_reused,inventory,date_to_max,2025-12-31,info,
+file:aws_metsaregister_2022_reused,inventory,unique_stands,52872,info,
+file:aws_metsaregister_2022_reused,columns,missing_required_columns,0,info,
+file:aws_metsaregister_2022_reused,columns,all_value_columns_numeric,1,info,
+file:aws_metsaregister_2022_reused,dates,rows_with_unexpected_interval,0,info,date_from not a 2025 10-day window start or date_to not its end
+file:aws_metsaregister_2022_reused,ids,unparseable_ids,0,info,
+file:aws_metsaregister_2022_reused,values:B2_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B2_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B2_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B2_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B2_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B2_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B2_mean,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B2_mean,max,0.9945999830961227,info,
+file:aws_metsaregister_2022_reused,values:B2_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B2_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B2_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B2_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B2_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B2_median,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B2_median,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B2_median,max,1.0032000541687012,info,
+file:aws_metsaregister_2022_reused,values:B3_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B3_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B3_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B3_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B3_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B3_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B3_mean,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B3_mean,max,0.9744000136852264,info,
+file:aws_metsaregister_2022_reused,values:B3_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B3_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B3_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B3_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B3_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B3_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B3_median,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B3_median,max,0.9711999893188477,info,
+file:aws_metsaregister_2022_reused,values:B4_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B4_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B4_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B4_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B4_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B4_mean,unusual_out_of_soft_range,3,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B4_mean,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B4_mean,max,1.0590400099754333,info,
+file:aws_metsaregister_2022_reused,values:B4_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B4_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B4_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B4_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B4_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B4_median,unusual_out_of_soft_range,3,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B4_median,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B4_median,max,1.037600040435791,info,
+file:aws_metsaregister_2022_reused,values:B5_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B5_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B5_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B5_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B5_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B5_mean,unusual_out_of_soft_range,4,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B5_mean,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B5_mean,max,1.1297999918460846,info,
+file:aws_metsaregister_2022_reused,values:B5_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B5_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B5_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B5_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B5_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B5_median,unusual_out_of_soft_range,5,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B5_median,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B5_median,max,1.1275999546051025,info,
+file:aws_metsaregister_2022_reused,values:B6_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B6_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B6_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B6_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B6_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B6_mean,unusual_out_of_soft_range,5,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B6_mean,min,0.0007635036614692912,info,
+file:aws_metsaregister_2022_reused,values:B6_mean,max,1.2211999893188477,info,
+file:aws_metsaregister_2022_reused,values:B6_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B6_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B6_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B6_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B6_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B6_median,unusual_out_of_soft_range,6,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B6_median,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B6_median,max,1.2211999893188477,info,
+file:aws_metsaregister_2022_reused,values:B7_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B7_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B7_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B7_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B7_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B7_mean,unusual_out_of_soft_range,5,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B7_mean,min,0.002447445228645734,info,
+file:aws_metsaregister_2022_reused,values:B7_mean,max,1.2294000387191772,info,
+file:aws_metsaregister_2022_reused,values:B7_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B7_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B7_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B7_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B7_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B7_median,unusual_out_of_soft_range,6,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B7_median,min,0.00139999995008111,info,
+file:aws_metsaregister_2022_reused,values:B7_median,max,1.2294000387191772,info,
+file:aws_metsaregister_2022_reused,values:B8_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B8_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B8_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B8_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B8_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B8_mean,unusual_out_of_soft_range,13,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B8_mean,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B8_mean,max,1.4182000160217285,info,
+file:aws_metsaregister_2022_reused,values:B8_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B8_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B8_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B8_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B8_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B8_median,unusual_out_of_soft_range,14,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B8_median,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B8_median,max,1.4267499446868896,info,
+file:aws_metsaregister_2022_reused,values:B8A_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B8A_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B8A_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B8A_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B8A_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B8A_mean,unusual_out_of_soft_range,7,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B8A_mean,min,0.004244525591846229,info,
+file:aws_metsaregister_2022_reused,values:B8A_mean,max,1.2894999980926514,info,
+file:aws_metsaregister_2022_reused,values:B8A_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B8A_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B8A_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B8A_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B8A_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B8A_median,unusual_out_of_soft_range,7,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B8A_median,min,0.0035000001080334187,info,
+file:aws_metsaregister_2022_reused,values:B8A_median,max,1.2894999980926514,info,
+file:aws_metsaregister_2022_reused,values:B11_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B11_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B11_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B11_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B11_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B11_mean,unusual_out_of_soft_range,12,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B11_mean,min,0.0001883211657812778,info,
+file:aws_metsaregister_2022_reused,values:B11_mean,max,1.385200023651123,info,
+file:aws_metsaregister_2022_reused,values:B11_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B11_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B11_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B11_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B11_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B11_median,unusual_out_of_soft_range,13,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B11_median,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B11_median,max,1.385200023651123,info,
+file:aws_metsaregister_2022_reused,values:B12_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B12_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B12_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B12_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B12_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B12_mean,unusual_out_of_soft_range,12,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B12_mean,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B12_mean,max,1.3317400097846985,info,
+file:aws_metsaregister_2022_reused,values:B12_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:B12_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:B12_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:B12_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:B12_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_metsaregister_2022_reused,values:B12_median,unusual_out_of_soft_range,15,warning,"bounds: (0.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:B12_median,min,0.0,info,
+file:aws_metsaregister_2022_reused,values:B12_median,max,1.3277000188827515,info,
+file:aws_metsaregister_2022_reused,values:NDVI_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:NDVI_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:NDVI_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:NDVI_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:NDVI_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NDVI_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NDVI_mean,min,-0.9999984353780746,info,
+file:aws_metsaregister_2022_reused,values:NDVI_mean,max,0.9999967813491821,info,
+file:aws_metsaregister_2022_reused,values:NDVI_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:NDVI_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:NDVI_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:NDVI_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:NDVI_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NDVI_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NDVI_median,min,-0.9999985098838806,info,
+file:aws_metsaregister_2022_reused,values:NDVI_median,max,0.9999967813491821,info,
+file:aws_metsaregister_2022_reused,values:NDRE_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:NDRE_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:NDRE_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:NDRE_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:NDRE_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NDRE_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NDRE_mean,min,-0.9999985694885254,info,
+file:aws_metsaregister_2022_reused,values:NDRE_mean,max,0.9970396429069283,info,
+file:aws_metsaregister_2022_reused,values:NDRE_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:NDRE_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:NDRE_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:NDRE_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:NDRE_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NDRE_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NDRE_median,min,-0.9999985694885254,info,
+file:aws_metsaregister_2022_reused,values:NDRE_median,max,0.9999943971633911,info,
+file:aws_metsaregister_2022_reused,values:NDMI_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:NDMI_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:NDMI_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:NDMI_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:NDMI_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NDMI_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NDMI_mean,min,-0.9999914169311523,info,
+file:aws_metsaregister_2022_reused,values:NDMI_mean,max,0.9692701785228192,info,
+file:aws_metsaregister_2022_reused,values:NDMI_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:NDMI_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:NDMI_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:NDMI_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:NDMI_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NDMI_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NDMI_median,min,-0.9999914169311523,info,
+file:aws_metsaregister_2022_reused,values:NDMI_median,max,0.9987515807151794,info,
+file:aws_metsaregister_2022_reused,values:NBR_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:NBR_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:NBR_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:NBR_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:NBR_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NBR_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NBR_mean,min,-0.9999909400939941,info,
+file:aws_metsaregister_2022_reused,values:NBR_mean,max,0.9999912977218628,info,
+file:aws_metsaregister_2022_reused,values:NBR_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:NBR_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:NBR_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:NBR_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:NBR_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NBR_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_metsaregister_2022_reused,values:NBR_median,min,-0.9999909400939941,info,
+file:aws_metsaregister_2022_reused,values:NBR_median,max,0.999991238117218,info,
+file:aws_metsaregister_2022_reused,values:EVI_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:EVI_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:EVI_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:EVI_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:EVI_mean,invalid_out_of_hard_range,0,info,"bounds: (-inf, inf)"
+file:aws_metsaregister_2022_reused,values:EVI_mean,unusual_out_of_soft_range,172,warning,"bounds: (-1.0, 2.5)"
+file:aws_metsaregister_2022_reused,values:EVI_mean,min,-291.34715425856797,info,
+file:aws_metsaregister_2022_reused,values:EVI_mean,max,4175.451740764602,info,
+file:aws_metsaregister_2022_reused,values:EVI_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:EVI_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:EVI_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:EVI_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:EVI_median,invalid_out_of_hard_range,0,info,"bounds: (-inf, inf)"
+file:aws_metsaregister_2022_reused,values:EVI_median,unusual_out_of_soft_range,19,warning,"bounds: (-1.0, 2.5)"
+file:aws_metsaregister_2022_reused,values:EVI_median,min,-12.360726356506348,info,
+file:aws_metsaregister_2022_reused,values:EVI_median,max,30.839658737182617,info,
+file:aws_metsaregister_2022_reused,values:CIRE_mean,null,201951,info,
+file:aws_metsaregister_2022_reused,values:CIRE_mean,nan,0,info,
+file:aws_metsaregister_2022_reused,values:CIRE_mean,inf,0,info,
+file:aws_metsaregister_2022_reused,values:CIRE_mean,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:CIRE_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, inf)"
+file:aws_metsaregister_2022_reused,values:CIRE_mean,unusual_out_of_soft_range,331,warning,"bounds: (-1.0, 20.0)"
+file:aws_metsaregister_2022_reused,values:CIRE_mean,min,-1.0,info,
+file:aws_metsaregister_2022_reused,values:CIRE_mean,max,135741.8913477018,info,
+file:aws_metsaregister_2022_reused,values:CIRE_median,null,201951,info,
+file:aws_metsaregister_2022_reused,values:CIRE_median,nan,0,info,
+file:aws_metsaregister_2022_reused,values:CIRE_median,inf,0,info,
+file:aws_metsaregister_2022_reused,values:CIRE_median,non_numeric,0,info,
+file:aws_metsaregister_2022_reused,values:CIRE_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, inf)"
+file:aws_metsaregister_2022_reused,values:CIRE_median,unusual_out_of_soft_range,28,warning,"bounds: (-1.0, 20.0)"
+file:aws_metsaregister_2022_reused,values:CIRE_median,min,-1.0,info,
+file:aws_metsaregister_2022_reused,values:CIRE_median,max,178599.0,info,
+file:aws_metsaregister_2022_reused,rows,rows_all_values_null(no_usable_pixels),201951,info,
+file:aws_metsaregister_2022_reused,rows,rows_partially_null,0,info,
+file:aws_fast_2025_v2,inventory,size_bytes,66512239,info,
+file:aws_fast_2025_v2,inventory,rows,109851,info,
+file:aws_fast_2025_v2,inventory,columns,38,info,id;date_from;date_to;B2_mean;B2_median;B3_mean;B3_median;B4_mean;B4_median;B5_mean;B5_median;B6_mean;B6_median;B7_mean;B7_median;B8_mean;B8_median;B8A_mean;B8A_median;B11_mean;B11_median;B12_mean;B12_median;NDVI_mean;NDVI_median;NDRE_mean;NDRE_median;NDMI_mean;NDMI_median;NBR_mean;NBR_median;EVI_mean;EVI_median;CIRE_mean;CIRE_median;target;split;subregion
+file:aws_fast_2025_v2,inventory,date_from_min,2025-01-11,info,
+file:aws_fast_2025_v2,inventory,date_to_max,2025-12-27,info,
+file:aws_fast_2025_v2,inventory,unique_stands,5000,info,
+file:aws_fast_2025_v2,columns,missing_required_columns,0,info,
+file:aws_fast_2025_v2,columns,all_value_columns_numeric,1,info,
+file:aws_fast_2025_v2,dates,rows_with_unexpected_interval,0,info,date_from not a 2025 10-day window start or date_to not its end
+file:aws_fast_2025_v2,ids,unparseable_ids,0,info,
+file:aws_fast_2025_v2,values:B2_mean,null,17695,info,
+file:aws_fast_2025_v2,values:B2_mean,nan,0,info,
+file:aws_fast_2025_v2,values:B2_mean,inf,0,info,
+file:aws_fast_2025_v2,values:B2_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B2_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B2_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B2_mean,min,0.0,info,
+file:aws_fast_2025_v2,values:B2_mean,max,0.7168437503278255,info,
+file:aws_fast_2025_v2,values:B2_median,null,17695,info,
+file:aws_fast_2025_v2,values:B2_median,nan,0,info,
+file:aws_fast_2025_v2,values:B2_median,inf,0,info,
+file:aws_fast_2025_v2,values:B2_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B2_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B2_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B2_median,min,0.0,info,
+file:aws_fast_2025_v2,values:B2_median,max,0.7197499871253967,info,
+file:aws_fast_2025_v2,values:B3_mean,null,17695,info,
+file:aws_fast_2025_v2,values:B3_mean,nan,0,info,
+file:aws_fast_2025_v2,values:B3_mean,inf,0,info,
+file:aws_fast_2025_v2,values:B3_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B3_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B3_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B3_mean,min,1.538461583550088e-05,info,
+file:aws_fast_2025_v2,values:B3_mean,max,0.7630124948918819,info,
+file:aws_fast_2025_v2,values:B3_median,null,17695,info,
+file:aws_fast_2025_v2,values:B3_median,nan,0,info,
+file:aws_fast_2025_v2,values:B3_median,inf,0,info,
+file:aws_fast_2025_v2,values:B3_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B3_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B3_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B3_median,min,0.0,info,
+file:aws_fast_2025_v2,values:B3_median,max,0.7680500149726868,info,
+file:aws_fast_2025_v2,values:B4_mean,null,17695,info,
+file:aws_fast_2025_v2,values:B4_mean,nan,0,info,
+file:aws_fast_2025_v2,values:B4_mean,inf,0,info,
+file:aws_fast_2025_v2,values:B4_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B4_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B4_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B4_mean,min,0.00033157894779977043,info,
+file:aws_fast_2025_v2,values:B4_mean,max,0.7939937524497509,info,
+file:aws_fast_2025_v2,values:B4_median,null,17695,info,
+file:aws_fast_2025_v2,values:B4_median,nan,0,info,
+file:aws_fast_2025_v2,values:B4_median,inf,0,info,
+file:aws_fast_2025_v2,values:B4_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B4_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B4_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B4_median,min,0.0,info,
+file:aws_fast_2025_v2,values:B4_median,max,0.8044999837875366,info,
+file:aws_fast_2025_v2,values:B5_mean,null,17695,info,
+file:aws_fast_2025_v2,values:B5_mean,nan,0,info,
+file:aws_fast_2025_v2,values:B5_mean,inf,0,info,
+file:aws_fast_2025_v2,values:B5_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B5_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B5_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B5_mean,min,0.004984615424361367,info,
+file:aws_fast_2025_v2,values:B5_mean,max,0.8719062618911266,info,
+file:aws_fast_2025_v2,values:B5_median,null,17695,info,
+file:aws_fast_2025_v2,values:B5_median,nan,0,info,
+file:aws_fast_2025_v2,values:B5_median,inf,0,info,
+file:aws_fast_2025_v2,values:B5_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B5_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B5_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B5_median,min,0.004000000189989805,info,
+file:aws_fast_2025_v2,values:B5_median,max,0.881350040435791,info,
+file:aws_fast_2025_v2,values:B6_mean,null,17695,info,
+file:aws_fast_2025_v2,values:B6_mean,nan,0,info,
+file:aws_fast_2025_v2,values:B6_mean,inf,0,info,
+file:aws_fast_2025_v2,values:B6_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B6_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B6_mean,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B6_mean,min,0.017810062821603048,info,
+file:aws_fast_2025_v2,values:B6_mean,max,1.0177125036716461,info,
+file:aws_fast_2025_v2,values:B6_median,null,17695,info,
+file:aws_fast_2025_v2,values:B6_median,nan,0,info,
+file:aws_fast_2025_v2,values:B6_median,inf,0,info,
+file:aws_fast_2025_v2,values:B6_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B6_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B6_median,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B6_median,min,0.015699999406933784,info,
+file:aws_fast_2025_v2,values:B6_median,max,1.0223500728607178,info,
+file:aws_fast_2025_v2,values:B7_mean,null,17695,info,
+file:aws_fast_2025_v2,values:B7_mean,nan,0,info,
+file:aws_fast_2025_v2,values:B7_mean,inf,0,info,
+file:aws_fast_2025_v2,values:B7_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B7_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B7_mean,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B7_mean,min,0.020415957373111172,info,
+file:aws_fast_2025_v2,values:B7_mean,max,1.022693745791912,info,
+file:aws_fast_2025_v2,values:B7_median,null,17695,info,
+file:aws_fast_2025_v2,values:B7_median,nan,0,info,
+file:aws_fast_2025_v2,values:B7_median,inf,0,info,
+file:aws_fast_2025_v2,values:B7_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B7_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B7_median,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B7_median,min,0.01510000042617321,info,
+file:aws_fast_2025_v2,values:B7_median,max,1.0267999172210693,info,
+file:aws_fast_2025_v2,values:B8_mean,null,17695,info,
+file:aws_fast_2025_v2,values:B8_mean,nan,0,info,
+file:aws_fast_2025_v2,values:B8_mean,inf,0,info,
+file:aws_fast_2025_v2,values:B8_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B8_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B8_mean,unusual_out_of_soft_range,4,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B8_mean,min,0.022827127710618872,info,
+file:aws_fast_2025_v2,values:B8_mean,max,1.1577937453985214,info,
+file:aws_fast_2025_v2,values:B8_median,null,17695,info,
+file:aws_fast_2025_v2,values:B8_median,nan,0,info,
+file:aws_fast_2025_v2,values:B8_median,inf,0,info,
+file:aws_fast_2025_v2,values:B8_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B8_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B8_median,unusual_out_of_soft_range,4,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B8_median,min,0.02005000039935112,info,
+file:aws_fast_2025_v2,values:B8_median,max,1.1672999858856201,info,
+file:aws_fast_2025_v2,values:B8A_mean,null,17695,info,
+file:aws_fast_2025_v2,values:B8A_mean,nan,0,info,
+file:aws_fast_2025_v2,values:B8A_mean,inf,0,info,
+file:aws_fast_2025_v2,values:B8A_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B8A_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B8A_mean,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B8A_mean,min,0.02078989350752152,info,
+file:aws_fast_2025_v2,values:B8A_mean,max,1.0550749935209751,info,
+file:aws_fast_2025_v2,values:B8A_median,null,17695,info,
+file:aws_fast_2025_v2,values:B8A_median,nan,0,info,
+file:aws_fast_2025_v2,values:B8A_median,inf,0,info,
+file:aws_fast_2025_v2,values:B8A_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B8A_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B8A_median,unusual_out_of_soft_range,2,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B8A_median,min,0.019499998539686203,info,
+file:aws_fast_2025_v2,values:B8A_median,max,1.0628999471664429,info,
+file:aws_fast_2025_v2,values:B11_mean,null,17695,info,
+file:aws_fast_2025_v2,values:B11_mean,nan,0,info,
+file:aws_fast_2025_v2,values:B11_mean,inf,0,info,
+file:aws_fast_2025_v2,values:B11_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B11_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B11_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B11_mean,min,0.002899999963119626,info,
+file:aws_fast_2025_v2,values:B11_mean,max,0.6073138796620898,info,
+file:aws_fast_2025_v2,values:B11_median,null,17695,info,
+file:aws_fast_2025_v2,values:B11_median,nan,0,info,
+file:aws_fast_2025_v2,values:B11_median,inf,0,info,
+file:aws_fast_2025_v2,values:B11_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B11_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B11_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B11_median,min,0.0026000000070780516,info,
+file:aws_fast_2025_v2,values:B11_median,max,0.6615999937057495,info,
+file:aws_fast_2025_v2,values:B12_mean,null,17695,info,
+file:aws_fast_2025_v2,values:B12_mean,nan,0,info,
+file:aws_fast_2025_v2,values:B12_mean,inf,0,info,
+file:aws_fast_2025_v2,values:B12_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B12_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B12_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B12_mean,min,0.0012014084460761423,info,
+file:aws_fast_2025_v2,values:B12_mean,max,0.5468558835632661,info,
+file:aws_fast_2025_v2,values:B12_median,null,17695,info,
+file:aws_fast_2025_v2,values:B12_median,nan,0,info,
+file:aws_fast_2025_v2,values:B12_median,inf,0,info,
+file:aws_fast_2025_v2,values:B12_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:B12_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v2,values:B12_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v2,values:B12_median,min,0.000699999975040555,info,
+file:aws_fast_2025_v2,values:B12_median,max,0.5659999847412109,info,
+file:aws_fast_2025_v2,values:NDVI_mean,null,17695,info,
+file:aws_fast_2025_v2,values:NDVI_mean,nan,0,info,
+file:aws_fast_2025_v2,values:NDVI_mean,inf,0,info,
+file:aws_fast_2025_v2,values:NDVI_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:NDVI_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NDVI_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NDVI_mean,min,-0.2375628761947155,info,
+file:aws_fast_2025_v2,values:NDVI_mean,max,0.9957229118598135,info,
+file:aws_fast_2025_v2,values:NDVI_median,null,17695,info,
+file:aws_fast_2025_v2,values:NDVI_median,nan,0,info,
+file:aws_fast_2025_v2,values:NDVI_median,inf,0,info,
+file:aws_fast_2025_v2,values:NDVI_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:NDVI_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NDVI_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NDVI_median,min,-0.238698810338974,info,
+file:aws_fast_2025_v2,values:NDVI_median,max,0.9999944567680359,info,
+file:aws_fast_2025_v2,values:NDRE_mean,null,17695,info,
+file:aws_fast_2025_v2,values:NDRE_mean,nan,0,info,
+file:aws_fast_2025_v2,values:NDRE_mean,inf,0,info,
+file:aws_fast_2025_v2,values:NDRE_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:NDRE_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NDRE_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NDRE_mean,min,-0.28377988934516907,info,
+file:aws_fast_2025_v2,values:NDRE_mean,max,0.8454746573023457,info,
+file:aws_fast_2025_v2,values:NDRE_median,null,17695,info,
+file:aws_fast_2025_v2,values:NDRE_median,nan,0,info,
+file:aws_fast_2025_v2,values:NDRE_median,inf,0,info,
+file:aws_fast_2025_v2,values:NDRE_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:NDRE_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NDRE_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NDRE_median,min,-0.30834266543388367,info,
+file:aws_fast_2025_v2,values:NDRE_median,max,0.8471658229827881,info,
+file:aws_fast_2025_v2,values:NDMI_mean,null,17695,info,
+file:aws_fast_2025_v2,values:NDMI_mean,nan,0,info,
+file:aws_fast_2025_v2,values:NDMI_mean,inf,0,info,
+file:aws_fast_2025_v2,values:NDMI_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:NDMI_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NDMI_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NDMI_mean,min,-0.37315429250399273,info,
+file:aws_fast_2025_v2,values:NDMI_mean,max,0.941581666469574,info,
+file:aws_fast_2025_v2,values:NDMI_median,null,17695,info,
+file:aws_fast_2025_v2,values:NDMI_median,nan,0,info,
+file:aws_fast_2025_v2,values:NDMI_median,inf,0,info,
+file:aws_fast_2025_v2,values:NDMI_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:NDMI_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NDMI_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NDMI_median,min,-0.3966236412525177,info,
+file:aws_fast_2025_v2,values:NDMI_median,max,0.9473000764846802,info,
+file:aws_fast_2025_v2,values:NBR_mean,null,17695,info,
+file:aws_fast_2025_v2,values:NBR_mean,nan,0,info,
+file:aws_fast_2025_v2,values:NBR_mean,inf,0,info,
+file:aws_fast_2025_v2,values:NBR_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:NBR_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NBR_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NBR_mean,min,-0.350383182366689,info,
+file:aws_fast_2025_v2,values:NBR_mean,max,0.9527471661567688,info,
+file:aws_fast_2025_v2,values:NBR_median,null,17695,info,
+file:aws_fast_2025_v2,values:NBR_median,nan,0,info,
+file:aws_fast_2025_v2,values:NBR_median,inf,0,info,
+file:aws_fast_2025_v2,values:NBR_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:NBR_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NBR_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v2,values:NBR_median,min,-0.37417861819267273,info,
+file:aws_fast_2025_v2,values:NBR_median,max,0.9865806102752686,info,
+file:aws_fast_2025_v2,values:EVI_mean,null,17695,info,
+file:aws_fast_2025_v2,values:EVI_mean,nan,0,info,
+file:aws_fast_2025_v2,values:EVI_mean,inf,0,info,
+file:aws_fast_2025_v2,values:EVI_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:EVI_mean,invalid_out_of_hard_range,0,info,"bounds: (-inf, inf)"
+file:aws_fast_2025_v2,values:EVI_mean,unusual_out_of_soft_range,15,warning,"bounds: (-1.0, 2.5)"
+file:aws_fast_2025_v2,values:EVI_mean,min,-184.37018596598259,info,
+file:aws_fast_2025_v2,values:EVI_mean,max,1504.9448031318618,info,
+file:aws_fast_2025_v2,values:EVI_median,null,17695,info,
+file:aws_fast_2025_v2,values:EVI_median,nan,0,info,
+file:aws_fast_2025_v2,values:EVI_median,inf,0,info,
+file:aws_fast_2025_v2,values:EVI_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:EVI_median,invalid_out_of_hard_range,0,info,"bounds: (-inf, inf)"
+file:aws_fast_2025_v2,values:EVI_median,unusual_out_of_soft_range,2,warning,"bounds: (-1.0, 2.5)"
+file:aws_fast_2025_v2,values:EVI_median,min,-9.158923149108887,info,
+file:aws_fast_2025_v2,values:EVI_median,max,4.339646339416504,info,
+file:aws_fast_2025_v2,values:CIRE_mean,null,17695,info,
+file:aws_fast_2025_v2,values:CIRE_mean,nan,0,info,
+file:aws_fast_2025_v2,values:CIRE_mean,inf,0,info,
+file:aws_fast_2025_v2,values:CIRE_mean,non_numeric,0,info,
+file:aws_fast_2025_v2,values:CIRE_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, inf)"
+file:aws_fast_2025_v2,values:CIRE_mean,unusual_out_of_soft_range,16,warning,"bounds: (-1.0, 20.0)"
+file:aws_fast_2025_v2,values:CIRE_mean,min,-0.43635450800259906,info,
+file:aws_fast_2025_v2,values:CIRE_mean,max,11180.67074167101,info,
+file:aws_fast_2025_v2,values:CIRE_median,null,17695,info,
+file:aws_fast_2025_v2,values:CIRE_median,nan,0,info,
+file:aws_fast_2025_v2,values:CIRE_median,inf,0,info,
+file:aws_fast_2025_v2,values:CIRE_median,non_numeric,0,info,
+file:aws_fast_2025_v2,values:CIRE_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, inf)"
+file:aws_fast_2025_v2,values:CIRE_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 20.0)"
+file:aws_fast_2025_v2,values:CIRE_median,min,-0.47135129570961,info,
+file:aws_fast_2025_v2,values:CIRE_median,max,11.085673332214355,info,
+file:aws_fast_2025_v2,rows,rows_all_values_null(no_usable_pixels),17695,info,
+file:aws_fast_2025_v2,rows,rows_partially_null,0,info,
+file:aws_fast_2025_v3,inventory,size_bytes,193809882,info,
+file:aws_fast_2025_v3,inventory,rows,319423,info,
+file:aws_fast_2025_v3,inventory,columns,38,info,id;date_from;date_to;B2_mean;B2_median;B3_mean;B3_median;B4_mean;B4_median;B5_mean;B5_median;B6_mean;B6_median;B7_mean;B7_median;B8_mean;B8_median;B8A_mean;B8A_median;B11_mean;B11_median;B12_mean;B12_median;NDVI_mean;NDVI_median;NDRE_mean;NDRE_median;NDMI_mean;NDMI_median;NBR_mean;NBR_median;EVI_mean;EVI_median;CIRE_mean;CIRE_median;target;split;subregion
+file:aws_fast_2025_v3,inventory,date_from_min,2025-01-11,info,
+file:aws_fast_2025_v3,inventory,date_to_max,2025-12-27,info,
+file:aws_fast_2025_v3,inventory,unique_stands,15000,info,
+file:aws_fast_2025_v3,columns,missing_required_columns,0,info,
+file:aws_fast_2025_v3,columns,all_value_columns_numeric,1,info,
+file:aws_fast_2025_v3,dates,rows_with_unexpected_interval,0,info,date_from not a 2025 10-day window start or date_to not its end
+file:aws_fast_2025_v3,ids,unparseable_ids,0,info,
+file:aws_fast_2025_v3,values:B2_mean,null,50661,info,
+file:aws_fast_2025_v3,values:B2_mean,nan,0,info,
+file:aws_fast_2025_v3,values:B2_mean,inf,0,info,
+file:aws_fast_2025_v3,values:B2_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B2_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B2_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B2_mean,min,0.0,info,
+file:aws_fast_2025_v3,values:B2_mean,max,0.752929461694852,info,
+file:aws_fast_2025_v3,values:B2_median,null,50661,info,
+file:aws_fast_2025_v3,values:B2_median,nan,0,info,
+file:aws_fast_2025_v3,values:B2_median,inf,0,info,
+file:aws_fast_2025_v3,values:B2_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B2_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B2_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B2_median,min,0.0,info,
+file:aws_fast_2025_v3,values:B2_median,max,0.7472000122070312,info,
+file:aws_fast_2025_v3,values:B3_mean,null,50661,info,
+file:aws_fast_2025_v3,values:B3_mean,nan,0,info,
+file:aws_fast_2025_v3,values:B3_mean,inf,0,info,
+file:aws_fast_2025_v3,values:B3_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B3_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B3_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B3_mean,min,0.0,info,
+file:aws_fast_2025_v3,values:B3_mean,max,0.7630124948918819,info,
+file:aws_fast_2025_v3,values:B3_median,null,50661,info,
+file:aws_fast_2025_v3,values:B3_median,nan,0,info,
+file:aws_fast_2025_v3,values:B3_median,inf,0,info,
+file:aws_fast_2025_v3,values:B3_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B3_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B3_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B3_median,min,0.0,info,
+file:aws_fast_2025_v3,values:B3_median,max,0.7680500149726868,info,
+file:aws_fast_2025_v3,values:B4_mean,null,50661,info,
+file:aws_fast_2025_v3,values:B4_mean,nan,0,info,
+file:aws_fast_2025_v3,values:B4_mean,inf,0,info,
+file:aws_fast_2025_v3,values:B4_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B4_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B4_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B4_mean,min,0.0,info,
+file:aws_fast_2025_v3,values:B4_mean,max,0.7939937524497509,info,
+file:aws_fast_2025_v3,values:B4_median,null,50661,info,
+file:aws_fast_2025_v3,values:B4_median,nan,0,info,
+file:aws_fast_2025_v3,values:B4_median,inf,0,info,
+file:aws_fast_2025_v3,values:B4_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B4_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B4_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B4_median,min,0.0,info,
+file:aws_fast_2025_v3,values:B4_median,max,0.8044999837875366,info,
+file:aws_fast_2025_v3,values:B5_mean,null,50661,info,
+file:aws_fast_2025_v3,values:B5_mean,nan,0,info,
+file:aws_fast_2025_v3,values:B5_mean,inf,0,info,
+file:aws_fast_2025_v3,values:B5_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B5_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B5_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B5_mean,min,0.0011347826145103445,info,
+file:aws_fast_2025_v3,values:B5_mean,max,0.8719062618911266,info,
+file:aws_fast_2025_v3,values:B5_median,null,50661,info,
+file:aws_fast_2025_v3,values:B5_median,nan,0,info,
+file:aws_fast_2025_v3,values:B5_median,inf,0,info,
+file:aws_fast_2025_v3,values:B5_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B5_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B5_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B5_median,min,0.0,info,
+file:aws_fast_2025_v3,values:B5_median,max,0.881350040435791,info,
+file:aws_fast_2025_v3,values:B6_mean,null,50661,info,
+file:aws_fast_2025_v3,values:B6_mean,nan,0,info,
+file:aws_fast_2025_v3,values:B6_mean,inf,0,info,
+file:aws_fast_2025_v3,values:B6_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B6_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B6_mean,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B6_mean,min,0.013399999588727951,info,
+file:aws_fast_2025_v3,values:B6_mean,max,1.0177125036716461,info,
+file:aws_fast_2025_v3,values:B6_median,null,50661,info,
+file:aws_fast_2025_v3,values:B6_median,nan,0,info,
+file:aws_fast_2025_v3,values:B6_median,inf,0,info,
+file:aws_fast_2025_v3,values:B6_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B6_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B6_median,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B6_median,min,0.013199999928474426,info,
+file:aws_fast_2025_v3,values:B6_median,max,1.0223500728607178,info,
+file:aws_fast_2025_v3,values:B7_mean,null,50661,info,
+file:aws_fast_2025_v3,values:B7_mean,nan,0,info,
+file:aws_fast_2025_v3,values:B7_mean,inf,0,info,
+file:aws_fast_2025_v3,values:B7_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B7_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B7_mean,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B7_mean,min,0.013500000350177288,info,
+file:aws_fast_2025_v3,values:B7_mean,max,1.022693745791912,info,
+file:aws_fast_2025_v3,values:B7_median,null,50661,info,
+file:aws_fast_2025_v3,values:B7_median,nan,0,info,
+file:aws_fast_2025_v3,values:B7_median,inf,0,info,
+file:aws_fast_2025_v3,values:B7_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B7_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B7_median,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B7_median,min,0.013500000350177288,info,
+file:aws_fast_2025_v3,values:B7_median,max,1.0267999172210693,info,
+file:aws_fast_2025_v3,values:B8_mean,null,50661,info,
+file:aws_fast_2025_v3,values:B8_mean,nan,0,info,
+file:aws_fast_2025_v3,values:B8_mean,inf,0,info,
+file:aws_fast_2025_v3,values:B8_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B8_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B8_mean,unusual_out_of_soft_range,9,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B8_mean,min,0.014000000432133675,info,
+file:aws_fast_2025_v3,values:B8_mean,max,1.1577937453985214,info,
+file:aws_fast_2025_v3,values:B8_median,null,50661,info,
+file:aws_fast_2025_v3,values:B8_median,nan,0,info,
+file:aws_fast_2025_v3,values:B8_median,inf,0,info,
+file:aws_fast_2025_v3,values:B8_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B8_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B8_median,unusual_out_of_soft_range,9,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B8_median,min,0.014000000432133675,info,
+file:aws_fast_2025_v3,values:B8_median,max,1.1672999858856201,info,
+file:aws_fast_2025_v3,values:B8A_mean,null,50661,info,
+file:aws_fast_2025_v3,values:B8A_mean,nan,0,info,
+file:aws_fast_2025_v3,values:B8A_mean,inf,0,info,
+file:aws_fast_2025_v3,values:B8A_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B8A_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B8A_mean,unusual_out_of_soft_range,3,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B8A_mean,min,0.015699999406933784,info,
+file:aws_fast_2025_v3,values:B8A_mean,max,1.0550749935209751,info,
+file:aws_fast_2025_v3,values:B8A_median,null,50661,info,
+file:aws_fast_2025_v3,values:B8A_median,nan,0,info,
+file:aws_fast_2025_v3,values:B8A_median,inf,0,info,
+file:aws_fast_2025_v3,values:B8A_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B8A_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B8A_median,unusual_out_of_soft_range,4,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B8A_median,min,0.015699999406933784,info,
+file:aws_fast_2025_v3,values:B8A_median,max,1.0628999471664429,info,
+file:aws_fast_2025_v3,values:B11_mean,null,50661,info,
+file:aws_fast_2025_v3,values:B11_mean,nan,0,info,
+file:aws_fast_2025_v3,values:B11_mean,inf,0,info,
+file:aws_fast_2025_v3,values:B11_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B11_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B11_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B11_mean,min,0.0027359375256613325,info,
+file:aws_fast_2025_v3,values:B11_mean,max,0.9521692211811359,info,
+file:aws_fast_2025_v3,values:B11_median,null,50661,info,
+file:aws_fast_2025_v3,values:B11_median,nan,0,info,
+file:aws_fast_2025_v3,values:B11_median,inf,0,info,
+file:aws_fast_2025_v3,values:B11_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B11_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B11_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B11_median,min,0.002300000051036477,info,
+file:aws_fast_2025_v3,values:B11_median,max,0.9415000081062317,info,
+file:aws_fast_2025_v3,values:B12_mean,null,50661,info,
+file:aws_fast_2025_v3,values:B12_mean,nan,0,info,
+file:aws_fast_2025_v3,values:B12_mean,inf,0,info,
+file:aws_fast_2025_v3,values:B12_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B12_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B12_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B12_mean,min,0.0019000000320374966,info,
+file:aws_fast_2025_v3,values:B12_mean,max,0.8541153852756207,info,
+file:aws_fast_2025_v3,values:B12_median,null,50661,info,
+file:aws_fast_2025_v3,values:B12_median,nan,0,info,
+file:aws_fast_2025_v3,values:B12_median,inf,0,info,
+file:aws_fast_2025_v3,values:B12_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:B12_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v3,values:B12_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v3,values:B12_median,min,0.0019000000320374966,info,
+file:aws_fast_2025_v3,values:B12_median,max,0.8435999751091003,info,
+file:aws_fast_2025_v3,values:NDVI_mean,null,50661,info,
+file:aws_fast_2025_v3,values:NDVI_mean,nan,0,info,
+file:aws_fast_2025_v3,values:NDVI_mean,inf,0,info,
+file:aws_fast_2025_v3,values:NDVI_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:NDVI_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NDVI_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NDVI_mean,min,-0.21655245407822143,info,
+file:aws_fast_2025_v3,values:NDVI_mean,max,0.9999924053748449,info,
+file:aws_fast_2025_v3,values:NDVI_median,null,50661,info,
+file:aws_fast_2025_v3,values:NDVI_median,nan,0,info,
+file:aws_fast_2025_v3,values:NDVI_median,inf,0,info,
+file:aws_fast_2025_v3,values:NDVI_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:NDVI_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NDVI_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NDVI_median,min,-0.2341076135635376,info,
+file:aws_fast_2025_v3,values:NDVI_median,max,0.9999952912330627,info,
+file:aws_fast_2025_v3,values:NDRE_mean,null,50661,info,
+file:aws_fast_2025_v3,values:NDRE_mean,nan,0,info,
+file:aws_fast_2025_v3,values:NDRE_mean,inf,0,info,
+file:aws_fast_2025_v3,values:NDRE_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:NDRE_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NDRE_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NDRE_mean,min,-0.28377988934516907,info,
+file:aws_fast_2025_v3,values:NDRE_mean,max,0.9715024349482163,info,
+file:aws_fast_2025_v3,values:NDRE_median,null,50661,info,
+file:aws_fast_2025_v3,values:NDRE_median,nan,0,info,
+file:aws_fast_2025_v3,values:NDRE_median,inf,0,info,
+file:aws_fast_2025_v3,values:NDRE_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:NDRE_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NDRE_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NDRE_median,min,-0.30834266543388367,info,
+file:aws_fast_2025_v3,values:NDRE_median,max,0.9999618530273438,info,
+file:aws_fast_2025_v3,values:NDMI_mean,null,50661,info,
+file:aws_fast_2025_v3,values:NDMI_mean,nan,0,info,
+file:aws_fast_2025_v3,values:NDMI_mean,inf,0,info,
+file:aws_fast_2025_v3,values:NDMI_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:NDMI_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NDMI_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NDMI_mean,min,-0.4423663086361355,info,
+file:aws_fast_2025_v3,values:NDMI_mean,max,0.941581666469574,info,
+file:aws_fast_2025_v3,values:NDMI_median,null,50661,info,
+file:aws_fast_2025_v3,values:NDMI_median,nan,0,info,
+file:aws_fast_2025_v3,values:NDMI_median,inf,0,info,
+file:aws_fast_2025_v3,values:NDMI_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:NDMI_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NDMI_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NDMI_median,min,-0.6053760051727295,info,
+file:aws_fast_2025_v3,values:NDMI_median,max,0.941581666469574,info,
+file:aws_fast_2025_v3,values:NBR_mean,null,50661,info,
+file:aws_fast_2025_v3,values:NBR_mean,nan,0,info,
+file:aws_fast_2025_v3,values:NBR_mean,inf,0,info,
+file:aws_fast_2025_v3,values:NBR_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:NBR_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NBR_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NBR_mean,min,-0.40616071224212646,info,
+file:aws_fast_2025_v3,values:NBR_mean,max,0.9725561738014221,info,
+file:aws_fast_2025_v3,values:NBR_median,null,50661,info,
+file:aws_fast_2025_v3,values:NBR_median,nan,0,info,
+file:aws_fast_2025_v3,values:NBR_median,inf,0,info,
+file:aws_fast_2025_v3,values:NBR_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:NBR_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NBR_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v3,values:NBR_median,min,-0.40616071224212646,info,
+file:aws_fast_2025_v3,values:NBR_median,max,0.9725561738014221,info,
+file:aws_fast_2025_v3,values:EVI_mean,null,50661,info,
+file:aws_fast_2025_v3,values:EVI_mean,nan,0,info,
+file:aws_fast_2025_v3,values:EVI_mean,inf,0,info,
+file:aws_fast_2025_v3,values:EVI_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:EVI_mean,invalid_out_of_hard_range,0,info,"bounds: (-inf, inf)"
+file:aws_fast_2025_v3,values:EVI_mean,unusual_out_of_soft_range,86,warning,"bounds: (-1.0, 2.5)"
+file:aws_fast_2025_v3,values:EVI_mean,min,-790.0218462147205,info,
+file:aws_fast_2025_v3,values:EVI_mean,max,1504.9448031318618,info,
+file:aws_fast_2025_v3,values:EVI_median,null,50661,info,
+file:aws_fast_2025_v3,values:EVI_median,nan,0,info,
+file:aws_fast_2025_v3,values:EVI_median,inf,0,info,
+file:aws_fast_2025_v3,values:EVI_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:EVI_median,invalid_out_of_hard_range,0,info,"bounds: (-inf, inf)"
+file:aws_fast_2025_v3,values:EVI_median,unusual_out_of_soft_range,5,warning,"bounds: (-1.0, 2.5)"
+file:aws_fast_2025_v3,values:EVI_median,min,-22.84082794189453,info,
+file:aws_fast_2025_v3,values:EVI_median,max,5.107026100158691,info,
+file:aws_fast_2025_v3,values:CIRE_mean,null,50661,info,
+file:aws_fast_2025_v3,values:CIRE_mean,nan,0,info,
+file:aws_fast_2025_v3,values:CIRE_mean,inf,0,info,
+file:aws_fast_2025_v3,values:CIRE_mean,non_numeric,0,info,
+file:aws_fast_2025_v3,values:CIRE_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, inf)"
+file:aws_fast_2025_v3,values:CIRE_mean,unusual_out_of_soft_range,112,warning,"bounds: (-1.0, 20.0)"
+file:aws_fast_2025_v3,values:CIRE_mean,min,-0.43635450800259906,info,
+file:aws_fast_2025_v3,values:CIRE_mean,max,40242.41995481275,info,
+file:aws_fast_2025_v3,values:CIRE_median,null,50661,info,
+file:aws_fast_2025_v3,values:CIRE_median,nan,0,info,
+file:aws_fast_2025_v3,values:CIRE_median,inf,0,info,
+file:aws_fast_2025_v3,values:CIRE_median,non_numeric,0,info,
+file:aws_fast_2025_v3,values:CIRE_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, inf)"
+file:aws_fast_2025_v3,values:CIRE_median,unusual_out_of_soft_range,2,warning,"bounds: (-1.0, 20.0)"
+file:aws_fast_2025_v3,values:CIRE_median,min,-0.47135129570961,info,
+file:aws_fast_2025_v3,values:CIRE_median,max,26199.0,info,
+file:aws_fast_2025_v3,rows,rows_all_values_null(no_usable_pixels),50661,info,
+file:aws_fast_2025_v3,rows,rows_partially_null,0,info,
+file:aws_fast_2025_v4,inventory,size_bytes,287532984,info,
+file:aws_fast_2025_v4,inventory,rows,473709,info,
+file:aws_fast_2025_v4,inventory,columns,38,info,id;date_from;date_to;B2_mean;B2_median;B3_mean;B3_median;B4_mean;B4_median;B5_mean;B5_median;B6_mean;B6_median;B7_mean;B7_median;B8_mean;B8_median;B8A_mean;B8A_median;B11_mean;B11_median;B12_mean;B12_median;NDVI_mean;NDVI_median;NDRE_mean;NDRE_median;NDMI_mean;NDMI_median;NBR_mean;NBR_median;EVI_mean;EVI_median;CIRE_mean;CIRE_median;target;split;subregion
+file:aws_fast_2025_v4,inventory,date_from_min,2025-01-11,info,
+file:aws_fast_2025_v4,inventory,date_to_max,2025-12-27,info,
+file:aws_fast_2025_v4,inventory,unique_stands,22231,info,
+file:aws_fast_2025_v4,columns,missing_required_columns,0,info,
+file:aws_fast_2025_v4,columns,all_value_columns_numeric,1,info,
+file:aws_fast_2025_v4,dates,rows_with_unexpected_interval,0,info,date_from not a 2025 10-day window start or date_to not its end
+file:aws_fast_2025_v4,ids,unparseable_ids,0,info,
+file:aws_fast_2025_v4,values:B2_mean,null,74945,info,
+file:aws_fast_2025_v4,values:B2_mean,nan,0,info,
+file:aws_fast_2025_v4,values:B2_mean,inf,0,info,
+file:aws_fast_2025_v4,values:B2_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B2_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B2_mean,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B2_mean,min,0.0,info,
+file:aws_fast_2025_v4,values:B2_mean,max,1.3289999961853027,info,
+file:aws_fast_2025_v4,values:B2_median,null,74945,info,
+file:aws_fast_2025_v4,values:B2_median,nan,0,info,
+file:aws_fast_2025_v4,values:B2_median,inf,0,info,
+file:aws_fast_2025_v4,values:B2_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B2_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B2_median,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B2_median,min,0.0,info,
+file:aws_fast_2025_v4,values:B2_median,max,1.327199935913086,info,
+file:aws_fast_2025_v4,values:B3_mean,null,74945,info,
+file:aws_fast_2025_v4,values:B3_mean,nan,0,info,
+file:aws_fast_2025_v4,values:B3_mean,inf,0,info,
+file:aws_fast_2025_v4,values:B3_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B3_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B3_mean,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B3_mean,min,0.0,info,
+file:aws_fast_2025_v4,values:B3_mean,max,1.1863999962806702,info,
+file:aws_fast_2025_v4,values:B3_median,null,74945,info,
+file:aws_fast_2025_v4,values:B3_median,nan,0,info,
+file:aws_fast_2025_v4,values:B3_median,inf,0,info,
+file:aws_fast_2025_v4,values:B3_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B3_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B3_median,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B3_median,min,0.0,info,
+file:aws_fast_2025_v4,values:B3_median,max,1.1772000789642334,info,
+file:aws_fast_2025_v4,values:B4_mean,null,74945,info,
+file:aws_fast_2025_v4,values:B4_mean,nan,0,info,
+file:aws_fast_2025_v4,values:B4_mean,inf,0,info,
+file:aws_fast_2025_v4,values:B4_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B4_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B4_mean,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B4_mean,min,0.0,info,
+file:aws_fast_2025_v4,values:B4_mean,max,1.08160001039505,info,
+file:aws_fast_2025_v4,values:B4_median,null,74945,info,
+file:aws_fast_2025_v4,values:B4_median,nan,0,info,
+file:aws_fast_2025_v4,values:B4_median,inf,0,info,
+file:aws_fast_2025_v4,values:B4_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B4_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B4_median,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B4_median,min,0.0,info,
+file:aws_fast_2025_v4,values:B4_median,max,1.0743999481201172,info,
+file:aws_fast_2025_v4,values:B5_mean,null,74945,info,
+file:aws_fast_2025_v4,values:B5_mean,nan,0,info,
+file:aws_fast_2025_v4,values:B5_mean,inf,0,info,
+file:aws_fast_2025_v4,values:B5_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B5_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B5_mean,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B5_mean,min,0.0009106382814728067,info,
+file:aws_fast_2025_v4,values:B5_mean,max,1.065824955701828,info,
+file:aws_fast_2025_v4,values:B5_median,null,74945,info,
+file:aws_fast_2025_v4,values:B5_median,nan,0,info,
+file:aws_fast_2025_v4,values:B5_median,inf,0,info,
+file:aws_fast_2025_v4,values:B5_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B5_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B5_median,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B5_median,min,0.0,info,
+file:aws_fast_2025_v4,values:B5_median,max,1.0822999477386475,info,
+file:aws_fast_2025_v4,values:B6_mean,null,74945,info,
+file:aws_fast_2025_v4,values:B6_mean,nan,0,info,
+file:aws_fast_2025_v4,values:B6_mean,inf,0,info,
+file:aws_fast_2025_v4,values:B6_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B6_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B6_mean,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B6_mean,min,0.0035259258691911345,info,
+file:aws_fast_2025_v4,values:B6_mean,max,1.0067999958992004,info,
+file:aws_fast_2025_v4,values:B6_median,null,74945,info,
+file:aws_fast_2025_v4,values:B6_median,nan,0,info,
+file:aws_fast_2025_v4,values:B6_median,inf,0,info,
+file:aws_fast_2025_v4,values:B6_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B6_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B6_median,unusual_out_of_soft_range,2,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B6_median,min,0.0,info,
+file:aws_fast_2025_v4,values:B6_median,max,1.0166499614715576,info,
+file:aws_fast_2025_v4,values:B7_mean,null,74945,info,
+file:aws_fast_2025_v4,values:B7_mean,nan,0,info,
+file:aws_fast_2025_v4,values:B7_mean,inf,0,info,
+file:aws_fast_2025_v4,values:B7_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B7_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B7_mean,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B7_mean,min,0.006967000011354685,info,
+file:aws_fast_2025_v4,values:B7_mean,max,1.027866651614507,info,
+file:aws_fast_2025_v4,values:B7_median,null,74945,info,
+file:aws_fast_2025_v4,values:B7_median,nan,0,info,
+file:aws_fast_2025_v4,values:B7_median,inf,0,info,
+file:aws_fast_2025_v4,values:B7_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B7_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B7_median,unusual_out_of_soft_range,1,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B7_median,min,0.0052999998442828655,info,
+file:aws_fast_2025_v4,values:B7_median,max,1.0927000045776367,info,
+file:aws_fast_2025_v4,values:B8_mean,null,74945,info,
+file:aws_fast_2025_v4,values:B8_mean,nan,0,info,
+file:aws_fast_2025_v4,values:B8_mean,inf,0,info,
+file:aws_fast_2025_v4,values:B8_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B8_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B8_mean,unusual_out_of_soft_range,6,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B8_mean,min,0.011019000003580004,info,
+file:aws_fast_2025_v4,values:B8_mean,max,1.2111999988555908,info,
+file:aws_fast_2025_v4,values:B8_median,null,74945,info,
+file:aws_fast_2025_v4,values:B8_median,nan,0,info,
+file:aws_fast_2025_v4,values:B8_median,inf,0,info,
+file:aws_fast_2025_v4,values:B8_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B8_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B8_median,unusual_out_of_soft_range,6,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B8_median,min,0.0,info,
+file:aws_fast_2025_v4,values:B8_median,max,1.2120000123977661,info,
+file:aws_fast_2025_v4,values:B8A_mean,null,74945,info,
+file:aws_fast_2025_v4,values:B8A_mean,nan,0,info,
+file:aws_fast_2025_v4,values:B8A_mean,inf,0,info,
+file:aws_fast_2025_v4,values:B8A_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B8A_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B8A_mean,unusual_out_of_soft_range,2,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B8A_mean,min,0.010163999968208373,info,
+file:aws_fast_2025_v4,values:B8A_mean,max,1.0664833287398021,info,
+file:aws_fast_2025_v4,values:B8A_median,null,74945,info,
+file:aws_fast_2025_v4,values:B8A_median,nan,0,info,
+file:aws_fast_2025_v4,values:B8A_median,inf,0,info,
+file:aws_fast_2025_v4,values:B8A_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B8A_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B8A_median,unusual_out_of_soft_range,3,warning,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B8A_median,min,0.00925000011920929,info,
+file:aws_fast_2025_v4,values:B8A_median,max,1.0895500183105469,info,
+file:aws_fast_2025_v4,values:B11_mean,null,74945,info,
+file:aws_fast_2025_v4,values:B11_mean,nan,0,info,
+file:aws_fast_2025_v4,values:B11_mean,inf,0,info,
+file:aws_fast_2025_v4,values:B11_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B11_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B11_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B11_mean,min,0.001532500003449968,info,
+file:aws_fast_2025_v4,values:B11_mean,max,0.9521692211811359,info,
+file:aws_fast_2025_v4,values:B11_median,null,74945,info,
+file:aws_fast_2025_v4,values:B11_median,nan,0,info,
+file:aws_fast_2025_v4,values:B11_median,inf,0,info,
+file:aws_fast_2025_v4,values:B11_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B11_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B11_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B11_median,min,0.00139999995008111,info,
+file:aws_fast_2025_v4,values:B11_median,max,0.9415000081062317,info,
+file:aws_fast_2025_v4,values:B12_mean,null,74945,info,
+file:aws_fast_2025_v4,values:B12_mean,nan,0,info,
+file:aws_fast_2025_v4,values:B12_mean,inf,0,info,
+file:aws_fast_2025_v4,values:B12_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B12_mean,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B12_mean,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B12_mean,min,0.0006212765959434951,info,
+file:aws_fast_2025_v4,values:B12_mean,max,0.8541153852756207,info,
+file:aws_fast_2025_v4,values:B12_median,null,74945,info,
+file:aws_fast_2025_v4,values:B12_median,nan,0,info,
+file:aws_fast_2025_v4,values:B12_median,inf,0,info,
+file:aws_fast_2025_v4,values:B12_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:B12_median,invalid_out_of_hard_range,0,info,"bounds: (0.0, inf)"
+file:aws_fast_2025_v4,values:B12_median,unusual_out_of_soft_range,0,info,"bounds: (0.0, 1.0)"
+file:aws_fast_2025_v4,values:B12_median,min,0.0,info,
+file:aws_fast_2025_v4,values:B12_median,max,0.8435999751091003,info,
+file:aws_fast_2025_v4,values:NDVI_mean,null,74945,info,
+file:aws_fast_2025_v4,values:NDVI_mean,nan,0,info,
+file:aws_fast_2025_v4,values:NDVI_mean,inf,0,info,
+file:aws_fast_2025_v4,values:NDVI_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:NDVI_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NDVI_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NDVI_mean,min,-0.574445329606533,info,
+file:aws_fast_2025_v4,values:NDVI_mean,max,0.9999949038028717,info,
+file:aws_fast_2025_v4,values:NDVI_median,null,74945,info,
+file:aws_fast_2025_v4,values:NDVI_median,nan,0,info,
+file:aws_fast_2025_v4,values:NDVI_median,inf,0,info,
+file:aws_fast_2025_v4,values:NDVI_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:NDVI_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NDVI_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NDVI_median,min,-0.9999688863754272,info,
+file:aws_fast_2025_v4,values:NDVI_median,max,0.9999958276748657,info,
+file:aws_fast_2025_v4,values:NDRE_mean,null,74945,info,
+file:aws_fast_2025_v4,values:NDRE_mean,nan,0,info,
+file:aws_fast_2025_v4,values:NDRE_mean,inf,0,info,
+file:aws_fast_2025_v4,values:NDRE_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:NDRE_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NDRE_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NDRE_mean,min,-0.6389504633843899,info,
+file:aws_fast_2025_v4,values:NDRE_mean,max,0.9715024349482163,info,
+file:aws_fast_2025_v4,values:NDRE_median,null,74945,info,
+file:aws_fast_2025_v4,values:NDRE_median,nan,0,info,
+file:aws_fast_2025_v4,values:NDRE_median,inf,0,info,
+file:aws_fast_2025_v4,values:NDRE_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:NDRE_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NDRE_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NDRE_median,min,-0.9999697208404541,info,
+file:aws_fast_2025_v4,values:NDRE_median,max,0.9999618530273438,info,
+file:aws_fast_2025_v4,values:NDMI_mean,null,74945,info,
+file:aws_fast_2025_v4,values:NDMI_mean,nan,0,info,
+file:aws_fast_2025_v4,values:NDMI_mean,inf,0,info,
+file:aws_fast_2025_v4,values:NDMI_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:NDMI_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NDMI_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NDMI_mean,min,-0.650098018348217,info,
+file:aws_fast_2025_v4,values:NDMI_mean,max,0.9167807102203369,info,
+file:aws_fast_2025_v4,values:NDMI_median,null,74945,info,
+file:aws_fast_2025_v4,values:NDMI_median,nan,0,info,
+file:aws_fast_2025_v4,values:NDMI_median,inf,0,info,
+file:aws_fast_2025_v4,values:NDMI_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:NDMI_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NDMI_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NDMI_median,min,-0.9999823570251465,info,
+file:aws_fast_2025_v4,values:NDMI_median,max,0.9473000764846802,info,
+file:aws_fast_2025_v4,values:NBR_mean,null,74945,info,
+file:aws_fast_2025_v4,values:NBR_mean,nan,0,info,
+file:aws_fast_2025_v4,values:NBR_mean,inf,0,info,
+file:aws_fast_2025_v4,values:NBR_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:NBR_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NBR_mean,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NBR_mean,min,-0.5961542800068855,info,
+file:aws_fast_2025_v4,values:NBR_mean,max,0.9570542878292977,info,
+file:aws_fast_2025_v4,values:NBR_median,null,74945,info,
+file:aws_fast_2025_v4,values:NBR_median,nan,0,info,
+file:aws_fast_2025_v4,values:NBR_median,inf,0,info,
+file:aws_fast_2025_v4,values:NBR_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:NBR_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NBR_median,unusual_out_of_soft_range,0,info,"bounds: (-1.0, 1.0)"
+file:aws_fast_2025_v4,values:NBR_median,min,-0.999970555305481,info,
+file:aws_fast_2025_v4,values:NBR_median,max,0.9999598264694214,info,
+file:aws_fast_2025_v4,values:EVI_mean,null,74945,info,
+file:aws_fast_2025_v4,values:EVI_mean,nan,0,info,
+file:aws_fast_2025_v4,values:EVI_mean,inf,0,info,
+file:aws_fast_2025_v4,values:EVI_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:EVI_mean,invalid_out_of_hard_range,0,info,"bounds: (-inf, inf)"
+file:aws_fast_2025_v4,values:EVI_mean,unusual_out_of_soft_range,98,warning,"bounds: (-1.0, 2.5)"
+file:aws_fast_2025_v4,values:EVI_mean,min,-446.91344134142514,info,
+file:aws_fast_2025_v4,values:EVI_mean,max,404.72685634983435,info,
+file:aws_fast_2025_v4,values:EVI_median,null,74945,info,
+file:aws_fast_2025_v4,values:EVI_median,nan,0,info,
+file:aws_fast_2025_v4,values:EVI_median,inf,0,info,
+file:aws_fast_2025_v4,values:EVI_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:EVI_median,invalid_out_of_hard_range,0,info,"bounds: (-inf, inf)"
+file:aws_fast_2025_v4,values:EVI_median,unusual_out_of_soft_range,6,warning,"bounds: (-1.0, 2.5)"
+file:aws_fast_2025_v4,values:EVI_median,min,-9.158923149108887,info,
+file:aws_fast_2025_v4,values:EVI_median,max,5.107026100158691,info,
+file:aws_fast_2025_v4,values:CIRE_mean,null,74945,info,
+file:aws_fast_2025_v4,values:CIRE_mean,nan,0,info,
+file:aws_fast_2025_v4,values:CIRE_mean,inf,0,info,
+file:aws_fast_2025_v4,values:CIRE_mean,non_numeric,0,info,
+file:aws_fast_2025_v4,values:CIRE_mean,invalid_out_of_hard_range,0,info,"bounds: (-1.0, inf)"
+file:aws_fast_2025_v4,values:CIRE_mean,unusual_out_of_soft_range,175,warning,"bounds: (-1.0, 20.0)"
+file:aws_fast_2025_v4,values:CIRE_mean,min,-0.4533883810043335,info,
+file:aws_fast_2025_v4,values:CIRE_mean,max,40242.41995481275,info,
+file:aws_fast_2025_v4,values:CIRE_median,null,74945,info,
+file:aws_fast_2025_v4,values:CIRE_median,nan,0,info,
+file:aws_fast_2025_v4,values:CIRE_median,inf,0,info,
+file:aws_fast_2025_v4,values:CIRE_median,non_numeric,0,info,
+file:aws_fast_2025_v4,values:CIRE_median,invalid_out_of_hard_range,0,info,"bounds: (-1.0, inf)"
+file:aws_fast_2025_v4,values:CIRE_median,unusual_out_of_soft_range,6,warning,"bounds: (-1.0, 20.0)"
+file:aws_fast_2025_v4,values:CIRE_median,min,-1.0,info,
+file:aws_fast_2025_v4,values:CIRE_median,max,26199.0,info,
+file:aws_fast_2025_v4,rows,rows_all_values_null(no_usable_pixels),74945,info,
+file:aws_fast_2025_v4,rows,rows_partially_null,0,info,
+file:aws_metsaregister_2022,groups,groups,161,info,
+file:aws_metsaregister_2022,groups,groups_without_done_json,0,info,
+file:aws_metsaregister_2022,groups,done_json_rows_minus_csv_rows,0,info,
+file:aws_metsaregister_2022_reused,groups,groups,136,info,
+file:aws_metsaregister_2022_reused,groups,groups_without_done_json,0,info,
+file:aws_metsaregister_2022_reused,groups,done_json_rows_minus_csv_rows,0,info,
+file:aws_fast_2025_v2,groups,groups,50,info,
+file:aws_fast_2025_v2,groups,groups_without_done_json,0,info,
+file:aws_fast_2025_v2,groups,done_json_rows_minus_csv_rows,0,info,
+file:aws_fast_2025_v3,groups,groups,19,info,
+file:aws_fast_2025_v3,groups,groups_without_done_json,0,info,
+file:aws_fast_2025_v3,groups,done_json_rows_minus_csv_rows,0,info,
+file:aws_fast_2025_v4,groups,groups,56,info,
+file:aws_fast_2025_v4,groups,groups_without_done_json,0,info,
+file:aws_fast_2025_v4,groups,done_json_rows_minus_csv_rows,0,info,
+file:aws_metsaregister_2022,ids_in_unique_gpkg,stands_not_in_unique,0,info,
+file:aws_metsaregister_2022,ids_in_unique_gpkg,rows_not_in_unique,0,info,
+file:aws_metsaregister_2022_reused,ids_in_unique_gpkg,stands_not_in_unique,0,info,
+file:aws_metsaregister_2022_reused,ids_in_unique_gpkg,rows_not_in_unique,0,info,
+file:aws_fast_2025_v2,ids_in_unique_gpkg,stands_not_in_unique,314,warning,reused team run: extra stands are dropped by the merge
+file:aws_fast_2025_v2,ids_in_unique_gpkg,rows_not_in_unique,6825,warning,
+file:aws_fast_2025_v3,ids_in_unique_gpkg,stands_not_in_unique,934,warning,reused team run: extra stands are dropped by the merge
+file:aws_fast_2025_v3,ids_in_unique_gpkg,rows_not_in_unique,19641,warning,
+file:aws_fast_2025_v4,ids_in_unique_gpkg,stands_not_in_unique,1236,warning,reused team run: extra stands are dropped by the merge
+file:aws_fast_2025_v4,ids_in_unique_gpkg,rows_not_in_unique,26100,warning,
+file:aws_metsaregister_2022,duplicate_rows_within_file,stand_intervals_with_more_than_one_row,0,info,
+file:aws_metsaregister_2022,duplicate_rows_within_file,of_which_with_different_values,0,info,
+file:aws_metsaregister_2022_reused,duplicate_rows_within_file,stand_intervals_with_more_than_one_row,0,info,
+file:aws_metsaregister_2022_reused,duplicate_rows_within_file,of_which_with_different_values,0,info,
+file:aws_fast_2025_v2,duplicate_rows_within_file,stand_intervals_with_more_than_one_row,0,info,
+file:aws_fast_2025_v2,duplicate_rows_within_file,of_which_with_different_values,0,info,
+file:aws_fast_2025_v3,duplicate_rows_within_file,stand_intervals_with_more_than_one_row,0,info,
+file:aws_fast_2025_v3,duplicate_rows_within_file,of_which_with_different_values,0,info,
+file:aws_fast_2025_v4,duplicate_rows_within_file,stand_intervals_with_more_than_one_row,0,info,
+file:aws_fast_2025_v4,duplicate_rows_within_file,of_which_with_different_values,0,info,
+file:aws_metsaregister_2022,duplicate_queries_within_run,stand_intervals_computed_more_than_once,0,info,from group audits (every stand-window computation is audited)
+file:aws_metsaregister_2022_reused,duplicate_queries_within_run,stand_intervals_computed_more_than_once,0,info,from group audits (every stand-window computation is audited)
+file:aws_fast_2025_v2,duplicate_queries_within_run,stand_intervals_computed_more_than_once,0,info,from group audits (every stand-window computation is audited)
+file:aws_fast_2025_v3,duplicate_queries_within_run,stand_intervals_computed_more_than_once,0,info,from group audits (every stand-window computation is audited)
+file:aws_fast_2025_v4,duplicate_queries_within_run,stand_intervals_computed_more_than_once,0,info,from group audits (every stand-window computation is audited)
+cross_file,stands_in_multiple_files,stands,10794,warning,merge keeps the first file in merge order
+cross_file,2022_main_vs_reused_overlap,stands,0,info,the 2022 main run and the reused re-download should be disjoint
+cross_file,aws_fast_2025_v2__vs__aws_fast_2025_v3,shared_stand_intervals,65785,info,
+cross_file,aws_fast_2025_v2__vs__aws_fast_2025_v3,shared_with_different_values,0,info,
+cross_file,aws_fast_2025_v2__vs__aws_fast_2025_v4,shared_stand_intervals,69532,info,
+cross_file,aws_fast_2025_v2__vs__aws_fast_2025_v4,shared_with_different_values,0,info,
+cross_file,aws_fast_2025_v3__vs__aws_fast_2025_v4,shared_stand_intervals,144875,info,
+cross_file,aws_fast_2025_v3__vs__aws_fast_2025_v4,shared_with_different_values,0,info,
+coverage,unique_gpkg_stands,total,703502,info,
+coverage,unique_gpkg_stands,with_sentinel2,703502,info,
+coverage,unique_gpkg_stands,missing_entirely,0,info,
+coverage,unique_gpkg_stands,missing_entirely_and_in_split,0,info,
+coverage,unique_gpkg_stands,missing_entirely_and_outside_split,0,info,stands outside all subregions; also skipped by the merge
+coverage,unique_gpkg_stands,with_duplicate_request_results_in_source_file,0,info,
+coverage,unique_gpkg_stands,with_duplicate_rows_in_any_file,0,info,
+coverage,unique_gpkg_stands,in_more_than_one_file,10107,warning,
+coverage,unique_gpkg_stands,queried_in_more_than_one_run,10107,warning,"intentional: 52,872 CDSE-era stands re-downloaded with AWS; v2-v4 overlaps"
+coverage,source_file_stands,aws_metsaregister_2022,622086,info,
+coverage,source_file_stands,aws_metsaregister_2022_reused,52872,info,
+coverage,source_file_stands,aws_fast_2025_v2,4686,info,
+coverage,source_file_stands,aws_fast_2025_v3,11234,info,
+coverage,source_file_stands,aws_fast_2025_v4,12624,info,
+coverage,time_series_stands,not_in_unique_gpkg,1717,warning,all from reused team runs; not in the merged output
+intervals,expected,windows_per_stand,37,info,"2025-01-01..2025-12-31, 10-day, half-open"
+intervals,stands_with_data,complete_all_windows,0,info,
+intervals,stands_with_data,with_missing_windows,703502,warning,all explained by the scene filter unless missing_but_scene_available/missing_without_audit > 0
+intervals,stands_with_data,missing_stand_windows_total,10747574,info,
+intervals,stands_with_data,missing_no_scene_in_window,10747574,info,no Sentinel-2 scene with eo:cloud_cover <= 30 intersected the stand in the window (downloader scene filter)
+intervals,stands_with_data,missing_but_scene_available,0,info,
+intervals,stands_with_data,missing_without_audit,0,info,
+intervals,windows_present_per_stand,count,703502.0,info,
+intervals,windows_present_per_stand,mean,21.7227527427072,info,
+intervals,windows_present_per_stand,std,2.2419086319141397,info,
+intervals,windows_present_per_stand,min,18.0,info,
+intervals,windows_present_per_stand,1%,18.0,info,
+intervals,windows_present_per_stand,5%,19.0,info,
+intervals,windows_present_per_stand,50%,21.0,info,
+intervals,windows_present_per_stand,95%,26.0,info,
+intervals,windows_present_per_stand,max,29.0,info,
+intervals,window:2025-01-01,stands_with_row,36814,info,
+intervals,window:2025-01-11,stands_with_row,289697,info,
+intervals,window:2025-01-21,stands_with_row,0,info,
+intervals,window:2025-01-31,stands_with_row,549894,info,
+intervals,window:2025-02-10,stands_with_row,308650,info,
+intervals,window:2025-02-20,stands_with_row,550193,info,
+intervals,window:2025-03-02,stands_with_row,274606,info,
+intervals,window:2025-03-12,stands_with_row,521158,info,
+intervals,window:2025-03-22,stands_with_row,703502,info,
+intervals,window:2025-04-01,stands_with_row,703502,info,
+intervals,window:2025-04-11,stands_with_row,703502,info,
+intervals,window:2025-04-21,stands_with_row,106545,info,
+intervals,window:2025-05-01,stands_with_row,439868,info,
+intervals,window:2025-05-11,stands_with_row,638331,info,
+intervals,window:2025-05-21,stands_with_row,313275,info,
+intervals,window:2025-05-31,stands_with_row,703502,info,
+intervals,window:2025-06-10,stands_with_row,703502,info,
+intervals,window:2025-06-20,stands_with_row,342515,info,
+intervals,window:2025-06-30,stands_with_row,703502,info,
+intervals,window:2025-07-10,stands_with_row,703502,info,
+intervals,window:2025-07-20,stands_with_row,410310,info,
+intervals,window:2025-07-30,stands_with_row,564721,info,
+intervals,window:2025-08-09,stands_with_row,547859,info,
+intervals,window:2025-08-19,stands_with_row,157429,info,
+intervals,window:2025-08-29,stands_with_row,537477,info,
+intervals,window:2025-09-08,stands_with_row,692582,info,
+intervals,window:2025-09-18,stands_with_row,433896,info,
+intervals,window:2025-09-28,stands_with_row,690542,info,
+intervals,window:2025-10-08,stands_with_row,493655,info,
+intervals,window:2025-10-18,stands_with_row,703381,info,
+intervals,window:2025-10-28,stands_with_row,837,info,
+intervals,window:2025-11-07,stands_with_row,283648,info,
+intervals,window:2025-11-17,stands_with_row,161695,info,
+intervals,window:2025-11-27,stands_with_row,66670,info,
+intervals,window:2025-12-07,stands_with_row,0,info,
+intervals,window:2025-12-17,stands_with_row,220590,info,
+intervals,window:2025-12-27,stands_with_row,20648,info,
+valid_pixels,rows,rows_no_usable_pixels,3026786,warning,"all statistics null: no SCL 4/5/6 pixel (cloud, shadow, snow, nodata)"
+valid_pixels,rows,rows_usable,12255214,info,
+valid_pixels,stands,stands_with_at_least_one_unusable_window,691195,info,
+valid_pixels,stands,stands_with_no_usable_window,0,info,
+valid_pixels,stands,stands_with_valid_pixel_audit,703502,info,
+valid_pixels,stands,stands_without_valid_pixel_audit,0,info,
+valid_pixels,consistency,rows_where_null_values_disagree_with_valid_pixels,0,info,
+valid_pixels,consistency,rows_written_without_candidate_scene,0,info,
+valid_pixels,usable_windows_per_stand,count,703502.0,info,
+valid_pixels,usable_windows_per_stand,mean,17.420297312587596,info,
+valid_pixels,usable_windows_per_stand,std,2.429932563181305,info,
+valid_pixels,usable_windows_per_stand,min,8.0,info,
+valid_pixels,usable_windows_per_stand,1%,12.0,info,
+valid_pixels,usable_windows_per_stand,5%,14.0,info,
+valid_pixels,usable_windows_per_stand,50%,17.0,info,
+valid_pixels,usable_windows_per_stand,95%,22.0,info,
+valid_pixels,usable_windows_per_stand,max,27.0,info,
+valid_pixels,window:2025-01-01,stands_no_usable_pixels,20794,info,
+valid_pixels,window:2025-01-11,stands_no_usable_pixels,74653,info,
+valid_pixels,window:2025-01-21,stands_no_usable_pixels,0,info,
+valid_pixels,window:2025-01-31,stands_no_usable_pixels,234025,info,
+valid_pixels,window:2025-02-10,stands_no_usable_pixels,159669,info,
+valid_pixels,window:2025-02-20,stands_no_usable_pixels,188609,info,
+valid_pixels,window:2025-03-02,stands_no_usable_pixels,39619,info,
+valid_pixels,window:2025-03-12,stands_no_usable_pixels,73553,info,
+valid_pixels,window:2025-03-22,stands_no_usable_pixels,19320,info,
+valid_pixels,window:2025-04-01,stands_no_usable_pixels,69279,info,
+valid_pixels,window:2025-04-11,stands_no_usable_pixels,89066,info,
+valid_pixels,window:2025-04-21,stands_no_usable_pixels,3681,info,
+valid_pixels,window:2025-05-01,stands_no_usable_pixels,66908,info,
+valid_pixels,window:2025-05-11,stands_no_usable_pixels,111639,info,
+valid_pixels,window:2025-05-21,stands_no_usable_pixels,96152,info,
+valid_pixels,window:2025-05-31,stands_no_usable_pixels,82125,info,
+valid_pixels,window:2025-06-10,stands_no_usable_pixels,35757,info,
+valid_pixels,window:2025-06-20,stands_no_usable_pixels,86119,info,
+valid_pixels,window:2025-06-30,stands_no_usable_pixels,136581,info,
+valid_pixels,window:2025-07-10,stands_no_usable_pixels,207180,info,
+valid_pixels,window:2025-07-20,stands_no_usable_pixels,96184,info,
+valid_pixels,window:2025-07-30,stands_no_usable_pixels,162189,info,
+valid_pixels,window:2025-08-09,stands_no_usable_pixels,168458,info,
+valid_pixels,window:2025-08-19,stands_no_usable_pixels,63697,info,
+valid_pixels,window:2025-08-29,stands_no_usable_pixels,87578,info,
+valid_pixels,window:2025-09-08,stands_no_usable_pixels,72161,info,
+valid_pixels,window:2025-09-18,stands_no_usable_pixels,97815,info,
+valid_pixels,window:2025-09-28,stands_no_usable_pixels,97482,info,
+valid_pixels,window:2025-10-08,stands_no_usable_pixels,83171,info,
+valid_pixels,window:2025-10-18,stands_no_usable_pixels,114422,info,
+valid_pixels,window:2025-10-28,stands_no_usable_pixels,456,info,
+valid_pixels,window:2025-11-07,stands_no_usable_pixels,79091,info,
+valid_pixels,window:2025-11-17,stands_no_usable_pixels,45576,info,
+valid_pixels,window:2025-11-27,stands_no_usable_pixels,10169,info,
+valid_pixels,window:2025-12-07,stands_no_usable_pixels,0,info,
+valid_pixels,window:2025-12-17,stands_no_usable_pixels,33279,info,
+valid_pixels,window:2025-12-27,stands_no_usable_pixels,20329,info,
+status,stands,ok,687036,info,
+status,stands,warning,18183,info,
+status,stands,failure,0,info,
+status,warning_reason,stand_in_multiple_files,10794,warning,
+status,warning_reason,unusual_values,6335,warning,
+status,warning_reason,id_not_in_unique_gpkg_reused_run,1717,warning,
+status,warning_reason,not_in_split_gpkg,159,warning,
+split_join,split_gpkg,stands_in_multiple_subregions,0,warning,"split built with --assignment single: overlap stands get one subregion, so the multi-subregion case does not occur"
+split_join,join,split_rows,703343,info,
+split_join,join,joined_rows,15278820,info,
+split_join,join,split_rows_without_statistics,0,info,
+split_join,join,joined_rows_expected(sum of stand rows per split row),15278820,info,
+file:merged_parquet,inventory,size_bytes,2476508918,info,
+file:merged_parquet,inventory,rows,15278820,info,
+file:merged_parquet,inventory,columns,37,info,id;date_from;date_to;B2_mean;B2_median;B3_mean;B3_median;B4_mean;B4_median;B5_mean;B5_median;B6_mean;B6_median;B7_mean;B7_median;B8_mean;B8_median;B8A_mean;B8A_median;B11_mean;B11_median;B12_mean;B12_median;NDVI_mean;NDVI_median;NDRE_mean;NDRE_median;NDMI_mean;NDMI_median;NBR_mean;NBR_median;EVI_mean;EVI_median;CIRE_mean;CIRE_median;subregion;split
+file:merged_parquet,columns,missing_required_columns,0,info,
+file:merged_parquet,columns,all_value_columns_numeric,1,info,
+file:merged_parquet,inventory,date_from_min,2025-01-01,info,
+file:merged_parquet,inventory,date_to_max,2025-12-31,info,
+file:merged_parquet,values:B2_mean,null,3026621,info,
+file:merged_parquet,values:B2_mean,nan,0,info,
+file:merged_parquet,values:B2_mean,inf,0,info,
+file:merged_parquet,values:B2_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B2_mean,unusual_out_of_soft_range,17,warning,
+file:merged_parquet,values:B2_median,null,3026621,info,
+file:merged_parquet,values:B2_median,nan,0,info,
+file:merged_parquet,values:B2_median,inf,0,info,
+file:merged_parquet,values:B2_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B2_median,unusual_out_of_soft_range,19,warning,
+file:merged_parquet,values:B3_mean,null,3026621,info,
+file:merged_parquet,values:B3_mean,nan,0,info,
+file:merged_parquet,values:B3_mean,inf,0,info,
+file:merged_parquet,values:B3_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B3_mean,unusual_out_of_soft_range,15,warning,
+file:merged_parquet,values:B3_median,null,3026621,info,
+file:merged_parquet,values:B3_median,nan,0,info,
+file:merged_parquet,values:B3_median,inf,0,info,
+file:merged_parquet,values:B3_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B3_median,unusual_out_of_soft_range,17,warning,
+file:merged_parquet,values:B4_mean,null,3026621,info,
+file:merged_parquet,values:B4_mean,nan,0,info,
+file:merged_parquet,values:B4_mean,inf,0,info,
+file:merged_parquet,values:B4_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B4_mean,unusual_out_of_soft_range,37,warning,
+file:merged_parquet,values:B4_median,null,3026621,info,
+file:merged_parquet,values:B4_median,nan,0,info,
+file:merged_parquet,values:B4_median,inf,0,info,
+file:merged_parquet,values:B4_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B4_median,unusual_out_of_soft_range,41,warning,
+file:merged_parquet,values:B5_mean,null,3026621,info,
+file:merged_parquet,values:B5_mean,nan,0,info,
+file:merged_parquet,values:B5_mean,inf,0,info,
+file:merged_parquet,values:B5_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B5_mean,unusual_out_of_soft_range,58,warning,
+file:merged_parquet,values:B5_median,null,3026621,info,
+file:merged_parquet,values:B5_median,nan,0,info,
+file:merged_parquet,values:B5_median,inf,0,info,
+file:merged_parquet,values:B5_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B5_median,unusual_out_of_soft_range,62,warning,
+file:merged_parquet,values:B6_mean,null,3026621,info,
+file:merged_parquet,values:B6_mean,nan,0,info,
+file:merged_parquet,values:B6_mean,inf,0,info,
+file:merged_parquet,values:B6_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B6_mean,unusual_out_of_soft_range,78,warning,
+file:merged_parquet,values:B6_median,null,3026621,info,
+file:merged_parquet,values:B6_median,nan,0,info,
+file:merged_parquet,values:B6_median,inf,0,info,
+file:merged_parquet,values:B6_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B6_median,unusual_out_of_soft_range,81,warning,
+file:merged_parquet,values:B7_mean,null,3026621,info,
+file:merged_parquet,values:B7_mean,nan,0,info,
+file:merged_parquet,values:B7_mean,inf,0,info,
+file:merged_parquet,values:B7_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B7_mean,unusual_out_of_soft_range,83,warning,
+file:merged_parquet,values:B7_median,null,3026621,info,
+file:merged_parquet,values:B7_median,nan,0,info,
+file:merged_parquet,values:B7_median,inf,0,info,
+file:merged_parquet,values:B7_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B7_median,unusual_out_of_soft_range,90,warning,
+file:merged_parquet,values:B8_mean,null,3026621,info,
+file:merged_parquet,values:B8_mean,nan,0,info,
+file:merged_parquet,values:B8_mean,inf,0,info,
+file:merged_parquet,values:B8_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B8_mean,unusual_out_of_soft_range,188,warning,
+file:merged_parquet,values:B8_median,null,3026621,info,
+file:merged_parquet,values:B8_median,nan,0,info,
+file:merged_parquet,values:B8_median,inf,0,info,
+file:merged_parquet,values:B8_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B8_median,unusual_out_of_soft_range,213,warning,
+file:merged_parquet,values:B8A_mean,null,3026621,info,
+file:merged_parquet,values:B8A_mean,nan,0,info,
+file:merged_parquet,values:B8A_mean,inf,0,info,
+file:merged_parquet,values:B8A_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B8A_mean,unusual_out_of_soft_range,124,warning,
+file:merged_parquet,values:B8A_median,null,3026621,info,
+file:merged_parquet,values:B8A_median,nan,0,info,
+file:merged_parquet,values:B8A_median,inf,0,info,
+file:merged_parquet,values:B8A_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B8A_median,unusual_out_of_soft_range,142,warning,
+file:merged_parquet,values:B11_mean,null,3026621,info,
+file:merged_parquet,values:B11_mean,nan,0,info,
+file:merged_parquet,values:B11_mean,inf,0,info,
+file:merged_parquet,values:B11_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B11_mean,unusual_out_of_soft_range,142,warning,
+file:merged_parquet,values:B11_median,null,3026621,info,
+file:merged_parquet,values:B11_median,nan,0,info,
+file:merged_parquet,values:B11_median,inf,0,info,
+file:merged_parquet,values:B11_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B11_median,unusual_out_of_soft_range,170,warning,
+file:merged_parquet,values:B12_mean,null,3026621,info,
+file:merged_parquet,values:B12_mean,nan,0,info,
+file:merged_parquet,values:B12_mean,inf,0,info,
+file:merged_parquet,values:B12_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B12_mean,unusual_out_of_soft_range,164,warning,
+file:merged_parquet,values:B12_median,null,3026621,info,
+file:merged_parquet,values:B12_median,nan,0,info,
+file:merged_parquet,values:B12_median,inf,0,info,
+file:merged_parquet,values:B12_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:B12_median,unusual_out_of_soft_range,211,warning,
+file:merged_parquet,values:NDVI_mean,null,3026621,info,
+file:merged_parquet,values:NDVI_mean,nan,0,info,
+file:merged_parquet,values:NDVI_mean,inf,0,info,
+file:merged_parquet,values:NDVI_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:NDVI_mean,unusual_out_of_soft_range,0,info,
+file:merged_parquet,values:NDVI_median,null,3026621,info,
+file:merged_parquet,values:NDVI_median,nan,0,info,
+file:merged_parquet,values:NDVI_median,inf,0,info,
+file:merged_parquet,values:NDVI_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:NDVI_median,unusual_out_of_soft_range,0,info,
+file:merged_parquet,values:NDRE_mean,null,3026621,info,
+file:merged_parquet,values:NDRE_mean,nan,0,info,
+file:merged_parquet,values:NDRE_mean,inf,0,info,
+file:merged_parquet,values:NDRE_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:NDRE_mean,unusual_out_of_soft_range,0,info,
+file:merged_parquet,values:NDRE_median,null,3026621,info,
+file:merged_parquet,values:NDRE_median,nan,0,info,
+file:merged_parquet,values:NDRE_median,inf,0,info,
+file:merged_parquet,values:NDRE_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:NDRE_median,unusual_out_of_soft_range,0,info,
+file:merged_parquet,values:NDMI_mean,null,3026621,info,
+file:merged_parquet,values:NDMI_mean,nan,0,info,
+file:merged_parquet,values:NDMI_mean,inf,0,info,
+file:merged_parquet,values:NDMI_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:NDMI_mean,unusual_out_of_soft_range,0,info,
+file:merged_parquet,values:NDMI_median,null,3026621,info,
+file:merged_parquet,values:NDMI_median,nan,0,info,
+file:merged_parquet,values:NDMI_median,inf,0,info,
+file:merged_parquet,values:NDMI_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:NDMI_median,unusual_out_of_soft_range,0,info,
+file:merged_parquet,values:NBR_mean,null,3026621,info,
+file:merged_parquet,values:NBR_mean,nan,0,info,
+file:merged_parquet,values:NBR_mean,inf,0,info,
+file:merged_parquet,values:NBR_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:NBR_mean,unusual_out_of_soft_range,0,info,
+file:merged_parquet,values:NBR_median,null,3026621,info,
+file:merged_parquet,values:NBR_median,nan,0,info,
+file:merged_parquet,values:NBR_median,inf,0,info,
+file:merged_parquet,values:NBR_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:NBR_median,unusual_out_of_soft_range,0,info,
+file:merged_parquet,values:EVI_mean,null,3026621,info,
+file:merged_parquet,values:EVI_mean,nan,0,info,
+file:merged_parquet,values:EVI_mean,inf,0,info,
+file:merged_parquet,values:EVI_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:EVI_mean,unusual_out_of_soft_range,2173,warning,
+file:merged_parquet,values:EVI_median,null,3026621,info,
+file:merged_parquet,values:EVI_median,nan,0,info,
+file:merged_parquet,values:EVI_median,inf,0,info,
+file:merged_parquet,values:EVI_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:EVI_median,unusual_out_of_soft_range,204,warning,
+file:merged_parquet,values:CIRE_mean,null,3026621,info,
+file:merged_parquet,values:CIRE_mean,nan,0,info,
+file:merged_parquet,values:CIRE_mean,inf,0,info,
+file:merged_parquet,values:CIRE_mean,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:CIRE_mean,unusual_out_of_soft_range,3870,warning,
+file:merged_parquet,values:CIRE_median,null,3026621,info,
+file:merged_parquet,values:CIRE_median,nan,0,info,
+file:merged_parquet,values:CIRE_median,inf,0,info,
+file:merged_parquet,values:CIRE_median,invalid_out_of_hard_range,0,info,
+file:merged_parquet,values:CIRE_median,unusual_out_of_soft_range,398,warning,
+file:merged_parquet,duplicates,duplicate_stand_intervals,0,info,
+file:merged_parquet,ids,stands,703343,info,
+file:merged_parquet,ids,stands_not_in_split_gpkg,0,info,
+file:merged_parquet,ids,split_stands_without_rows,0,info,
+file:merged_parquet,vs_source,rows_only_in_source,0,info,
+file:merged_parquet,vs_source,rows_only_in_merged,0,info,
+file:merged_parquet,vs_source,rows_with_different_float32_hash,509475,info,candidates for the tolerance comparison below
+file:merged_parquet,vs_source,rows_with_different_values(rel_tol_1e-9),0,info,max relative difference 9.11e-13 (CSV float parsing round-trip)
+file:merged_parquet,split_labels,rows_with_subregion_or_split_not_matching_gpkg,0,info,
+file:merged_csv,inventory,size_bytes,8534535167,info,
+file:merged_csv,inventory,rows,15278820,info,line count minus header
+file:merged_csv,inventory,columns,37,info,id;date_from;date_to;B2_mean;B2_median;B3_mean;B3_median;B4_mean;B4_median;B5_mean;B5_median;B6_mean;B6_median;B7_mean;B7_median;B8_mean;B8_median;B8A_mean;B8A_median;B11_mean;B11_median;B12_mean;B12_median;NDVI_mean;NDVI_median;NDRE_mean;NDRE_median;NDMI_mean;NDMI_median;NBR_mean;NBR_median;EVI_mean;EVI_median;CIRE_mean;CIRE_median;subregion;split
+file:merged_csv,inventory,rows_minus_parquet_rows,0,info,

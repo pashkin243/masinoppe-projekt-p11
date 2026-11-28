@@ -1,0 +1,62 @@
+{
+  "stands": 703343,
+  "labelled": 703343,
+  "train": 488044,
+  "val": 103815,
+  "test": 111484,
+  "label_layer_counts": {
+    "1": 657342,
+    "-": 46001
+  },
+  "stand_type_counts": {
+    "mixed": 381114,
+    "single": 322229
+  },
+  "dominant_counts_by_split": {
+    "HB": {
+      "test": 8780,
+      "train": 38925,
+      "val": 8013
+    },
+    "KS": {
+      "test": 37856,
+      "train": 166160,
+      "val": 34620
+    },
+    "KU": {
+      "test": 21652,
+      "train": 93536,
+      "val": 20167
+    },
+    "LM": {
+      "test": 3775,
+      "train": 17610,
+      "val": 3595
+    },
+    "LV": {
+      "test": 10910,
+      "train": 53083,
+      "val": 10289
+    },
+    "MA": {
+      "test": 27274,
+      "train": 112826,
+      "val": 25894
+    },
+    "MUU": {
+      "test": 1237,
+      "train": 5904,
+      "val": 1237
+    }
+  },
+  "mean_composition_train": {
+    "HB": 8.65,
+    "KS": 31.63,
+    "KU": 20.43,
+    "LM": 4.6,
+    "LV": 11.08,
+    "MA": 21.46,
+    "MUU": 2.17
+  },
+  "peapuuliik_agreement": 0.9779595446318511
+}

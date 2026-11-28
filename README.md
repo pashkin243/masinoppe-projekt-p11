@@ -13,6 +13,7 @@ forest stands (Metsaregister).
 | [METSAREGISTER_2022_PIPELINE.md](METSAREGISTER_2022_PIPELINE.md) | All 2022+ Metsaregister stands: download, duplicate handling, subregion split, Sentinel-2 download and merge |
 | [sentinel2_stand_species_dataset.md](sentinel2_stand_species_dataset.md) | Stand species dataset built from the downloads, PCA inputs, model training |
 | [analysis/HANDOFF.md](analysis/HANDOFF.md) | Benchmark reports |
+| [analysis/metsaregister_2022/](analysis/metsaregister_2022/README.md) | All 2022+ stands: download validation, elevation/canopy-height/soil features, best models retrained and scored |
 
 `checkpoint.txt` describes the earlier CDSE Statistical API downloader
 (`scripts/download_sentinel2_10day_statistical.py`), which has been replaced by
@@ -29,5 +30,10 @@ the AWS downloader.
 | `scripts/build_metsaregister_sentinel2_splits.py` | Unique and subregion-split GeoPackages |
 | `scripts/merge_sentinel2_stats_to_split.py` | Attach downloaded statistics to the split |
 | `scripts/csv_to_parquet.py` | Compress a large statistics CSV to Parquet for sharing |
+| `scripts/validate_sentinel2_download.py` | Validate the 2022 Sentinel-2 download (coverage, intervals, values, merge) |
+| `scripts/prepare_stand_aux_features_2022.py` | Elevation, canopy height (nDSM) and soil per 2022 stand |
+| `scripts/validate_stand_aux_features_2022.py` | Validate those features against the team tables and the old canopy raster |
+| `scripts/predict_2022_best_models.py` | Retrain and score EXP038/EXP076 on all 2022 stands (`--aux` adds height and soil) |
+| `scripts/compare_aux_vs_s2_2022.py` | Paired comparison of the Sentinel-2-only and `--aux` runs |
 
 Large data files are not in git; see the data tables in the documents above.

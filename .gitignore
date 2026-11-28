@@ -22,3 +22,12 @@ data/intermediate/*.tmp
 *.parquet
 data/intermediate/metsaregister_2022_sentinel2_split.csv
 data/intermediate/coverage_aws_downloads_only.csv
+
+# Large generated outputs (per-stand validation and predictions); regenerate with
+# the scripts listed in analysis/metsaregister_2022/README.md
+outputs/
+
+# Per-stand auxiliary features are committed as Parquet only
+data/intermediate/metsaregister_2022_stand_*_features.csv
+!data/intermediate/metsaregister_2022_stand_height_features.parquet
+!data/intermediate/metsaregister_2022_stand_soil_features.parquet

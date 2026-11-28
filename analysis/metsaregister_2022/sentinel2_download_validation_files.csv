@@ -1,0 +1,8 @@
+file,size_bytes,rows,columns,date_min,date_max,missing_required
+aws_metsaregister_2022\sentinel2_aws_fast.csv,7623491108,13506025,38,2025-01-01,2025-12-31,
+aws_metsaregister_2022_reused\sentinel2_aws_fast.csv,676858438,1164231,38,2025-01-01,2025-12-31,
+aws_fast_2025_v2\sentinel2_aws_fast.csv,66512239,109851,38,2025-01-11,2025-12-27,
+aws_fast_2025_v3\sentinel2_aws_fast.csv,193809882,319423,38,2025-01-11,2025-12-27,
+aws_fast_2025_v4\sentinel2_aws_fast.csv,287532984,473709,38,2025-01-11,2025-12-27,
+data\intermediate\metsaregister_2022_sentinel2_split.parquet,2476508918,15278820,37,2025-01-01,2025-12-31,
+data\intermediate\metsaregister_2022_sentinel2_split.csv,8534535167,15278820,37,(see parquet),(see parquet),

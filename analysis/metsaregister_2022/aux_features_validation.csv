@@ -1,0 +1,65 @@
+section,check,metric,value,severity,detail
+coverage,height,rows,703502,ok,"duplicates 0, register stands missing 0, extra ids 0"
+coverage,soil,rows,703502,ok,"duplicates 0, register stands missing 0, extra ids 0"
+missing,elevation_mean_m,n_missing,16,warning,0.002 %
+missing,elevation_sd_m,n_missing,16,warning,0.002 %
+missing,canopy_mean_m,n_missing,0,ok,0.000 %
+missing,canopy_sd_m,n_missing,0,ok,0.000 %
+missing,canopy_p50_m,n_missing,0,ok,0.000 %
+missing,canopy_p90_m,n_missing,0,ok,0.000 %
+missing,canopy_max_m,n_missing,0,ok,0.000 %
+missing,canopy_cover_2m_pct,n_missing,0,ok,0.000 %
+missing,canopy_pixels,n_missing,0,ok,0.000 %
+missing,canopy_coverage_pct,n_missing,0,ok,0.000 %
+missing,dominant_soil_type,n_missing,891,warning,0.127 %
+missing,soil_coverage_pct,n_missing,0,ok,0.000 %
+missing,sand1,n_missing,891,warning,0.127 %
+missing,silt1,n_missing,891,warning,0.127 %
+missing,clay1,n_missing,891,warning,0.127 %
+missing,soc1,n_missing,891,warning,0.127 %
+missing,by subregion: Subregion1,elev / canopy / soil missing,0 / 0 / 1,info,n=57107
+missing,by subregion: Subregion2,elev / canopy / soil missing,0 / 0 / 113,info,n=81744
+missing,by subregion: Subregion3,elev / canopy / soil missing,0 / 0 / 334,info,n=71318
+missing,by subregion: Subregion4,elev / canopy / soil missing,0 / 0 / 37,info,n=95485
+missing,by subregion: Subregion5,elev / canopy / soil missing,0 / 0 / 11,info,n=85073
+missing,by subregion: Subregion6,elev / canopy / soil missing,0 / 0 / 223,info,n=80205
+missing,by subregion: Subregion7,elev / canopy / soil missing,0 / 0 / 19,info,n=76251
+missing,by subregion: Subregion8,elev / canopy / soil missing,16 / 0 / 153,info,n=156160
+missing,by subregion: not in split,elev / canopy / soil missing,0 / 0 / 0,info,n=159
+missing,"elevation missing, area <0.02 ha",n,0,info,stands too small to contain a 10 m pixel centre
+missing,canopy tiles partly cover stand,n,1,info,
+range,elevation_mean_m,"outside [lo, hi]",0,ok,"[-10, 330]; min 0.564, median 52.860, max 284.579"
+range,elevation_sd_m,"outside [lo, hi]",0,ok,"[0, 60]; min 0.001, median 0.245, max 14.398"
+range,canopy_mean_m,"outside [lo, hi]",0,ok,"[0, 60]; min 0.000, median 13.195, max 35.537"
+range,canopy_max_m,"outside [lo, hi]",0,ok,"[0, 80]; min 0.000, median 23.346, max 42.704"
+range,canopy_p90_m,"outside [lo, hi]",0,ok,"[0, 60]; min 0.000, median 17.588, max 39.005"
+range,canopy_cover_2m_pct,"outside [lo, hi]",0,ok,"[0, 100]; min 0.000, median 100.000, max 100.000"
+range,canopy_coverage_pct,"outside [lo, hi]",0,ok,"[0, 100.000000001]; min 57.325, median 100.000, max 100.000"
+range,soil_coverage_pct,"outside [lo, hi]",0,ok,"[0, 100.000001]; min 0.000, median 100.000, max 100.000"
+range,sand1,"outside [lo, hi]",0,ok,"[0, 100]; min 15.000, median 68.304, max 100.000"
+range,silt1,"outside [lo, hi]",0,ok,"[0, 100]; min 0.000, median 13.396, max 50.000"
+range,clay1,"outside [lo, hi]",0,ok,"[0, 100]; min 0.000, median 14.506, max 70.000"
+range,soc1,"outside [lo, hi]",0,ok,"[0, 100]; min 0.369, median 4.791, max 34.924"
+range,sand+silt+clay = 100,stands off by >0.5,1,warning,max |sum - 100| 5.68; stands without soil values are skipped
+range,canopy p50 <= p90 <= max,violations,0,ok,
+range,soil types,n distinct,114,info,"Go, GI, M''', M'', LPg, LkI, LP, Go1"
+vs_team,elevation,stands in both,81416,info,
+vs_team,elevation_mean_m,max |diff| / NaN mismatches,2.39e-02 / 0,ok,"stands differing >1e-6: 86, median of those 0.0015 m"
+vs_team,elevation_sd_m,max |diff| / NaN mismatches,1.52e-02 / 0,ok,"stands differing >1e-6: 86, median of those 0.0007 m"
+vs_team,soil,stands in both,81416,info,
+vs_team,dominant_soil_type,share identical,1.0,ok,differ: 0
+vs_team,soil_coverage_pct,max |diff|,8.65e-09,ok,stands differing >1e-6: 0
+vs_team,sand1,max |diff|,2.17e-09,ok,stands differing >1e-6: 0
+vs_team,silt1,max |diff|,6.09e-10,ok,stands differing >1e-6: 0
+vs_team,clay1,max |diff|,2.31e-09,ok,stands differing >1e-6: 0
+vs_team,soc1,max |diff|,9.98e-10,ok,stands differing >1e-6: 0
+vs_old_canopy,mean height vs H_20_21_22_23,stands / r / mean diff / MAE (m),86761 / 0.9788 / -3.328 / 3.330,ok,"new nDSM 5 m vs old 10 m canopy raster, same stands"
+vs_register,canopy_mean_m vs stand age,stands / r,494428 / 0.578,info,
+vs_register,canopy_p90_m vs stand age,stands / r,494428 / 0.530,info,
+vs_register,development class A,stands / median age / median p90 / mean,1287 / nan / 15.0 / 6.9,info,
+vs_register,development class K,stands / median age / median p90 / mean,215679 / 49 / 16.9 / 13.3,info,
+vs_register,development class L,stands / median age / median p90 / mean,69157 / 21 / 12.7 / 8.0,info,
+vs_register,development class N,stands / median age / median p90 / mean,109844 / nan / 12.0 / 4.5,info,
+vs_register,development class S,stands / median age / median p90 / mean,44901 / nan / 15.0 / 4.4,info,
+vs_register,development class V,stands / median age / median p90 / mean,88282 / 68 / 19.8 / 16.0,info,
+vs_register,development class Y,stands / median age / median p90 / mean,174352 / 82 / 22.2 / 17.8,info,
