@@ -19,6 +19,27 @@ This folder covers all 703,502 Metsaregister stands inventoried in 2022 or later
 
 Steps 1–3 also read the stand GeoPackages and the composition CSV from the TreeSpecies checkout. Step 2 also needs the source rasters and the soil map listed in [aux_features.md](aux_features.md).
 
+## Export the feature table
+
+Place the merged Sentinel-2 Parquet from [the download pipeline](../../METSAREGISTER_2022_PIPELINE.md#6-sharing-the-result)
+at `data/intermediate/metsaregister_2022_sentinel2_split.parquet`, then run
+from the repository root.
+
+```bash
+python scripts/prepare_metsaregister_2022_features.py
+```
+
+All three inputs are required. The script combines Sentinel-2, elevation and
+canopy height, and soil by stand ID. It writes one row per stand to
+`data/processed/metsaregister_2022_features.parquet`. The output includes the
+original 10-day measurements, separate seasonal means for NDVI, NDMI and NBR,
+canopy structure features and one-hot encoded soil type.
+
+The start month assigns each window to a season. Missing windows are skipped,
+and a season with no observations stays missing. The winter mean uses January,
+February and December of the same calendar year. Use `id` to join the output
+to labels and split assignments.
+
 ## Headline results
 
 **Sentinel-2 download: 0 failures.**
