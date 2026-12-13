@@ -73,6 +73,7 @@ which takes hours. Results and method: [models_2022_report.md](analysis/metsareg
 | `scripts/train_transformer_2022.py` | Temporal Transformer on all 2022 stands (`--classes 6` drops MUU) |
 | `scripts/evaluate_2022_models.py` | Score all 2022 models on the same stands and build the ensemble |
 | `scripts/robustness_2022.py` | Seed spread, confidence intervals, like-for-like XGBoost and the ten-class model |
+| `scripts/error_map_2022.py` | Map of the final model's accuracy on a 10 km grid (`analysis/metsaregister_2022/figures/`) |
 | `scripts/experiments_2022.py` | Transformer input ablation, learning curve, architecture (GRU, TempCNN) and hyperparameter search; quick or full |
 | `scripts/reproduce_2022.py` | Runs all of the above in order (see "Reproducing the 2022 results") |
 

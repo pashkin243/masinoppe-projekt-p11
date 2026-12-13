@@ -71,7 +71,11 @@ Tables: `cls6_model_comparison.csv`, `robustness_seed_summary.csv`, `robustness_
 | Development class V (maturing) | 13,707 | 77.3 % | 83.4 % |
 | Development class Y (mature) | 27,090 | 73.0 % | 79.2 % |
 
-Across subregions, accuracy ranges from 78.3 % (Subregion 2) to 84.3 % (Subregion 1). Accuracy rises with the number of usable 10-day windows: 72.5 % with 12 or fewer, 84.0 % with 22 or more.
+Across subregions, accuracy ranges from 78.3 % (Subregion 2) to 84.3 % (Subregion 1).
+
+**Map (`figures/accuracy_map_2022.png`, `scripts/error_map_2022.py`).** Accuracy on a 10 km grid, using the 215,062 validation and test stands (the final model's Transformers never trained on either), squares with at least 50 stands. The islands (Subregion 1: Saaremaa, Hiiumaa, Muhu) are clearly better, 84 % against 78–80 % in every mainland subregion; they also have more single-species stands (52 % against 40–50 %). On the mainland, better and worse squares are mixed, with no region where the model fails systematically. Squares hold about 500 stands each, so chance alone moves them by about ±2 points; the observed spread is ±4.
+
+![Accuracy by 10 km square](figures/accuracy_map_2022.png) Accuracy rises with the number of usable 10-day windows: 72.5 % with 12 or fewer, 84.0 % with 22 or more.
 
 **Per species (final model, test):**
 
