@@ -121,6 +121,8 @@ Oak is found fairly often, but most oak predictions are wrong. The ten-class mod
 
 ## Reproduce
 
+`python scripts/reproduce_2022.py` runs these steps in order (see the root README). The individual commands:
+
 ```bash
 python scripts/export_labels_2022.py                                   # labels + split (committed)
 python scripts/prepare_metsaregister_2022_features_v2.py               # feature table, ~5 min

@@ -335,9 +335,51 @@ def comp_metrics(Y, P, area=None):
     return out
 
 
+META_COLUMNS = ["id", "subregion", "dataset_split", "pindala", "peapuuliik_kood", "keskm_vanus", "arengukl_kood",
+                *SPECIES_7, "label_layer", "n_species_records", "has_label", "dominant", "dominant_share",
+                "stand_type", "n_groups_present"]
+
+
+def build_meta(args, log):
+    """Stand list, split and seven-group labels, one row per stand.
+
+    By default from the shared labels table in git (scripts/export_labels_2022.py
+    builds it with this same logic), so no TreeSpecies checkout is needed. With
+    --from-source, or when that table is missing, rebuilt from the split
+    GeoPackage and the composition CSV.
+    """
+    if args.labels and args.labels.exists() and not args.from_source:
+        meta = pd.read_parquet(args.labels, columns=META_COLUMNS)
+        log(f"labels from {args.labels}: {len(meta):,} stands")
+        return meta
+    meta = pyogrio.read_dataframe(args.split, read_geometry=False,
+                                  columns=["id", "subregion", "dataset_split", "pindala", "peapuuliik_kood",
+                                           "keskm_vanus", "arengukl_kood"])
+    meta["id"] = pd.to_numeric(meta["id"]).astype(np.int64)
+    log(f"split stands: {len(meta):,}")
+    shares, layer, n_species = load_labels(args.composition, meta["id"])
+    meta = meta.join(shares, on="id")
+    meta["label_layer"] = layer.reindex(meta["id"]).to_numpy()
+    meta["n_species_records"] = n_species.reindex(meta["id"]).to_numpy()
+    meta["has_label"] = meta[SPECIES_7].notna().all(axis=1) & (meta[SPECIES_7].sum(axis=1).round() == 100)
+    Yall = meta[SPECIES_7].to_numpy(dtype=np.float32)
+    dom_idx = np.where(meta["has_label"], np.nan_to_num(Yall, nan=-1).argmax(1), -1)
+    meta["dominant"] = np.where(dom_idx >= 0, np.array(SPECIES_7, dtype=object)[np.clip(dom_idx, 0, 6)], None)
+    meta["dominant_share"] = np.where(meta["has_label"], np.nanmax(np.nan_to_num(Yall, nan=-1), axis=1), np.nan)
+    meta["stand_type"] = np.where(meta["dominant_share"] >= PURE_THRESHOLD, "single", "mixed")
+    meta.loc[~meta["has_label"], "stand_type"] = None
+    meta["n_groups_present"] = (Yall > 0).sum(1)
+    return meta[META_COLUMNS]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--parquet", type=Path, default=Path("data/intermediate/metsaregister_2022_sentinel2_split.parquet"))
+    ap.add_argument("--labels", type=Path, default=Path("data/intermediate/metsaregister_2022_labels.parquet"),
+                    help="Shared labels and split (default). --split and --composition are read only with "
+                         "--from-source or when this file is missing.")
+    ap.add_argument("--from-source", action="store_true",
+                    help="Rebuild the labels from the TreeSpecies split GeoPackage and composition CSV.")
     ap.add_argument("--split", type=Path, default=TREESPECIES / "data/processed/Metsaregister_2022_valid_split.gpkg")
     ap.add_argument("--composition", type=Path, default=TREESPECIES / "data/intermediate/Metsaregister_Eraldise_Koosseisud.csv")
     ap.add_argument("--out-tables", type=Path, default=Path("analysis/metsaregister_2022/best_models"))
@@ -386,23 +428,8 @@ def main():
     t0 = time.time()
     log = lambda m: print(f"[{time.time() - t0:7.0f}s] {m}", flush=True)
 
-    meta = pyogrio.read_dataframe(args.split, read_geometry=False,
-                                  columns=["id", "subregion", "dataset_split", "pindala", "peapuuliik_kood",
-                                           "keskm_vanus", "arengukl_kood"])
-    meta["id"] = pd.to_numeric(meta["id"]).astype(np.int64)
-    log(f"split stands: {len(meta):,}")
-    shares, layer, n_species = load_labels(args.composition, meta["id"])
-    meta = meta.join(shares, on="id")
-    meta["label_layer"] = layer.reindex(meta["id"]).to_numpy()
-    meta["n_species_records"] = n_species.reindex(meta["id"]).to_numpy()
-    meta["has_label"] = meta[SPECIES_7].notna().all(axis=1) & (meta[SPECIES_7].sum(axis=1).round() == 100)
+    meta = build_meta(args, log)
     Yall = meta[SPECIES_7].to_numpy(dtype=np.float32)
-    dom_idx = np.where(meta["has_label"], np.nan_to_num(Yall, nan=-1).argmax(1), -1)
-    meta["dominant"] = np.where(dom_idx >= 0, np.array(SPECIES_7, dtype=object)[np.clip(dom_idx, 0, 6)], None)
-    meta["dominant_share"] = np.where(meta["has_label"], np.nanmax(np.nan_to_num(Yall, nan=-1), axis=1), np.nan)
-    meta["stand_type"] = np.where(meta["dominant_share"] >= PURE_THRESHOLD, "single", "mixed")
-    meta.loc[~meta["has_label"], "stand_type"] = None
-    meta["n_groups_present"] = (Yall > 0).sum(1)
     if args.label_set == 6:
         Y6 = np.nan_to_num(Yall[:, :6])
         has6 = meta["has_label"].to_numpy() & (Y6.sum(1) > 0)

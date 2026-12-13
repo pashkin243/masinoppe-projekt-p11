@@ -1,0 +1,13 @@
+# Python 3.14 (see setup.MD). Versions used for the Metsaregister 2022 results.
+numpy==2.4.4
+pandas==3.0.3
+pyarrow==25.0.0
+scikit-learn==1.9.0
+xgboost==2.1.4
+geopandas==1.1.4
+pyogrio==0.13.0
+rasterio==1.5.0
+# PyTorch with CUDA 12.8 for the Transformer. Install it separately:
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+# Without an NVIDIA GPU, a plain `pip install torch==2.11.0` works on the CPU, but
+# each Transformer then trains for hours instead of minutes.

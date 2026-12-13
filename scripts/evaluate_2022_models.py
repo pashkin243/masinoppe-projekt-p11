@@ -89,8 +89,20 @@ def main():
         models[f"Transformer average ({len(probs)} runs)"] = (np.array(SP)[tp.argmax(1)], tc, tp)
     # Ensemble partner: XGBoost with the same 32 measurements as the
     # Transformer when that run exists, else the 14-mean recipe.
-    xgb = next(m for m in ("XGBoost fe6_all32", "XGBoost fe6", "XGBoost fe") if m in models)
-    assert np.isfinite(tp).all() and np.isfinite(models[xgb][2]).all(), "missing predictions"
+    xgb = next((m for m in ("XGBoost fe6_all32", "XGBoost fe6", "XGBoost fe")
+                if m in models and models[m][2] is not None), None)
+    assert np.isfinite(tp).all(), "missing Transformer predictions"
+    if xgb is None:
+        # No XGBoost run with class probabilities: the Transformer (average)
+        # is the final model on its own. XGBoost got weight 0 anyway.
+        print("no XGBoost run with probabilities: scoring the Transformers only")
+        ens = list(models)[-1]
+        (OUT / f"{tag}_ensemble_weights.json").write_text(json.dumps(dict(
+            xgboost_weight_species=None, xgboost_weight_composition=None, chosen_on="no XGBoost run",
+            final_model=ens), indent=2))
+        report(lab, Y, models, tag)
+        return ensemble_details(lab, models, ens, tp, tc, tag)
+    assert np.isfinite(models[xgb][2]).all(), "missing XGBoost predictions"
 
     # ---- ensemble weights on validation only ----
     va = (lab.dataset_split == "val").to_numpy()

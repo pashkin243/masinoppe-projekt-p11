@@ -20,6 +20,36 @@ forest stands (Metsaregister).
 (`scripts/download_sentinel2_10day_statistical.py`), which has been replaced by
 the AWS downloader.
 
+## Reproducing the 2022 results
+
+The final model (average of six Transformers, 79.4 % test accuracy on six classes) can be
+rebuilt on any machine with an NVIDIA GPU, without the TreeSpecies checkout.
+
+1. **Code and small data:** `git pull`. This brings the scripts, the shared labels and split
+   (`data/intermediate/metsaregister_2022_labels.parquet`) and the canopy-height and soil
+   features.
+2. **Sentinel-2 data (not in git, 2.5 GB):** get
+   `metsaregister_2022_sentinel2_split.parquet` from the team and put it in
+   `data/intermediate/`.
+3. **Environment (Python 3.14, see [setup.MD](setup.MD)):**
+   ```bash
+   pip install -r requirements-2022.txt
+   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+   ```
+4. **Run:**
+   ```bash
+   python scripts/reproduce_2022.py                  # final model: ~45 min on an RTX 2070S
+   python scripts/reproduce_2022.py --with-xgboost   # + XGBoost comparison: ~1 h more
+   python scripts/reproduce_2022.py --all            # + 7- and 10-class models
+   ```
+   It skips steps whose output already exists, and ends by printing the test scores next to the
+   committed ones. GPU training isn't bit-for-bit deterministic, so expect differences of about
+   0.1 points. The run rewrites the tables in `analysis/metsaregister_2022/best_models/`; `git diff`
+   shows what changed.
+
+Without an NVIDIA GPU, add `--device cpu` for XGBoost; the Transformers then train on the CPU,
+which takes hours. Results and method: [models_2022_report.md](analysis/metsaregister_2022/models_2022_report.md).
+
 ## Scripts
 
 | Script | Purpose |
@@ -41,5 +71,6 @@ the AWS downloader.
 | `scripts/train_transformer_2022.py` | Temporal Transformer on all 2022 stands (`--classes 6` drops MUU) |
 | `scripts/evaluate_2022_models.py` | Score all 2022 models on the same stands and build the ensemble |
 | `scripts/robustness_2022.py` | Seed spread, confidence intervals, like-for-like XGBoost and the ten-class model |
+| `scripts/reproduce_2022.py` | Runs all of the above in order (see "Reproducing the 2022 results") |
 
 Large data files are not in git; see the data tables in the documents above.
