@@ -2,7 +2,7 @@
 
 All results on this page use the same stands: the shared split in `data/intermediate/metsaregister_2022_labels.parquet`, with 488,044 training, 103,815 validation and 111,484 test stands. Model choices (epochs, model size, ensemble weights) were made on the validation split only. The test split was scored after those choices.
 
-**Headline: the dominant species is right for 78.9 % of test stands (6 classes).** The best XGBoost scores 71.2 % on the same stands and labels.
+**Headline: the dominant species is right for 79.4 % of test stands (6 classes; 95 % CI 79.1–79.6 %).** XGBoost with the same inputs scores 72.6 % on the same stands and labels. The final model is the average of six Transformers; seeds change a single model by only ±0.15 points.
 
 ## 1. Labels: six classes without MUU
 
@@ -39,61 +39,84 @@ The output, `data/processed/metsaregister_2022_features_v2.parquet` (1.1 GB, not
 
 ## 3. Results (6 classes, test, 111,376 stands)
 
-| Model | Accuracy | Macro F1 | Composition error (pp) | Area-weighted accuracy |
+| Model | Accuracy (95 % CI) | Macro F1 | Composition error (pp) | Area-weighted accuracy |
 |---|---:|---:|---:|---:|
-| XGBoost EXP038/EXP076 + v2 features | 71.2 % | 0.666 | 29.9 | 75.1 % |
-| Transformer (width 64, 2 layers) | 78.3 % | 0.746 | 22.9 | 81.7 % |
-| Transformer large (width 128, 3 layers) | 78.5 % | 0.747 | 22.3 | 81.9 % |
-| Average of the two Transformers | 78.9 % | 0.753 | 22.3 | 82.2 % |
-| **Ensemble: 0.05 XGBoost + 0.95 Transformer pair** | **78.9 %** | **0.753** | **22.3** | **82.2 %** |
+| XGBoost EXP038/EXP076 + v2 features (14 means per window) | 71.2 % (70.9–71.4) | 0.666 | 29.9 | 75.1 % |
+| XGBoost, same 32 measurements per window as the Transformer | 72.6 % (72.4–72.9) | 0.681 | 29.0 | 76.5 % |
+| One Transformer, width 64 (mean of 3 seeds) | 78.4 % ± 0.14 | 0.746 | 22.9 | — |
+| One Transformer, width 128 (mean of 3 seeds) | 78.7 % ± 0.17 | 0.748 | 22.4 | — |
+| **Average of all 6 Transformers (final model)** | **79.4 % (79.1–79.6)** | **0.758** | **22.1** | **82.6 %** |
 
-- **XGBoost adds almost nothing to the ensemble.** The weight search on validation gave XGBoost 0.05 for species and 0 for composition. Averaging two Transformers helped more: +0.6 points on validation.
-- **Composition error falls from 29.9 to 22.3 pp.**
+- **Final model: the average of six Transformers** (two sizes × seeds 42, 1, 2). It was chosen on validation, where it scored 79.6 %, against 79.3 % for the best pair and 78.9 % for one large model.
+- **XGBoost adds nothing.** The weight search on validation gave XGBoost weight 0, for both species and composition.
+- **The Transformer's lead is the model, not its inputs.** Given the same 32 measurements, XGBoost rises only from 71.2 to 72.6 %. The remaining 6.8-point gap is significant: the Transformer is right on 12,173 test stands where XGBoost is wrong, and XGBoost on 4,661 where the Transformer is wrong (McNemar z = 58).
+- **Composition error falls from 29.0 to 22.1 pp.**
 
-**By stand group (test accuracy, XGBoost → ensemble):**
+Tables: `cls6_model_comparison.csv`, `robustness_seed_summary.csv`, `robustness_final_vs_xgboost.csv`.
 
-| Group | Stands | XGBoost | Ensemble |
+**By stand group (test accuracy, XGBoost with 32 measurements → final model):**
+
+| Group | Stands | XGBoost | Final |
 |---|---:|---:|---:|
-| Single-species (≥ 80 %) | 50,413 | 84.1 % | 90.8 % |
-| Mixed | 60,963 | 60.4 % | 69.1 % |
-| Old benchmark population (S1–4, ≥ 1 ha, ≥ 80 %) | 9,370 | 89.5 % | 94.7 % |
-| Area < 0.5 ha | 34,814 | 66.5 % | 74.8 % |
-| Area ≥ 2 ha | 20,334 | 77.3 % | 84.2 % |
-| Development class A (bare land) | 207 | 36.2 % | 42.5 % |
-| Development class S (young stand) | 7,316 | 49.6 % | 57.1 % |
-| Development class N (pole stand) | 17,527 | 59.1 % | 68.9 % |
-| Development class K (mature) | 34,384 | 79.8 % | 86.5 % |
+| Single-species (≥ 80 %) | 50,413 | 85.3 % | 91.0 % |
+| Mixed | 60,963 | 62.2 % | 69.8 % |
+| Old benchmark population (S1–4, ≥ 1 ha, ≥ 80 %) | 9,370 | 90.5 % | 94.7 % |
+| Area < 0.5 ha | 34,814 | 67.9 % | 75.5 % |
+| Area ≥ 2 ha | 20,334 | 78.8 % | 84.6 % |
+| Development class A (bare land) | 207 | 33.8 % | 40.1 % |
+| Development class S | 7,316 | 50.3 % | 58.0 % |
+| Development class N (young stand) | 17,527 | 60.1 % | 69.4 % |
+| Development class L (pole stand) | 11,145 | 73.8 % | 82.6 % |
+| Development class K (middle-aged) | 34,384 | 81.5 % | 86.8 % |
+| Development class V (maturing) | 13,707 | 77.3 % | 83.4 % |
+| Development class Y (mature) | 27,090 | 73.0 % | 79.2 % |
 
-Across subregions, accuracy ranges from 77.8 % (Subregion 2) to 84.1 % (Subregion 1).
+Across subregions, accuracy ranges from 78.3 % (Subregion 2) to 84.3 % (Subregion 1). Accuracy rises with the number of usable 10-day windows: 72.5 % with 12 or fewer, 84.0 % with 22 or more.
 
-**Per species (ensemble, test):**
+**Per species (final model, test):**
 
 | Species | Precision | Recall | F1 | Stands |
 |---|---:|---:|---:|---:|
-| MA | 0.87 | 0.89 | 0.88 | 27,301 |
-| KS | 0.84 | 0.74 | 0.79 | 38,203 |
-| LV | 0.72 | 0.79 | 0.76 | 11,183 |
-| KU | 0.73 | 0.76 | 0.75 | 21,829 |
-| HB | 0.63 | 0.70 | 0.66 | 9,053 |
-| LM | 0.57 | 0.72 | 0.64 | 3,807 |
+| MA (pine) | 0.87 | 0.90 | 0.89 | 27,301 |
+| KS (birch) | 0.84 | 0.76 | 0.80 | 38,203 |
+| LV (grey alder) | 0.74 | 0.80 | 0.77 | 11,183 |
+| KU (spruce) | 0.75 | 0.76 | 0.76 | 21,829 |
+| HB (aspen) | 0.65 | 0.71 | 0.68 | 9,053 |
+| LM (black alder) | 0.60 | 0.73 | 0.66 | 3,807 |
 
-**Most errors are near misses.** In 83 % of wrong answers, the predicted species does grow in the stand. The largest confusions are KS → KU (2,926), KS → HB (2,014), KU → KS (1,934) and KS → MA (1,863).
+**Most errors are near misses.** In 84 % of wrong answers, the predicted species does grow in the stand. The largest confusions are KS → KU (2,827), KU → KS (2,010), KS → MA (1,842) and KS → HB (1,839).
 
-**Confidence (`cls6_ensemble_coverage.csv`).** Stands sorted by the ensemble's top probability:
+**Confidence (`cls6_ensemble_coverage.csv`).** Stands sorted by the final model's top probability; the ranking uses no true labels:
 
 | Most confident share of stands | Accuracy | Lowest probability kept |
 |---:|---:|---:|
-| 25 % | 99.4 % | 0.98 |
-| 50 % | 96.2 % | 0.88 |
-| 70 % | 90.6 % | 0.71 |
-| 90 % | 83.1 % | 0.50 |
-| 100 % | 78.9 % | 0.23 |
+| 25 % | 99.5 % | 0.99 |
+| 50 % | 96.5 % | 0.89 |
+| 70 % | 91.0 % | 0.71 |
+| 90 % | 83.6 % | 0.50 |
+| 100 % | 79.4 % | 0.21 |
+
+## 4. Ten classes: minor species as their own classes
+
+This setup adds willow (RE), ash (SA), oak (TA) and maple (VA) as classes. The label is the largest single species among the ten; 140 stands with none of them are left out (column `dominant10`). It was trained as one Transformer (width 64, seed 42), so it compares with that model's 78.3 %.
+
+- **Overall test accuracy: 77.4 %, macro F1 0.57.**
+- **The main species lose about a point.** On stands whose label is a main species in both setups, accuracy is 77.6 % (ten classes) against 78.5 % (six classes).
+- **49 % of minor-species stands are recognised** (875 test stands).
+
+| Species | Precision | Recall | F1 | Test stands |
+|---|---:|---:|---:|---:|
+| TA (oak) | 0.36 | 0.69 | 0.47 | 257 |
+| VA (maple) | 0.27 | 0.45 | 0.34 | 155 |
+| RE (willow) | 0.24 | 0.48 | 0.32 | 311 |
+| SA (ash) | 0.12 | 0.25 | 0.16 | 152 |
+
+Oak is found fairly often, but most oak predictions are wrong. The ten-class model is worth using only if these species matter to the end user, and then with a confidence threshold. Table: `robustness_tf10_per_species.csv`, `robustness_tf10_vs_tf6.csv`.
 
 ## Caveats
 
-- **Inputs differ.** The Transformer sees 32 measurements per window: means and medians, plus EVI and CIRE. XGBoost uses the 14 means of the original EXP038 recipe. Part of the gap may come from the inputs rather than the architecture.
-- **Training data differ.** XGBoost's test model is trained on train + validation (the EXP038 protocol). The Transformers are trained on train only, with the epoch chosen on validation.
-- **Not directly comparable with older results.** Six-class scores can't be compared one-to-one with the seven-class scores in [best_models_report.md](best_models_report.md). Most of the jump comes from the model, not the labels: on seven classes the Transformer alone scores 77.9 % against XGBoost's 69.2 %.
+- **Training data differ.** XGBoost's test model is trained on train + validation (the EXP038 protocol), and the Transformers on train only, with the epoch chosen on validation. This favours XGBoost.
+- **Not directly comparable with older results.** Six-class scores can't be compared one-to-one with the seven-class scores in [best_models_report.md](best_models_report.md). On seven classes the Transformer scores 77.9 % and XGBoost 69.2 %.
 - **Labels and images are from different years.** Labels come from inventories in 2022 or later; the imagery is from 2025. Stands felled in between are still in the data.
 
 ## Reproduce
@@ -101,14 +124,23 @@ Across subregions, accuracy ranges from 77.8 % (Subregion 2) to 84.1 % (Subregio
 ```bash
 python scripts/export_labels_2022.py                                   # labels + split (committed)
 python scripts/prepare_metsaregister_2022_features_v2.py               # feature table, ~5 min
-python scripts/predict_2022_best_models.py --features-table data/processed/metsaregister_2022_features_v2.parquet               # fe, ~22 min
-python scripts/predict_2022_best_models.py --features-table data/processed/metsaregister_2022_features_v2.parquet --label-set 6 # fe6, ~16 min
-python scripts/train_transformer_2022.py --classes 6 --patience 30                                                              # ~5 min on an RTX 2070S
-python scripts/train_transformer_2022.py --classes 6 --patience 40 --epochs 40 --width 128 --layers 3 --lr 1e-3 \
-    --out-predictions outputs/metsaregister_2022/tf6_large_predictions.parquet \
-    --out-run analysis/metsaregister_2022/best_models/tf6_large_run.json --checkpoint outputs/metsaregister_2022/tf6_large_model.pt  # ~10 min
+FT=data/processed/metsaregister_2022_features_v2.parquet
+python scripts/predict_2022_best_models.py --features-table $FT                                  # fe, ~22 min
+python scripts/predict_2022_best_models.py --features-table $FT --label-set 6                    # fe6, ~16 min
+python scripts/predict_2022_best_models.py --features-table $FT --label-set 6 --all-measurements # fe6_all32, ~35 min
+python scripts/train_transformer_2022.py --classes 7 --patience 30                               # tf, ~5 min on an RTX 2070S
+python scripts/train_transformer_2022.py --classes 10 --patience 30                              # tf10
+O=outputs/metsaregister_2022; B=analysis/metsaregister_2022/best_models
+for s in 42 1 2; do
+  sfx=$([ $s = 42 ] && echo "" || echo "_seed$s")
+  python scripts/train_transformer_2022.py --classes 6 --patience 30 --seed $s \
+    --out-predictions $O/tf6${sfx}_predictions.parquet --out-run $B/tf6${sfx}_run.json --checkpoint $O/tf6${sfx}_model.pt
+  python scripts/train_transformer_2022.py --classes 6 --patience 40 --epochs 40 --width 128 --layers 3 --lr 1e-3 --seed $s \
+    --out-predictions $O/tf6_large${sfx}_predictions.parquet --out-run $B/tf6_large${sfx}_run.json --checkpoint $O/tf6_large${sfx}_model.pt
+done
 python scripts/evaluate_2022_models.py --classes 7
 python scripts/evaluate_2022_models.py --classes 6
+python scripts/robustness_2022.py
 ```
 
 The Transformer needs PyTorch with CUDA (`pip install torch --index-url https://download.pytorch.org/whl/cu128`).

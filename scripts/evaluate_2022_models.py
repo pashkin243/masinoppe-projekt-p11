@@ -50,7 +50,7 @@ def main():
     lab["dominant"] = lab[target]
     Y = lab[SP7].to_numpy(float)
     models = {}  # name -> (labels, composition or None, probabilities or None)
-    for prefix in (("fe6",) if args.classes == 6 else ("s2", "aux", "fe")):
+    for prefix in (("fe6", "fe6_all32") if args.classes == 6 else ("s2", "aux", "fe")):
         f = PRED / f"{prefix}_predictions.csv"
         if not f.exists():
             continue
@@ -68,18 +68,28 @@ def main():
     tp = tf[[f"tf_prob_{s}" for s in SP]].to_numpy(float)
     tc = tf[[f"tf_comp_{s}" for s in SP7]].to_numpy(float)
     models["Transformer"] = (np.array(SP)[tp.argmax(1)], tc, tp)
-    large_file = tf_file.with_name(tf_file.name.replace("_predictions", "_large_predictions"))
-    if large_file.exists():
-        # Second Transformer (width 128, 3 layers). Averaging the two raised
-        # validation accuracy by 0.6 points, so the averaged pair is the
-        # Transformer that enters the XGBoost ensemble below.
-        tl = pd.read_parquet(large_file).set_index("id").reindex(lab.index)
-        lp = tl[[f"tf_prob_{s}" for s in SP]].to_numpy(float)
-        lc = tl[[f"tf_comp_{s}" for s in SP7]].to_numpy(float)
-        models["Transformer large"] = (np.array(SP)[lp.argmax(1)], lc, lp)
-        tp, tc = (tp + lp) / 2, (tc + lc) / 2
-        models["Transformer pair (average)"] = (np.array(SP)[tp.argmax(1)], tc, tp)
-    xgb = "XGBoost fe6" if args.classes == 6 else "XGBoost fe"
+    # More Transformers: width 128 / 3 layers ("large") and seeds 1 and 2 of
+    # both sizes (scripts/robustness_2022.py). On validation, the average of
+    # all available runs beat any single run and any pair, so that average
+    # is the Transformer that enters the XGBoost ensemble below.
+    stem = tf_file.name.removesuffix("_predictions.parquet")
+    extra = [f"{stem}_large", f"{stem}_seed1", f"{stem}_large_seed1", f"{stem}_seed2", f"{stem}_large_seed2"]
+    probs, comps = [tp], [tc]
+    for name in extra:
+        f = PRED / f"{name}_predictions.parquet"
+        if not f.exists():
+            continue
+        t = pd.read_parquet(f).set_index("id").reindex(lab.index)
+        probs.append(t[[f"tf_prob_{s}" for s in SP]].to_numpy(float))
+        comps.append(t[[f"tf_comp_{s}" for s in SP7]].to_numpy(float))
+        if name.endswith("_large"):
+            models["Transformer large"] = (np.array(SP)[probs[-1].argmax(1)], comps[-1], probs[-1])
+    if len(probs) > 1:
+        tp, tc = np.mean(probs, 0), np.mean(comps, 0)
+        models[f"Transformer average ({len(probs)} runs)"] = (np.array(SP)[tp.argmax(1)], tc, tp)
+    # Ensemble partner: XGBoost with the same 32 measurements as the
+    # Transformer when that run exists, else the 14-mean recipe.
+    xgb = next(m for m in ("XGBoost fe6_all32", "XGBoost fe6", "XGBoost fe") if m in models)
     assert np.isfinite(tp).all() and np.isfinite(models[xgb][2]).all(), "missing predictions"
 
     # ---- ensemble weights on validation only ----

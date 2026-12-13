@@ -115,10 +115,11 @@ def main():
     ap.add_argument("--comp-weight", type=float, default=1.0)
     ap.add_argument("--limit", type=int, default=0, help="Use only the first N stands (smoke test).")
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--classes", type=int, choices=(6, 7), default=7,
-                    help="6: no MUU class (label = largest of the six main species, pure-MUU stands left out).")
+    ap.add_argument("--classes", type=int, choices=(6, 7, 10), default=7,
+                    help="6: no MUU class (label = largest of the six main species, pure-MUU stands left out). "
+                         "10: the six main species plus RE, SA, TA, VA (label = largest of these ten).")
     args = ap.parse_args()
-    tag = "tf6" if args.classes == 6 else "tf"
+    tag = {6: "tf6", 7: "tf", 10: "tf10"}[args.classes]
     args.out_predictions = args.out_predictions or Path(f"outputs/metsaregister_2022/{tag}_predictions.parquet")
     args.out_run = args.out_run or Path(f"analysis/metsaregister_2022/best_models/{tag}_run.json")
     args.checkpoint = args.checkpoint or Path(f"outputs/metsaregister_2022/{tag}_model.pt")
@@ -129,8 +130,8 @@ def main():
     log = lambda m: print(f"[{time.time() - t0:6.0f}s] {m}", flush=True)
 
     lab = pd.read_parquet(args.labels)
-    target = "dominant6" if args.classes == 6 else "dominant"
-    classes = SPECIES_7[:args.classes]
+    target = {6: "dominant6", 7: "dominant", 10: "dominant10"}[args.classes]
+    classes = {6: SPECIES_7[:6], 7: SPECIES_7, 10: SPECIES_7[:6] + ["RE", "SA", "TA", "VA"]}[args.classes]
     lab = lab[lab["has_label"] & lab[target].notna()].reset_index(drop=True)
     if args.limit:
         lab = lab.sample(n=args.limit, random_state=args.seed).reset_index(drop=True)

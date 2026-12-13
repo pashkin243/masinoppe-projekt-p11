@@ -260,17 +260,21 @@ def load_labels(path, ids):
     return shares, layer, n_species
 
 
-def load_features(parquet, stand_ids):
-    cols = ["id", "date_from"] + TS_FEATURE_COLS
+EXTRA_MEASUREMENTS = ["EVI_mean", "CIRE_mean"] + [f"{b}_median" for b in (
+    "B2", "B3", "B4", "B5", "B6", "B7", "B8", "B8A", "B11", "B12", "NDVI", "NDRE", "NDMI", "NBR", "EVI", "CIRE")]
+
+
+def load_features(parquet, stand_ids, measurements=TS_FEATURE_COLS):
+    cols = ["id", "date_from"] + list(measurements)
     t = pq.read_table(parquet, columns=cols)
     ids = pd.to_numeric(t.column("id").to_pandas(), errors="coerce").astype(np.int64).to_numpy()
     win = t.column("date_from").to_pandas().str[:10].map({w: i for i, w in enumerate(WINDOWS)}).to_numpy()
     pos = pd.Index(stand_ids).get_indexer(ids)
     keep = (pos >= 0) & ~pd.isna(win)
-    arr = np.full((len(stand_ids), len(WINDOWS), len(TS_FEATURE_COLS)), np.nan, dtype=np.float32)
-    vals = np.column_stack([t.column(c).to_numpy(zero_copy_only=False) for c in TS_FEATURE_COLS]).astype(np.float32)
+    arr = np.full((len(stand_ids), len(WINDOWS), len(measurements)), np.nan, dtype=np.float32)
+    vals = np.column_stack([t.column(c).to_numpy(zero_copy_only=False) for c in measurements]).astype(np.float32)
     arr[pos[keep], win[keep].astype(int)] = vals[keep]
-    names = [f"{f}_{w.replace('-', '_')}" for w in WINDOWS for f in TS_FEATURE_COLS]
+    names = [f"{f}_{w.replace('-', '_')}" for w in WINDOWS for f in measurements]
     df = pd.DataFrame(arr.reshape(len(stand_ids), -1), columns=names)
     usable_windows = np.isfinite(arr[:, :, 0]).sum(1)
     return df, usable_windows
@@ -348,6 +352,9 @@ def main():
     ap.add_argument("--features-table", type=Path, default=None,
                     help="Per-stand feature table (e.g. data/processed/metsaregister_2022_features_v2.parquet) "
                          "used instead of --parquet/--aux; it already holds the 10-day means and aux features.")
+    ap.add_argument("--all-measurements", action="store_true",
+                    help="Also use the 18 per-window measurements the Transformer sees but EXP038 does not "
+                         "(EVI and CIRE means and all medians), for a like-for-like input comparison.")
     ap.add_argument("--label-set", type=int, choices=(6, 7), default=7,
                     help="7: HB KS KU LM LV MA MUU. 6: no MUU class; the dominant species is the largest of "
                          "the six main species, and pure-MUU stands are left out. Composition keeps 7 groups.")
@@ -360,6 +367,8 @@ def main():
         args.prefix = "fe" if args.features_table else "aux" if args.aux else "s2"
         if args.label_set == 6:
             args.prefix += "6"
+        if args.all_measurements:
+            args.prefix += "_all32"
     if args.label_set == 6:
         CLASSES[:] = SPECIES_7[:6]
     args.out_tables.mkdir(parents=True, exist_ok=True)
@@ -414,6 +423,11 @@ def main():
     else:
         X, usable = load_features(args.parquet, meta["id"].to_numpy())
         meta["usable_windows"] = usable
+    if args.all_measurements:
+        extra, _ = load_features(args.parquet, meta["id"].to_numpy(), EXTRA_MEASUREMENTS)
+        X = pd.concat([X, extra], axis=1)
+        del extra
+        log(f"added {len(EXTRA_MEASUREMENTS)} measurements per window: {X.shape[1]} columns")
     if args.aux and not args.features_table:
         aux = load_aux(args.aux_height, args.aux_soil, meta["id"].to_numpy())
         log(f"aux features: {aux.shape[1]}; missing per column (max) {int(aux.isna().sum().max()):,}")

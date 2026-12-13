@@ -8,9 +8,9 @@ This folder covers all 703,502 Metsaregister stands inventoried in 2022 or later
 | 2. Elevation, canopy height and soil per stand | `scripts/prepare_stand_aux_features_2022.py`, `scripts/validate_stand_aux_features_2022.py` | [aux_features.md](aux_features.md), [aux_features_validation.csv](aux_features_validation.csv) | — (the feature tables are in `data/intermediate/`, see below) |
 | 3. Best models on all stands | `scripts/predict_2022_best_models.py` (with `--aux` for step 2's features), `scripts/compare_aux_vs_s2_2022.py` | [best_models_report.md](best_models_report.md), [best_models/](best_models/) | `outputs/metsaregister_2022/s2_predictions.csv`, `aux_predictions.csv` (one row per stand, 150 MB each) |
 
-| 4. Shared labels, robust features, Transformer, ensemble | `scripts/export_labels_2022.py`, `scripts/prepare_metsaregister_2022_features_v2.py`, `scripts/train_transformer_2022.py`, `scripts/evaluate_2022_models.py` | [models_2022_report.md](models_2022_report.md), `best_models/cls6_*`, `cls7_*`, `fe*_*`, `tf6*_run.json` | `outputs/metsaregister_2022/tf6*_predictions.parquet`, `cls6_ensemble_predictions.parquet` |
+| 4. Shared labels, robust features, Transformer, ensemble | `scripts/export_labels_2022.py`, `scripts/prepare_metsaregister_2022_features_v2.py`, `scripts/train_transformer_2022.py`, `scripts/evaluate_2022_models.py`, `scripts/robustness_2022.py` | [models_2022_report.md](models_2022_report.md), `best_models/cls6_*`, `cls7_*`, `fe*_*`, `tf*_run.json`, `robustness_*` | `outputs/metsaregister_2022/tf6*_predictions.parquet`, `cls6_ensemble_predictions.parquet` |
 
-**Best model so far:** an ensemble of two Transformers with a small XGBoost weight, on six classes without MUU. It gets the dominant species right for **78.9 % of test stands** (XGBoost: 71.2 %), with a composition error of 22.3 pp. See [models_2022_report.md](models_2022_report.md).
+**Best model so far:** the average of six Transformers, on six classes without MUU. It gets the dominant species right for **79.4 % of test stands** (95 % CI 79.1–79.6 %), against 72.6 % for XGBoost with the same inputs. Its composition error is 22.1 pp. See [models_2022_report.md](models_2022_report.md).
 
 ## Data files
 

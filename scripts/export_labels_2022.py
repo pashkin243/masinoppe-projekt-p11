@@ -49,7 +49,40 @@ def build(split_path: Path, composition: Path) -> pd.DataFrame:
     has6 = meta["has_label"].to_numpy() & (Y6.sum(1) > 0)
     meta["dominant6"] = np.where(has6, np.array(SPECIES_7[:6], dtype=object)[Y6.argmax(1)], None)
     meta["dominant6_share"] = np.where(has6, Y6.max(1), np.nan)
+    # Ten-class label: the six main species plus the four most common minor
+    # species as their own classes (willow RE, oak TA, ash SA, maple VA). The
+    # label is the largest single species among these ten; stands where none
+    # of the ten grows get no ten-class label.
+    extra = extra_species_shares(composition, meta["id"], layer, EXTRA_SPECIES)
+    meta = meta.join(extra, on="id")
+    meta[[f"share_{c}" for c in EXTRA_SPECIES]] = meta[[f"share_{c}" for c in EXTRA_SPECIES]].fillna(0)
+    Y10 = np.column_stack([Y6, meta[[f"share_{c}" for c in EXTRA_SPECIES]].to_numpy(np.float32)])
+    has10 = meta["has_label"].to_numpy() & (Y10.sum(1) > 0)
+    meta["dominant10"] = np.where(has10, np.array(SPECIES_10, dtype=object)[Y10.argmax(1)], None)
+    meta["dominant10_share"] = np.where(has10, Y10.max(1), np.nan)
     return meta
+
+
+EXTRA_SPECIES = ["RE", "SA", "TA", "VA"]
+SPECIES_10 = SPECIES_7[:6] + EXTRA_SPECIES
+
+
+def extra_species_shares(path, ids, layer, codes):
+    """Share (%) of each species in `codes` per stand, from the same layer as the 7-group labels."""
+    use = layer[layer != ""]
+    parts = []
+    for chunk in pd.read_csv(path, usecols=["eraldis_id", "rinne_kood", "puuliik_kood", "osakaal"],
+                             dtype={"eraldis_id": "string", "rinne_kood": "string", "puuliik_kood": "string"},
+                             chunksize=2_000_000):
+        chunk = chunk[chunk["puuliik_kood"].isin(codes)]
+        chunk = chunk.assign(id=pd.to_numeric(chunk["eraldis_id"], errors="coerce"))
+        chunk = chunk[chunk["id"].isin(use.index)]
+        chunk = chunk[chunk["rinne_kood"].to_numpy() == use.reindex(chunk["id"]).to_numpy()]
+        parts.append(chunk[["id", "puuliik_kood", "osakaal"]])
+    c = pd.concat(parts)
+    c["id"] = c["id"].astype(np.int64)
+    s = c.pivot_table(index="id", columns="puuliik_kood", values="osakaal", aggfunc="sum", fill_value=0)
+    return s.reindex(columns=codes, fill_value=0).add_prefix("share_").astype("float32")
 
 
 def main():

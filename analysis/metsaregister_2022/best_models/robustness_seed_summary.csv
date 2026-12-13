@@ -1,0 +1,11 @@
+,,accuracy,accuracy,accuracy,accuracy,accuracy,macro_f1,macro_f1,macro_f1,macro_f1,macro_f1,composition_error_pp,composition_error_pp,composition_error_pp,composition_error_pp,composition_error_pp
+,,mean,std,min,max,count,mean,std,min,max,count,mean,std,min,max,count
+model,split,,,,,,,,,,,,,,,
+Average of all 6 Transformers,test,79.392,,79.392,79.392,1,0.758,,0.758,0.758,1,22.136,,22.136,22.136,1
+Average of all 6 Transformers,val,79.619,,79.619,79.619,1,0.764,,0.764,0.764,1,21.958,,21.958,21.958,1
+Transformer large,test,78.652,0.168,78.481,78.816,3,0.748,0.001,0.747,0.749,3,22.381,0.12,22.275,22.511,3
+Transformer large,val,78.88,0.15,78.711,78.994,3,0.754,0.001,0.753,0.755,3,22.222,0.134,22.125,22.376,3
+Transformer pair,test,79.007,0.088,78.91,79.083,3,0.753,0.001,0.753,0.754,3,22.329,0.071,22.274,22.41,3
+Transformer pair,val,79.296,0.039,79.257,79.334,3,0.76,0.0,0.759,0.76,3,22.152,0.083,22.089,22.246,3
+Transformer small,test,78.363,0.139,78.242,78.515,3,0.746,0.001,0.746,0.747,3,22.915,0.033,22.881,22.946,3
+Transformer small,val,78.65,0.126,78.506,78.742,3,0.753,0.001,0.752,0.754,3,22.717,0.015,22.707,22.735,3

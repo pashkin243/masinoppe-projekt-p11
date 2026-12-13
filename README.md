@@ -40,5 +40,6 @@ the AWS downloader.
 | `scripts/prepare_metsaregister_2022_features_v2.py` | Feature table with period-averaged signatures and seasonal means |
 | `scripts/train_transformer_2022.py` | Temporal Transformer on all 2022 stands (`--classes 6` drops MUU) |
 | `scripts/evaluate_2022_models.py` | Score all 2022 models on the same stands and build the ensemble |
+| `scripts/robustness_2022.py` | Seed spread, confidence intervals, like-for-like XGBoost and the ten-class model |
 
 Large data files are not in git; see the data tables in the documents above.
