@@ -109,6 +109,58 @@ class TemporalTransformer(nn.Module):
         return self.cls(h), self.comp(h)
 
 
+class _PooledFusion(nn.Module):
+    """Shared head for the recurrent and convolutional encoders: masked mean and
+    max over the observed windows, stand features appended, two outputs (as in
+    TemporalTransformer)."""
+
+    def _head(self, enc_dim, n_static, n_classes, n_comp, width, dropout):
+        self.static = nn.Sequential(nn.Linear(n_static, width * 2), nn.GELU(), nn.Dropout(dropout))
+        self.trunk = nn.Sequential(nn.Linear(enc_dim * 2 + width * 2, width * 2), nn.GELU(), nn.Dropout(dropout))
+        self.cls = nn.Linear(width * 2, n_classes)
+        self.comp = nn.Linear(width * 2, n_comp)
+
+    def _finish(self, enc, observed, static):
+        m = observed.unsqueeze(-1)
+        mean = (enc * m).sum(1) / m.sum(1).clamp(min=1)
+        mx = enc.masked_fill(~m, -1e4).amax(1)
+        h = self.trunk(torch.cat([mean, mx, self.static(static)], 1))
+        return self.cls(h), self.comp(h)
+
+
+class TemporalGRU(_PooledFusion):
+    """Bidirectional GRU over all windows; a missing window is zeros plus a 0/1 observed flag."""
+
+    def __init__(self, n_seq, n_static, n_classes, n_comp, n_windows, width=64, layers=2, dropout=0.1):
+        super().__init__()
+        self.gru = nn.GRU(n_seq + 1, width, num_layers=layers, batch_first=True, bidirectional=True,
+                          dropout=dropout if layers > 1 else 0.0)
+        self._head(width * 2, n_static, n_classes, n_comp, width, dropout)
+
+    def forward(self, seq, observed, static):
+        x = torch.cat([seq * observed.unsqueeze(-1), observed.unsqueeze(-1).to(seq.dtype)], -1)
+        enc, _ = self.gru(x)
+        return self._finish(enc, observed, static)
+
+
+class TemporalCNN(_PooledFusion):
+    """TempCNN-style 1D convolutions over the windows (kernel 5, batch norm), same inputs as the GRU."""
+
+    def __init__(self, n_seq, n_static, n_classes, n_comp, n_windows, width=64, layers=3, dropout=0.1):
+        super().__init__()
+        blocks, c = [], n_seq + 1
+        for _ in range(layers):
+            blocks += [nn.Conv1d(c, width, 5, padding=2), nn.BatchNorm1d(width), nn.ReLU(), nn.Dropout(dropout)]
+            c = width
+        self.conv = nn.Sequential(*blocks)
+        self._head(width, n_static, n_classes, n_comp, width, dropout)
+
+    def forward(self, seq, observed, static):
+        x = torch.cat([seq * observed.unsqueeze(-1), observed.unsqueeze(-1).to(seq.dtype)], -1)
+        enc = self.conv(x.transpose(1, 2)).transpose(1, 2)
+        return self._finish(enc, observed, static)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--sentinel2", type=Path, default=Path("data/intermediate/metsaregister_2022_sentinel2_split.parquet"))
@@ -126,7 +178,11 @@ def main():
     ap.add_argument("--width", type=int, default=64)
     ap.add_argument("--layers", type=int, default=2)
     ap.add_argument("--heads", type=int, default=4)
-    ap.add_argument("--comp-weight", type=float, default=1.0)
+    ap.add_argument("--comp-weight", type=float, default=1.0,
+                    help="Weight of the composition loss (0: dominant species only; composition head untrained).")
+    ap.add_argument("--dropout", type=float, default=0.1)
+    ap.add_argument("--arch", choices=("transformer", "gru", "tempcnn"), default="transformer",
+                    help="Temporal encoder. gru and tempcnn use --width and --layers the same way.")
     ap.add_argument("--limit", type=int, default=0, help="Use only the first N stands (smoke test).")
     ap.add_argument("--static", default="all",
                     help="Stand-level inputs: 'all', 'none', or a comma list of " + ", ".join(STATIC_GROUPS) +
@@ -208,8 +264,12 @@ def main():
     freq = np.bincount(y[tr], minlength=nc).astype(np.float64)
     w = 1 / np.sqrt(freq)
     w = torch.tensor(w / (w * freq).sum() * freq.sum(), dtype=torch.float32, device=dev)
-    model = TemporalTransformer(len(SEQ_COLS), S.shape[1], nc, 7, len(WINDOWS), args.width, args.heads,
-                                args.layers).to(dev)
+    if args.arch == "transformer":
+        model = TemporalTransformer(len(SEQ_COLS), S.shape[1], nc, 7, len(WINDOWS), args.width, args.heads,
+                                    args.layers, args.dropout).to(dev)
+    else:
+        cls = TemporalGRU if args.arch == "gru" else TemporalCNN
+        model = cls(len(SEQ_COLS), S.shape[1], nc, 7, len(WINDOWS), args.width, args.layers, args.dropout).to(dev)
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=1e-3)
     steps = args.epochs * math.ceil(int(trm.sum()) / args.batch_size)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=args.lr, total_steps=steps, pct_start=0.1)
@@ -273,7 +333,7 @@ def main():
         part["tf_pred"] = np.array(classes)[p.argmax(1)]
         rows.append(part)
     pd.concat(rows).to_parquet(args.out_predictions, index=False)
-    info = dict(model="TemporalTransformer", classes=classes, target=target, best_epoch=best_epoch, best_val_accuracy=best,
+    info = dict(model={"transformer": "TemporalTransformer", "gru": "TemporalGRU", "tempcnn": "TemporalCNN"}[args.arch], classes=classes, target=target, best_epoch=best_epoch, best_val_accuracy=best,
                 history=history, static_features=len(static_cols), static_groups=sorted(groups),
                 train_fraction=args.train_fraction, sequence_features=SEQ_COLS,
                 stands=dict(train=int(trm.sum()), val=int(va.sum()), test=int(te.sum())),

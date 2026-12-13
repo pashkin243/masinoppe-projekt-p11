@@ -5,7 +5,7 @@ Run from the repository root, in the project environment (requirements-2022.txt)
     python scripts/reproduce_2022.py                  # final model only: ~45 min on an RTX 2070S
     python scripts/reproduce_2022.py --with-xgboost   # + the XGBoost comparison: ~1 h more
     python scripts/reproduce_2022.py --all            # + 7- and 10-class models
-    python scripts/reproduce_2022.py --experiments    # + input ablation and learning curve: ~35 min
+    python scripts/reproduce_2022.py --experiments    # + ablation, learning curve, architecture search: ~1.5 h
 
 Needs these inputs (the first is not in git; ask the team for it):
   data/intermediate/metsaregister_2022_sentinel2_split.parquet   (2.5 GB)

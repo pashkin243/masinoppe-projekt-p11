@@ -1,0 +1,8 @@
+setting,size,val_accuracy_mean,val_accuracy_std,val_accuracy_count,val_macro_f1_mean,val_macro_f1_std,val_macro_f1_count,val_composition_error_pp_mean,val_composition_error_pp_std,val_composition_error_pp_count,test_accuracy_mean,test_accuracy_std,test_accuracy_count,test_macro_f1_mean,test_macro_f1_std,test_macro_f1_count,test_composition_error_pp_mean,test_composition_error_pp_std,test_composition_error_pp_count
+"a final setting (width 64, 2 layers, dropout 0.1, lr 2e-3)",small,78.701,,1,0.754,,1,22.707,,1,78.332,,1,0.746,,1,22.946,,1
+"b narrower and shallower (width 32, 1 layer)",small,77.505,,1,0.739,,1,24.266,,1,77.216,,1,0.733,,1,24.435,,1
+c deeper (4 layers),small,78.898,,1,0.755,,1,22.413,,1,78.56,,1,0.748,,1,22.609,,1
+d wider (width 128),small,78.901,,1,0.754,,1,22.395,,1,78.495,,1,0.746,,1,22.592,,1
+e more dropout (0.25),small,78.445,,1,0.75,,1,23.327,,1,78.086,,1,0.744,,1,23.5,,1
+f lower learning rate (1e-3),small,78.479,,1,0.751,,1,23.021,,1,78.072,,1,0.744,,1,23.258,,1
+g species loss only (no composition head),small,78.337,,1,0.749,,1,70.848,,1,78.062,,1,0.742,,1,70.836,,1

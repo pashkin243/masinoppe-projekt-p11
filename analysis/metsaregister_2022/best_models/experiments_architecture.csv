@@ -1,0 +1,5 @@
+setting,size,val_accuracy_mean,val_accuracy_std,val_accuracy_count,val_macro_f1_mean,val_macro_f1_std,val_macro_f1_count,val_composition_error_pp_mean,val_composition_error_pp_std,val_composition_error_pp_count,test_accuracy_mean,test_accuracy_std,test_accuracy_count,test_macro_f1_mean,test_macro_f1_std,test_macro_f1_count,test_composition_error_pp_mean,test_composition_error_pp_std,test_composition_error_pp_count
+GRU,small,78.215,,1,0.747,,1,23.204,,1,77.971,,1,0.741,,1,23.371,,1
+TempCNN,small,77.729,,1,0.739,,1,24.708,,1,77.424,,1,0.733,,1,24.852,,1
+Transformer,small,78.701,,1,0.754,,1,22.707,,1,78.332,,1,0.746,,1,22.946,,1
+average of all architectures,small,79.079,,1,0.757,,1,23.078,,1,78.788,,1,0.75,,1,23.261,,1

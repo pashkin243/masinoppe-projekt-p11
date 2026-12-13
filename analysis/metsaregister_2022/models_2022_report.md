@@ -143,6 +143,38 @@ Oak is found fairly often, but most oak predictions are wrong. The ten-class mod
 
 Each doubling of the training data adds less: +1.9, +0.9, then +0.7 points. Another doubling would add roughly half a point, so more labels of the same kind aren't the main lever; different information (a second year of imagery, cleaner labels) is.
 
+## 6. Architecture search (quick version)
+
+`python scripts/experiments_2022.py --groups architecture tuning`: one run per setting (seed 42, six classes), all on the same inputs and split. Seeds move a single run by about ±0.15 points.
+
+**Architectures (`experiments_architecture.csv`):**
+
+| Model | Validation | Test | Composition error (pp) | Training time |
+|---|---:|---:|---:|---:|
+| TempCNN (3 convolution layers, width 64) | 77.7 % | 77.4 % | 24.9 | 2.6 min |
+| Bidirectional GRU (2 layers, width 64) | 78.2 % | 78.0 % | 23.4 | 3.0 min |
+| Transformer (2 layers, width 64; final setting) | 78.7 % | 78.3 % | 23.0 | 4.4 min |
+| Average of the three | 79.1 % | 78.8 % | 23.3 | |
+
+**Transformer hyperparameters, one change at a time (`experiments_tuning.csv`):**
+
+| Setting | Validation | Test | Composition error (pp) |
+|---|---:|---:|---:|
+| Final: width 64, 2 layers, dropout 0.1, learning rate 2e-3 | 78.7 % | 78.3 % | 23.0 |
+| Width 32, 1 layer | 77.5 % | 77.2 % | 24.4 |
+| 4 layers | 78.9 % | 78.6 % | 22.6 |
+| Width 128 | 78.9 % | 78.5 % | 22.6 |
+| Dropout 0.25 | 78.4 % | 78.1 % | 23.5 |
+| Learning rate 1e-3 | 78.5 % | 78.1 % | 23.3 |
+| No composition loss | 78.3 % | 78.1 % | 70.8 (head untrained) |
+
+- **The Transformer is the best single architecture**, ahead of the GRU (−0.3) and TempCNN (−0.9).
+- **More capacity helps only a little.** Four layers or width 128 add about 0.2 points, at the edge of the seed noise; the width-128, 3-layer model with three seeds gave the same (78.7 % mean, section 3). A smaller model loses 1.1 points.
+- **The composition loss also helps the species prediction** (+0.3 points without changing anything else).
+- **The ensemble is saturated.** Adding the GRU and TempCNN to the final six-Transformer average changes validation accuracy from 79.62 to 79.60 %; adding them plus the deeper and wider Transformers gives 79.65 %. The final model stays the average of six Transformers.
+
+The full search (three seeds and both sizes for every setting) is `python scripts/experiments_2022.py --seeds 42 1 2 --size both`, about 10 hours on one GPU. It reuses the quick runs and trains only what is missing, so it can also be run one seed at a time (`--seeds 1`, then `--seeds 2`).
+
 ## Caveats
 
 - **Training data differ.** XGBoost's test model is trained on train + validation (the EXP038 protocol), and the Transformers on train only, with the epoch chosen on validation. This favours XGBoost.
@@ -173,7 +205,7 @@ done
 python scripts/evaluate_2022_models.py --classes 7
 python scripts/evaluate_2022_models.py --classes 6
 python scripts/robustness_2022.py
-python scripts/experiments_2022.py                    # quick ablation and learning curve
+python scripts/experiments_2022.py                    # quick ablation, learning curve, architectures, tuning
 ```
 
 The Transformer needs PyTorch with CUDA (`pip install torch --index-url https://download.pytorch.org/whl/cu128`).

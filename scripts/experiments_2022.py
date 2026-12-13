@@ -3,10 +3,14 @@
 Experiment groups (add one by adding an entry to EXPERIMENTS):
   ablation        stand-level inputs added one source at a time to the Sentinel-2 sequence
   learning_curve  train on 10, 25, 50 and 100 % of the training stands
+  architecture    Transformer, bidirectional GRU and TempCNN on the same inputs, and their average
+  tuning          Transformer hyperparameters, one change at a time from the final setting
 
-Quick version (one seed, small model), ~35 min on an RTX 2070S:
+Quick version (one seed, small model), ~1.5 h on an RTX 2070S:
     python scripts/experiments_2022.py
-Full version (three seeds, both model sizes), ~5 h:
+One group only:
+    python scripts/experiments_2022.py --groups architecture tuning
+Full version (three seeds, both model sizes), ~10 h (or one seed at a time):
     python scripts/experiments_2022.py --seeds 42 1 2 --size both
 Only summarise runs that already exist:
     python scripts/experiments_2022.py --summary-only
@@ -54,7 +58,23 @@ EXPERIMENTS = {
         "50 % of training stands": ["--train-fraction", "0.5"],
         "100 % of training stands": [],
     },
+    "architecture": {
+        "Transformer": [],
+        "GRU": ["--arch", "gru"],
+        "TempCNN": ["--arch", "tempcnn", "--layers", "3"],
+    },
+    "tuning": {
+        "a final setting (width 64, 2 layers, dropout 0.1, lr 2e-3)": [],
+        "b narrower and shallower (width 32, 1 layer)": ["--width", "32", "--layers", "1"],
+        "c deeper (4 layers)": ["--layers", "4"],
+        "d wider (width 128)": ["--width", "128"],
+        "e more dropout (0.25)": ["--dropout", "0.25"],
+        "f lower learning rate (1e-3)": ["--lr", "1e-3"],
+        "g species loss only (no composition head)": ["--comp-weight", "0"],
+    },
 }
+# Groups whose settings are also averaged into one ensemble per size and seed.
+ENSEMBLE_GROUPS = {"architecture": "average of all architectures"}
 SIZES = {"small": ["--patience", "30"],
          "large": ["--patience", "40", "--epochs", "40", "--width", "128", "--layers", "3", "--lr", "1e-3"]}
 
@@ -68,12 +88,16 @@ def run_file(group, name, size, seed, extra):
     if is_final_setting(extra):
         sfx = "" if seed == 42 else f"_seed{seed}"
         return O / f"tf6{'_large' if size == 'large' else ''}{sfx}_predictions.parquet"
-    slug = name.split(" ", 1)[0] if group == "ablation" else name.split(" ")[0]
+    slug = name.split(" ")[0]
     return RUNS / f"{group}_{slug}_{size}_s{seed}_predictions.parquet"
 
 
 def score(path, lab):
-    d = pd.read_parquet(ROOT / path).merge(lab, on="id")
+    return score_frame(pd.read_parquet(ROOT / path), lab)
+
+
+def score_frame(d, lab):
+    d = d.merge(lab, on="id")
     rows = {}
     for split in ("val", "test"):
         s = d[d.dataset_split == split]
@@ -106,11 +130,20 @@ def main():
             if is_final_setting(extra):
                 sys.exit(f"{out} is missing: run scripts/reproduce_2022.py first (it trains the final model's runs)")
             print(f"[{i}/{len(todo)}] {g}: {n}, {size}, seed {seed}", flush=True)
-            subprocess.run([sys.executable, "-u", "scripts/train_transformer_2022.py", "--classes", "6",
-                            "--seed", str(seed), *SIZES[size], *extra,
-                            "--out-predictions", str(out), "--out-run", str(out).replace("_predictions.parquet", "_run.json"),
-                            "--checkpoint", str(out).replace("_predictions.parquet", "_model.pt")],
-                           cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+            run_json = ROOT / str(out).replace("_predictions.parquet", "_run.json")
+            r = subprocess.run([sys.executable, "-u", "scripts/train_transformer_2022.py", "--classes", "6",
+                                "--seed", str(seed), *SIZES[size], *extra,
+                                "--out-predictions", str(out), "--out-run", str(run_json),
+                                "--checkpoint", str(out).replace("_predictions.parquet", "_model.pt")],
+                               cwd=ROOT, stdout=subprocess.DEVNULL)
+            if r.returncode:
+                # On Windows the GRU run can crash while the process shuts down
+                # (0xC0000409), after it has written everything. The run JSON is
+                # written last, so its presence means the run finished.
+                if (ROOT / out).exists() and run_json.exists():
+                    print(f"  exit code {r.returncode} after the run finished; outputs are complete", flush=True)
+                else:
+                    sys.exit(f"run failed with exit code {r.returncode}: {g}: {n}, {size}, seed {seed}")
 
     lab = pd.read_parquet(ROOT / "data/intermediate/metsaregister_2022_labels.parquet",
                           columns=["id", "dominant6", *SP7])
@@ -120,6 +153,20 @@ def main():
         f = run_file(g, n, size, seed, extra)
         if (ROOT / f).exists():
             runs.append(dict(group=g, setting=n, size=size, seed=seed, file=str(f), **score(f, lab)))
+    for g, ens_name in ENSEMBLE_GROUPS.items():
+        if g not in args.groups:
+            continue
+        for size in sizes:
+            for seed in args.seeds:
+                files = [run_file(g, n, size, seed, e) for n, e in EXPERIMENTS[g].items()]
+                if not all((ROOT / f).exists() for f in files):
+                    continue
+                frames = [pd.read_parquet(ROOT / f).set_index("id").sort_index() for f in files]
+                avg = frames[0].copy()
+                num = [c for c in avg.columns if c.startswith(("tf_prob_", "tf_comp_"))]
+                avg[num] = sum(f[num] for f in frames) / len(frames)
+                runs.append(dict(group=g, setting=ens_name, size=size, seed=seed, file="(average)",
+                                 **score_frame(avg.reset_index(), lab)))
     runs = pd.DataFrame(runs)
     if runs.empty:
         sys.exit("no runs to summarise")
