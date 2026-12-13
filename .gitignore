@@ -31,3 +31,6 @@ outputs/
 data/intermediate/metsaregister_2022_stand_*_features.csv
 !data/intermediate/metsaregister_2022_stand_height_features.parquet
 !data/intermediate/metsaregister_2022_stand_soil_features.parquet
+
+# Shared labels and train/val/test split for every 2022 model (scripts/export_labels_2022.py)
+!data/intermediate/metsaregister_2022_labels.parquet

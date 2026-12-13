@@ -36,5 +36,9 @@ the AWS downloader.
 | `scripts/validate_stand_aux_features_2022.py` | Validate those features against the team tables and the old canopy raster |
 | `scripts/predict_2022_best_models.py` | Retrain and score EXP038/EXP076 on all 2022 stands (`--aux` adds height and soil) |
 | `scripts/compare_aux_vs_s2_2022.py` | Paired comparison of the Sentinel-2-only and `--aux` runs |
+| `scripts/export_labels_2022.py` | Shared labels and train/val/test split for every 2022 model |
+| `scripts/prepare_metsaregister_2022_features_v2.py` | Feature table with period-averaged signatures and seasonal means |
+| `scripts/train_transformer_2022.py` | Temporal Transformer on all 2022 stands (`--classes 6` drops MUU) |
+| `scripts/evaluate_2022_models.py` | Score all 2022 models on the same stands and build the ensemble |
 
 Large data files are not in git; see the data tables in the documents above.

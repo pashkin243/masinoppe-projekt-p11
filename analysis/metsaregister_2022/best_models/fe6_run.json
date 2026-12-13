@@ -1,0 +1,61 @@
+{
+  "stands": 703343,
+  "labelled": 702617,
+  "train": 487555,
+  "val": 103686,
+  "test": 111376,
+  "label_layer_counts": {
+    "1": 657342,
+    "-": 46001
+  },
+  "stand_type_counts": {
+    "mixed": 381114,
+    "single": 322229
+  },
+  "dominant_counts_by_split": {
+    "HB": {
+      "test": 9053,
+      "train": 40135,
+      "val": 8255
+    },
+    "KS": {
+      "test": 38203,
+      "train": 167937,
+      "val": 34991
+    },
+    "KU": {
+      "test": 21829,
+      "train": 94281,
+      "val": 20315
+    },
+    "LM": {
+      "test": 3807,
+      "train": 17775,
+      "val": 3618
+    },
+    "LV": {
+      "test": 11183,
+      "train": 54387,
+      "val": 10567
+    },
+    "MA": {
+      "test": 27301,
+      "train": 113040,
+      "val": 25940
+    }
+  },
+  "mean_composition_train": {
+    "HB": 8.65,
+    "KS": 31.66,
+    "KU": 20.45,
+    "LM": 4.6,
+    "LV": 11.09,
+    "MA": 21.48,
+    "MUU": 2.07
+  },
+  "peapuuliik_agreement": 0.9706340723324371,
+  "features": 701,
+  "features_train_val": 701,
+  "device": "cuda",
+  "training_seconds": 941
+}

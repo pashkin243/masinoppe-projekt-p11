@@ -52,6 +52,7 @@ SPECIES_7 = ["HB", "KS", "KU", "LM", "LV", "MA", "MUU"]
 TS_FEATURE_COLS = ["B2_mean", "B3_mean", "B4_mean", "B5_mean", "B6_mean", "B7_mean", "B8_mean",
                    "B8A_mean", "B11_mean", "B12_mean", "NDVI_mean", "NDRE_mean", "NDMI_mean", "NBR_mean"]
 PURE_THRESHOLD = 80.0
+CLASSES = list(SPECIES_7)  # classifier labels; six without MUU with --label-set 6
 
 # ---- EXP038 settings (verbatim) ----
 SAMPLING_STRATEGY = {"HB": 1200, "LM": 1200, "KU": 1600, "LV": 2000, "MUU": 500}
@@ -182,6 +183,34 @@ def predict_hierarchical(X, m):
     return final, group
 
 
+def _proba(model, imp, le, X):
+    p = model.predict_proba(imp.transform(X).astype(np.float32))
+    return {c: p[:, i] for i, c in enumerate(le.classes_)}
+
+
+def predict_hierarchical_proba(X, m):
+    """Species probabilities from the hierarchy: P(group) x P(species | group).
+
+    Used for ensembling and confidence only; the EXP038 label itself still
+    comes from predict_hierarchical (stage-by-stage argmax), as in the original.
+    """
+    g = _proba(m["stage1"], m["imputer1"], m["le1"], X)
+    c = _proba(m["stage2a"], m["imputer2a"], m["le2a"], X)
+    lv = _proba(m["stage2bi"], m["imputer2bi"], m["le2bi"], X)
+    rest = _proba(m["stage2bii"], m["imputer2bii"], m["le2bii"], X)
+    out = np.zeros((len(X), len(SPECIES_7)), dtype=np.float32)
+    for i, s in enumerate(SPECIES_7):
+        if s in CONIFER_SPECIES:
+            out[:, i] = g["CONIFER"] * c[s]
+        elif s == "LV":
+            out[:, i] = g["DECIDUOUS"] * lv["LV"]
+        elif s in REST_OF_DECIDUOUS_SPECIES:
+            out[:, i] = g["DECIDUOUS"] * lv["REST"] * rest[s]
+        else:
+            out[:, i] = g.get("MUU", 0.0)
+    return out / out.sum(1, keepdims=True)
+
+
 # =============== EXP076 ===============
 def renormalize(pred):
     pred = np.clip(pred, 0, None)
@@ -279,8 +308,8 @@ def cls_metrics(y, p):
     if len(y) == 0:
         return {}
     return dict(n=len(y), accuracy=accuracy_score(y, p), balanced_accuracy=balanced_accuracy_score(y, p),
-                macro_f1=f1_score(y, p, labels=SPECIES_7, average="macro", zero_division=0),
-                weighted_f1=f1_score(y, p, labels=SPECIES_7, average="weighted", zero_division=0),
+                macro_f1=f1_score(y, p, labels=CLASSES, average="macro", zero_division=0),
+                weighted_f1=f1_score(y, p, labels=CLASSES, average="weighted", zero_division=0),
                 kappa=cohen_kappa_score(y, p) if len(set(y)) > 1 else np.nan)
 
 
@@ -316,13 +345,23 @@ def main():
                     default=Path("data/intermediate/metsaregister_2022_stand_height_features.parquet"))
     ap.add_argument("--aux-soil", type=Path,
                     default=Path("data/intermediate/metsaregister_2022_stand_soil_features.parquet"))
+    ap.add_argument("--features-table", type=Path, default=None,
+                    help="Per-stand feature table (e.g. data/processed/metsaregister_2022_features_v2.parquet) "
+                         "used instead of --parquet/--aux; it already holds the 10-day means and aux features.")
+    ap.add_argument("--label-set", type=int, choices=(6, 7), default=7,
+                    help="7: HB KS KU LM LV MA MUU. 6: no MUU class; the dominant species is the largest of "
+                         "the six main species, and pure-MUU stands are left out. Composition keeps 7 groups.")
     ap.add_argument("--prefix", default=None,
-                    help="Output file prefix (default s2, or aux with --aux).")
+                    help="Output file prefix (default s2, aux with --aux, fe with --features-table).")
     ap.add_argument("--metrics-only", action="store_true",
                     help="Recompute the evaluation tables from an existing <prefix>_predictions.csv")
     args = ap.parse_args()
     if args.prefix is None:
-        args.prefix = "aux" if args.aux else "s2"
+        args.prefix = "fe" if args.features_table else "aux" if args.aux else "s2"
+        if args.label_set == 6:
+            args.prefix += "6"
+    if args.label_set == 6:
+        CLASSES[:] = SPECIES_7[:6]
     args.out_tables.mkdir(parents=True, exist_ok=True)
     args.out_predictions.mkdir(parents=True, exist_ok=True)
     if args.metrics_only:
@@ -355,16 +394,34 @@ def main():
     meta["stand_type"] = np.where(meta["dominant_share"] >= PURE_THRESHOLD, "single", "mixed")
     meta.loc[~meta["has_label"], "stand_type"] = None
     meta["n_groups_present"] = (Yall > 0).sum(1)
+    if args.label_set == 6:
+        Y6 = np.nan_to_num(Yall[:, :6])
+        has6 = meta["has_label"].to_numpy() & (Y6.sum(1) > 0)
+        log(f"six-class labels: {int((meta['dominant'] == 'MUU').sum()):,} MUU-dominant stands relabelled, "
+            f"{int((meta['has_label'] & ~has6).sum()):,} pure-MUU stands left out")
+        meta["has_label"] = has6
+        meta["dominant"] = np.where(has6, np.array(SPECIES_7[:6], dtype=object)[Y6.argmax(1)], None)
     log(f"labelled stands: {int(meta['has_label'].sum()):,}; single {int((meta['stand_type'] == 'single').sum()):,}, "
         f"mixed {int((meta['stand_type'] == 'mixed').sum()):,}")
 
-    X, usable = load_features(args.parquet, meta["id"].to_numpy())
-    meta["usable_windows"] = usable
-    if args.aux:
+    if args.features_table:
+        X = pd.read_parquet(args.features_table)
+        X["id"] = X["id"].astype(np.int64)
+        X = X.set_index("id").reindex(meta["id"].to_numpy()).reset_index(drop=True)
+        meta["usable_windows"] = X.pop("usable_windows").fillna(0).astype(int).to_numpy()
+        X = X.astype(np.float32)
+        log(f"feature table {args.features_table}: {X.shape[1]} columns")
+    else:
+        X, usable = load_features(args.parquet, meta["id"].to_numpy())
+        meta["usable_windows"] = usable
+    if args.aux and not args.features_table:
         aux = load_aux(args.aux_height, args.aux_soil, meta["id"].to_numpy())
         log(f"aux features: {aux.shape[1]}; missing per column (max) {int(aux.isna().sum().max()):,}")
         X = pd.concat([X, aux], axis=1)
-    X = add_species_signature_features(X)
+    if not args.features_table:  # the table already has (period-averaged) signature features
+        X = add_species_signature_features(X)
+    if X.columns.duplicated().any():
+        raise ValueError(f"duplicate feature names: {X.columns[X.columns.duplicated()].tolist()[:5]}")
     log(f"features: {X.shape}")
 
     lab = meta["has_label"].to_numpy()
@@ -380,12 +437,14 @@ def main():
     pred_dom = np.full(len(meta), None, dtype=object)
     pred_grp = np.full(len(meta), None, dtype=object)
     pred_comp = np.full((len(meta), 7), np.nan, dtype=np.float32)
+    pred_prob = np.full((len(meta), 7), np.nan, dtype=np.float32)
     source = np.full(len(meta), "", dtype=object)
 
     # ---- train-only -> val ----
     log("EXP038 train -> val")
     m = train_hierarchical(X[tr], y[tr], kwargs)
     pred_dom[va], pred_grp[va] = predict_hierarchical(X[va], m)
+    pred_prob[va] = predict_hierarchical_proba(X[va], m)
     del m
     log("EXP076 train -> val")
     cm, ci = fit_composition(X[tr], Y[tr], kwargs)
@@ -401,6 +460,7 @@ def main():
     m = train_hierarchical(X.loc[tv, valid_cols], y[tv], kwargs)
     other = ~va
     pred_dom[other], pred_grp[other] = predict_hierarchical(X.loc[other, valid_cols], m)
+    pred_prob[other] = predict_hierarchical_proba(X.loc[other, valid_cols], m)
     importance = pd.DataFrame({"feature": valid_cols, "importance_stage1": m["stage1"].feature_importances_})
     del m
     log("EXP076 train+val -> test")
@@ -426,6 +486,7 @@ def main():
     for i, s in enumerate(SPECIES_7):
         out[f"true_{s}"] = Y[:, i]
         out[f"exp076_pred_{s}"] = pred_comp[:, i].round(3)
+        out[f"exp038_prob_{s}"] = pred_prob[:, i].round(5)
     P = pred_comp
     out["exp076_pred_dominant"] = np.where(np.isfinite(P).all(1), np.array(SPECIES_7, dtype=object)[np.nan_to_num(P).argmax(1)], None)
     out["exp076_reassignment_error_pp"] = np.abs(Y - P).sum(1) / 2
@@ -508,13 +569,13 @@ def write_metrics(out, args, extra=None):
         for st in ("all", "single", "mixed"):
             mm = np.ones(len(sub), bool) if st == "all" else (sub["stand_type"] == st).to_numpy()
             yt, yp = sub["dominant"][mm], sub["exp038_pred"][mm]
-            pr, rc, f1, sup = precision_recall_fscore_support(yt, yp, labels=SPECIES_7, zero_division=0)
-            for i, s in enumerate(SPECIES_7):
+            pr, rc, f1, sup = precision_recall_fscore_support(yt, yp, labels=CLASSES, zero_division=0)
+            for i, s in enumerate(CLASSES):
                 per_class.append(dict(split=split_name, stand_type=st, species=s, precision=pr[i], recall=rc[i],
                                       f1=f1[i], support=sup[i], predicted=int((yp == s).sum())))
-            cms[f"{split_name}_{st}"] = pd.DataFrame(confusion_matrix(yt, yp, labels=SPECIES_7),
-                                                     index=[f"true_{s}" for s in SPECIES_7],
-                                                     columns=[f"pred_{s}" for s in SPECIES_7])
+            cms[f"{split_name}_{st}"] = pd.DataFrame(confusion_matrix(yt, yp, labels=CLASSES),
+                                                     index=[f"true_{s}" for s in CLASSES],
+                                                     columns=[f"pred_{s}" for s in CLASSES])
     cls_df = pd.DataFrame(rows)
     cls_df = cls_df[["split", "dimension", "value"] + [c for c in cls_df.columns if c not in ("split", "dimension", "value")]]
     comp_df = pd.DataFrame(comp_rows)
