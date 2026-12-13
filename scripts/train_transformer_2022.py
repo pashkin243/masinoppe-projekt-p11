@@ -53,6 +53,20 @@ def windows(year=2025):
 WINDOWS = windows()
 
 
+STATIC_GROUPS = ("height", "elevation", "soil", "derived")
+
+
+def static_group(col):
+    """Which data source a stand-level column comes from (for ablations)."""
+    if col.startswith(("height_", "canopy_")):
+        return "height"
+    if col.startswith("elevation_"):
+        return "elevation"
+    if col.startswith("soil_") or col in ("sand1", "silt1", "clay1", "soc1"):
+        return "soil"
+    return "derived"  # seasonal means, signatures and season statistics from Sentinel-2
+
+
 def load_sequences(parquet, ids):
     pos_index = pd.Index(ids)
     win_index = {w: i for i, w in enumerate(WINDOWS)}
@@ -114,6 +128,12 @@ def main():
     ap.add_argument("--heads", type=int, default=4)
     ap.add_argument("--comp-weight", type=float, default=1.0)
     ap.add_argument("--limit", type=int, default=0, help="Use only the first N stands (smoke test).")
+    ap.add_argument("--static", default="all",
+                    help="Stand-level inputs: 'all', 'none', or a comma list of " + ", ".join(STATIC_GROUPS) +
+                         " (height = canopy height, elevation = terrain, soil = soil map, derived = seasonal and "
+                         "signature features computed from Sentinel-2).")
+    ap.add_argument("--train-fraction", type=float, default=1.0,
+                    help="Train on this random share of the training stands (learning curve); val and test unchanged.")
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--classes", type=int, choices=(6, 7, 10), default=7,
                     help="6: no MUU class (label = largest of the six main species, pure-MUU stands left out). "
@@ -153,8 +173,14 @@ def main():
     feat = pd.read_parquet(args.features)
     feat["id"] = feat["id"].astype(np.int64)
     static_cols = [c for c in feat.columns if c != "id" and not c[-10:].replace("_", "").isdigit()]
+    groups = set(STATIC_GROUPS) if args.static == "all" else set() if args.static == "none" else set(args.static.split(","))
+    if groups - set(STATIC_GROUPS):
+        ap.error(f"unknown --static group(s): {sorted(groups - set(STATIC_GROUPS))}")
+    static_cols = [c for c in static_cols if static_group(c) in groups]
     S = feat.set_index("id")[static_cols].reindex(ids).to_numpy(np.float32)
     del feat
+    if not static_cols:  # sequence only: one constant column keeps the model unchanged
+        S = np.zeros((len(ids), 1), dtype=np.float32)
     med = np.nanmedian(S[tr], axis=0)
     med = np.where(np.isfinite(med), med, 0)
     S = np.where(np.isfinite(S), S, med)
@@ -168,6 +194,9 @@ def main():
                 torch.from_numpy(shares[mask]).to(dev))
 
     trm = tr & keep
+    if args.train_fraction < 1:
+        pick = np.random.default_rng(args.seed).random(len(trm)) < args.train_fraction
+        trm &= pick
     data_tr = to_dev(trm)
     data = {"val": to_dev(va), "test": to_dev(te)}
     # Stands with no window at all still need a valid attention mask.
@@ -245,7 +274,8 @@ def main():
         rows.append(part)
     pd.concat(rows).to_parquet(args.out_predictions, index=False)
     info = dict(model="TemporalTransformer", classes=classes, target=target, best_epoch=best_epoch, best_val_accuracy=best,
-                history=history, static_features=len(static_cols), sequence_features=SEQ_COLS,
+                history=history, static_features=len(static_cols), static_groups=sorted(groups),
+                train_fraction=args.train_fraction, sequence_features=SEQ_COLS,
                 stands=dict(train=int(trm.sum()), val=int(va.sum()), test=int(te.sum())),
                 params=vars(args) | {"device": str(dev)}, training_seconds=round(time.time() - t0))
     args.out_run.write_text(json.dumps(info, indent=2, default=str), encoding="utf-8")

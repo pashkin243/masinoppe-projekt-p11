@@ -41,6 +41,8 @@ rebuilt on any machine with an NVIDIA GPU, without the TreeSpecies checkout.
    python scripts/reproduce_2022.py                  # final model: ~45 min on an RTX 2070S
    python scripts/reproduce_2022.py --with-xgboost   # + XGBoost comparison: ~1 h more
    python scripts/reproduce_2022.py --all            # + 7- and 10-class models
+   python scripts/reproduce_2022.py --experiments    # + input ablation and learning curve: ~35 min
+   python scripts/experiments_2022.py --seeds 42 1 2 --size both   # those experiments in full: ~5 h
    ```
    It skips steps whose output already exists, and ends by printing the test scores next to the
    committed ones. GPU training isn't bit-for-bit deterministic, so expect differences of about
@@ -71,6 +73,7 @@ which takes hours. Results and method: [models_2022_report.md](analysis/metsareg
 | `scripts/train_transformer_2022.py` | Temporal Transformer on all 2022 stands (`--classes 6` drops MUU) |
 | `scripts/evaluate_2022_models.py` | Score all 2022 models on the same stands and build the ensemble |
 | `scripts/robustness_2022.py` | Seed spread, confidence intervals, like-for-like XGBoost and the ten-class model |
+| `scripts/experiments_2022.py` | Transformer input ablation (soil, height, …) and learning curve; quick or full |
 | `scripts/reproduce_2022.py` | Runs all of the above in order (see "Reproducing the 2022 results") |
 
 Large data files are not in git; see the data tables in the documents above.

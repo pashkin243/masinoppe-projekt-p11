@@ -113,6 +113,36 @@ This setup adds willow (RE), ash (SA), oak (TA) and maple (VA) as classes. The l
 
 Oak is found fairly often, but most oak predictions are wrong. The ten-class model is worth using only if these species matter to the end user, and then with a confidence threshold. Table: `robustness_tf10_per_species.csv`, `robustness_tf10_vs_tf6.csv`.
 
+## 5. How much do the extra data help? (quick version)
+
+`scripts/experiments_2022.py`, one Transformer (width 64, seed 42), six classes, test split. Seeds move one model by about ±0.15 points, so smaller differences are noise. The full version (three seeds, both sizes, ~5 h) is `python scripts/experiments_2022.py --seeds 42 1 2 --size both`; it reuses these runs and trains only what is missing.
+
+**Inputs added to the Sentinel-2 sequence (`experiments_ablation.csv`):**
+
+| Inputs | Validation | Test | Composition error (pp) |
+|---|---:|---:|---:|
+| Sentinel-2 sequence only | 78.0 % | 77.7 % | 23.9 |
+| + seasonal and signature features | 78.0 % | 77.7 % | 23.7 |
+| + soil (on top of the seasonal features) | 77.9 % | 77.6 % | 23.6 |
+| + canopy height and elevation (on top of the seasonal features) | 78.6 % | 78.3 % | 22.9 |
+| All inputs | 78.7 % | 78.3 % | 23.0 |
+
+- **The Sentinel-2 sequence alone gives 77.7 %.** The Transformer learns most of what the seasonal and signature features encode, so they add nothing.
+- **Canopy height adds about 0.6 points and 0.7 pp composition error.** It helps most for black alder (+4.3 points), aspen (+3.7), young stands (N, +1.3) and pole stands (L, +1.1).
+- **Soil adds nothing measurable** (within the seed spread).
+- For comparison, canopy height and soil gave XGBoost +1.2 points: it gets less out of the raw time series.
+
+**Learning curve (`experiments_learning_curve.csv`):**
+
+| Training stands | Validation | Test | Composition error (pp) |
+|---|---:|---:|---:|
+| 10 % (~49,000) | 75.2 % | 74.9 % | 26.2 |
+| 25 % (~122,000) | 77.0 % | 76.8 % | 24.7 |
+| 50 % (~244,000) | 78.0 % | 77.7 % | 23.8 |
+| 100 % (488,044) | 78.7 % | 78.3 % | 23.0 |
+
+Each doubling of the training data adds less: +1.9, +0.9, then +0.7 points. Another doubling would add roughly half a point, so more labels of the same kind aren't the main lever; different information (a second year of imagery, cleaner labels) is.
+
 ## Caveats
 
 - **Training data differ.** XGBoost's test model is trained on train + validation (the EXP038 protocol), and the Transformers on train only, with the epoch chosen on validation. This favours XGBoost.
@@ -143,6 +173,7 @@ done
 python scripts/evaluate_2022_models.py --classes 7
 python scripts/evaluate_2022_models.py --classes 6
 python scripts/robustness_2022.py
+python scripts/experiments_2022.py                    # quick ablation and learning curve
 ```
 
 The Transformer needs PyTorch with CUDA (`pip install torch --index-url https://download.pytorch.org/whl/cu128`).

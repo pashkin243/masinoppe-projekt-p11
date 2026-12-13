@@ -5,6 +5,7 @@ Run from the repository root, in the project environment (requirements-2022.txt)
     python scripts/reproduce_2022.py                  # final model only: ~45 min on an RTX 2070S
     python scripts/reproduce_2022.py --with-xgboost   # + the XGBoost comparison: ~1 h more
     python scripts/reproduce_2022.py --all            # + 7- and 10-class models
+    python scripts/reproduce_2022.py --experiments    # + input ablation and learning curve: ~35 min
 
 Needs these inputs (the first is not in git; ask the team for it):
   data/intermediate/metsaregister_2022_sentinel2_split.parquet   (2.5 GB)
@@ -54,6 +55,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--with-xgboost", action="store_true", help="Also train the XGBoost comparison models.")
     ap.add_argument("--all", action="store_true", help="Also the 7-class and 10-class models.")
+    ap.add_argument("--experiments", action="store_true",
+                    help="Also the input ablation and learning curve (scripts/experiments_2022.py, quick "
+                         "version: one seed; run that script with --seeds 42 1 2 --size both for the full one).")
     ap.add_argument("--device", default="cuda", help="XGBoost device: cuda (default) or cpu.")
     ap.add_argument("--force", action="store_true", help="Rerun steps whose output already exists.")
     args = ap.parse_args()
@@ -87,6 +91,8 @@ def main():
                   ("Evaluate 7 classes", None, ["scripts/evaluate_2022_models.py", "--classes", "7"])]
     steps += [("Evaluate 6 classes", None, ["scripts/evaluate_2022_models.py", "--classes", "6"]),
               ("Robustness", None, ["scripts/robustness_2022.py"])]
+    if args.experiments:
+        steps += [("Input ablation and learning curve", None, ["scripts/experiments_2022.py"])]
 
     (ROOT / O).mkdir(parents=True, exist_ok=True)
     t0 = time.time()

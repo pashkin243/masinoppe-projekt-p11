@@ -1,0 +1,5 @@
+setting,size,val_accuracy_mean,val_accuracy_std,val_accuracy_count,val_macro_f1_mean,val_macro_f1_std,val_macro_f1_count,val_composition_error_pp_mean,val_composition_error_pp_std,val_composition_error_pp_count,test_accuracy_mean,test_accuracy_std,test_accuracy_count,test_macro_f1_mean,test_macro_f1_std,test_macro_f1_count,test_composition_error_pp_mean,test_composition_error_pp_std,test_composition_error_pp_count
+10 % of training stands,small,75.157,,1,0.711,,1,26.053,,1,74.894,,1,0.706,,1,26.191,,1
+100 % of training stands,small,78.701,,1,0.754,,1,22.707,,1,78.332,,1,0.746,,1,22.946,,1
+25 % of training stands,small,77.019,,1,0.733,,1,24.566,,1,76.749,,1,0.728,,1,24.736,,1
+50 % of training stands,small,78.03,,1,0.744,,1,23.6,,1,77.656,,1,0.738,,1,23.823,,1

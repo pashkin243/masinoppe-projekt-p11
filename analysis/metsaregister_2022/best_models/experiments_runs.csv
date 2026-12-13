@@ -1,0 +1,10 @@
+group,setting,size,seed,file,val_accuracy,val_macro_f1,val_composition_error_pp,test_accuracy,test_macro_f1,test_composition_error_pp
+ablation,1 Sentinel-2 sequence only,small,42,outputs\metsaregister_2022\experiments\ablation_1_small_s42_predictions.parquet,77.97002488281927,0.7450591318511544,23.701334,77.66215342623187,0.7383253985949607,23.852644
+ablation,2 + seasonal and signature features,small,42,outputs\metsaregister_2022\experiments\ablation_2_small_s42_predictions.parquet,77.96906043245954,0.745428598459062,23.503075,77.68639563281138,0.7390578376153064,23.65455
+ablation,3 + canopy height and elevation,small,42,outputs\metsaregister_2022\experiments\ablation_3_small_s42_predictions.parquet,78.54580174758405,0.7507584944185215,22.721489,78.26641287171383,0.7447981411269696,22.90534
+ablation,4 + soil (no height),small,42,outputs\metsaregister_2022\experiments\ablation_4_small_s42_predictions.parquet,77.85332638929074,0.7431699577939949,23.467335,77.61815831058756,0.7381719130798275,23.618118
+ablation,5 all inputs,small,42,outputs\metsaregister_2022\tf6_predictions.parquet,78.70107825550218,0.7538823102929171,22.706947,78.33195661542882,0.7458475495033406,22.945608
+learning_curve,10 % of training stands,small,42,outputs\metsaregister_2022\experiments\learning_curve_10_small_s42_predictions.parquet,75.15672318345776,0.7109984229945058,26.053377,74.89405257865249,0.7056762401992599,26.191017
+learning_curve,100 % of training stands,small,42,outputs\metsaregister_2022\tf6_predictions.parquet,78.70107825550218,0.7538823102929171,22.706947,78.33195661542882,0.7458475495033406,22.945608
+learning_curve,25 % of training stands,small,42,outputs\metsaregister_2022\experiments\learning_curve_25_small_s42_predictions.parquet,77.01907682811566,0.7328216343779429,24.565948,76.74903031173682,0.7277379692600844,24.7363
+learning_curve,50 % of training stands,small,42,outputs\metsaregister_2022\experiments\learning_curve_50_small_s42_predictions.parquet,78.02982080512317,0.7438673919021214,23.599606,77.65586840971125,0.7378785734053439,23.823362
