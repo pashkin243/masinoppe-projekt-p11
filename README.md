@@ -13,6 +13,7 @@ forest stands (Metsaregister).
 | [METSAREGISTER_2022_PIPELINE.md](METSAREGISTER_2022_PIPELINE.md) | All 2022+ Metsaregister stands: download, duplicate handling, subregion split, Sentinel-2 download and merge |
 | [sentinel2_stand_species_dataset.md](sentinel2_stand_species_dataset.md) | Stand species dataset built from the downloads, PCA inputs, model training |
 | [analysis/HANDOFF.md](analysis/HANDOFF.md) | Benchmark reports |
+| [analysis/temporal_nn_benchmarks.md](analysis/temporal_nn_benchmarks.md) | Matched CNN, GRU and Transformer benchmarks on the original 2025 stands |
 | [analysis/metsaregister_2022/](analysis/metsaregister_2022/README.md) | All 2022+ stands: download validation, elevation/canopy-height/soil features, best models retrained and scored |
 
 `checkpoint.txt` describes the earlier CDSE Statistical API downloader

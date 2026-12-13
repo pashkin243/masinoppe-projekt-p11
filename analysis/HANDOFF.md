@@ -6,6 +6,7 @@
 | --- | --- | --- |
 | [Historical Sentinel-2 benchmark](historical_s2_report.md) | Original 2025 Subregion 2 downloads | Start with the original scores without height and soil. The paired columns compare old and refreshed inputs on the same stands. |
 | [Estonia evaluation](estonia_report.md) | Refreshed 2025 Sentinel-2 export, with test stands in Subregions 1–4 | Compare the saved-model scores with available height and soil, Sentinel-2 alone, and the PCA refits. |
+| [Local neural-network experiments](temporal_nn_benchmarks.md) | Original 2025 cohort, with 41,974 stands in the matched feature comparison | CNN, GRU, Transformer and fixed-ensemble results; Transformer leads on macro F1. |
 
 Both downloads cover the 2025 season. Subregion 5 has training observations only, and the refreshed export has no observations in Subregions 6–8. See the [coverage table](estonia_coverage.csv), [dominant-species breakdown](estonia_dominant_by_species.csv), and [composition breakdown](estonia_composition_by_species.csv).
 
