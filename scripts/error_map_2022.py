@@ -54,21 +54,53 @@ def centroids(stands: Path) -> pd.DataFrame:
     return c
 
 
+SP6 = ["HB", "KS", "KU", "LM", "LV", "MA"]
+CV = Path("outputs/metsaregister_2022/cv")
+
+
+def load_predictions(source: str, split: str) -> pd.DataFrame:
+    """id, subregion, dominant, pred for the stands the map scores.
+
+    final: the final model (six-Transformer average) on its unseen stands
+    (validation + test, or test only). cv: spatial cross-validation
+    (scripts/train_transformer_2022.py --cv-fold 0..4), one Transformer per
+    fold; every labelled stand is predicted by the fold model that never saw it.
+    """
+    if source == "final":
+        p = pd.read_parquet(PRED)
+        splits = ["val", "test"] if split == "val+test" else ["test"]
+        p = p[p.dataset_split.isin(splits)]
+        return p.rename(columns={"ensemble_pred": "pred"})[["id", "subregion", "dominant", "pred"]]
+    files = sorted(CV.glob("fold*_predictions.parquet"))
+    if not files:
+        raise SystemExit(f"no cross-validation predictions in {CV}")
+    d = pd.concat([pd.read_parquet(f) for f in files])
+    d = d[d.dataset_split == "test"]
+    if d.id.duplicated().any():
+        raise SystemExit("a stand is predicted by more than one fold")
+    d["pred"] = np.array(SP6)[d[[f"tf_prob_{s}" for s in SP6]].to_numpy().argmax(1)]
+    lab = pd.read_parquet("data/intermediate/metsaregister_2022_labels.parquet",
+                          columns=["id", "subregion", "dominant6"]).rename(columns={"dominant6": "dominant"})
+    return d[["id", "pred"]].merge(lab, on="id")[["id", "subregion", "dominant", "pred"]]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--stands", type=Path, default=TREESPECIES / "data/processed/Metsaregister_2022_valid_unique.gpkg")
     ap.add_argument("--cell-km", type=float, default=10)
     ap.add_argument("--min-stands", type=int, default=50)
     ap.add_argument("--split", choices=("val+test", "test"), default="val+test")
+    ap.add_argument("--source", choices=("final", "cv"), default="final",
+                    help="final: the final model on its unseen stands; cv: spatial cross-validation, all stands "
+                         "(outputs get the suffix _cv).")
     ap.add_argument("--plain", action="store_true",
                     help="Map and legend only, no title or notes (for a slide): accuracy_map_2022_slide.png.")
     args = ap.parse_args()
 
     c = centroids(args.stands)
-    p = pd.read_parquet(PRED)
-    splits = ["val", "test"] if args.split == "val+test" else ["test"]
-    p = p[p.dataset_split.isin(splits)].merge(c, on="id", how="inner")
-    p["ok"] = p.ensemble_pred == p.dominant
+    sfx = "_cv" if args.source == "cv" else ""
+    p = load_predictions(args.source, args.split).merge(c, on="id", how="inner")
+    p["ok"] = p.pred == p.dominant
     overall = p.ok.mean() * 100
     size = args.cell_km * 1000
     p["cx"] = (np.floor(p.x / size) + 0.5) * size
@@ -77,7 +109,7 @@ def main():
     cells["accuracy"] *= 100
     shown = cells[cells.stands >= args.min_stands].copy()
     OUT.mkdir(parents=True, exist_ok=True)
-    shown.round(2).to_csv(OUT / "accuracy_map_cells.csv", index=False)
+    shown.round(2).to_csv(OUT / f"accuracy_map_cells{sfx}.csv", index=False)
 
     # Bins: a neutral band of +-2.5 points around the overall accuracy, then
     # 5-point steps outwards (3 per side).
@@ -103,7 +135,7 @@ def main():
     west, rest = sub.get("Subregion1", np.nan), sub.drop("Subregion1", errors="ignore")
     pct = lambda v: f"{v:.0f}"
     if args.plain:
-        out = OUT / "accuracy_map_2022_slide.png"
+        out = OUT / f"accuracy_map_2022{sfx}_slide.png"
         fig.savefig(out, facecolor=PAPER, bbox_inches="tight", pad_inches=0.1)
         print(f"wrote {out}")
         return
@@ -112,9 +144,13 @@ def main():
     what = "valideerimis- ja testieraldised" if args.split == "val+test" else "testieraldised"
     n = f"{len(p):,}".replace(",", " ")
     avg = f"{overall:.1f}".replace(".", ",")
-    fig.text(0.04, 0.915, f"Peamise liigi täpsus 10 km ruutude kaupa. Lõplik mudel, {what}, mida mudel treeningul ei "
-             f"näinud ({n}); keskmine {avg} %. Ruudud, kus vähemalt {args.min_stands} eraldist.",
-             fontsize=11, color=QUIET)
+    if args.source == "cv":
+        line = (f"Peamise liigi täpsus 10 km ruutude kaupa, kõik {n} eraldist. Ristvalideerimine: iga eraldist ennustas "
+                f"Transformer, mis seda treeningul ei näinud; keskmine {avg} %.")
+    else:
+        line = (f"Peamise liigi täpsus 10 km ruutude kaupa. Lõplik mudel, {what}, mida mudel treeningul ei "
+                f"näinud ({n}); keskmine {avg} %. Ruudud, kus vähemalt {args.min_stands} eraldist.")
+    fig.text(0.04, 0.915, line, fontsize=11, color=QUIET)
     labels = [f"alla {edges[0]:.0f} %", f"{edges[0]:.0f}–{edges[1]:.0f} %", f"{edges[1]:.0f}–{edges[2]:.0f} %",
               f"{edges[2]:.0f}–{edges[3]:.0f} % (keskmine)", f"{edges[3]:.0f}–{edges[4]:.0f} %",
               f"{edges[4]:.0f}–{edges[5]:.0f} %", f"üle {edges[5]:.0f} %"]
@@ -129,7 +165,7 @@ def main():
              fontsize=9, color=QUIET)
     fig.text(0.04, 0.025, f"Hallid täpid: kõik 703 502 eraldist. {len(shown)} ruutu, neist alla keskmise {worse} ja üle "
              f"keskmise {better}. Allikas: masinoppe-projekt-p11, scripts/error_map_2022.py", fontsize=9, color=QUIET)
-    out = OUT / "accuracy_map_2022.png"
+    out = OUT / f"accuracy_map_2022{sfx}.png"
     fig.savefig(out, facecolor=PAPER, bbox_inches="tight", pad_inches=0.3)
     print(f"wrote {out}: {len(shown)} squares of {len(cells)}, overall {overall:.2f} %")
     print(shown.accuracy.describe().round(1).to_string())

@@ -75,7 +75,12 @@ Across subregions, accuracy ranges from 78.3 % (Subregion 2) to 84.3 % (Subregio
 
 **Map (`figures/accuracy_map_2022.png`, `scripts/error_map_2022.py`).** Accuracy on a 10 km grid, using the 215,062 validation and test stands (the final model's Transformers never trained on either), squares with at least 50 stands. The islands (Subregion 1: Saaremaa, Hiiumaa, Muhu) are clearly better, 84 % against 78–80 % in every mainland subregion; they also have more single-species stands (52 % against 40–50 %). On the mainland, better and worse squares are mixed, with no region where the model fails systematically. Squares hold about 500 stands each, so chance alone moves them by about ±2 points; the observed spread is ±4.
 
-![Accuracy by 10 km square](figures/accuracy_map_2022.png) Accuracy rises with the number of usable 10-day windows: 72.5 % with 12 or fewer, 84.0 % with 22 or more.
+![Accuracy by 10 km square](figures/accuracy_map_2022.png)
+
+**Whole-country maps from spatial cross-validation.** To cover every stand honestly, the labelled stands were split into 5 folds by 5 km block (seed 42) and one Transformer (width 64) was trained per fold on the other four (`train_transformer_2022.py --cv-fold 0..4`, ~4 min each). Every stand is then predicted by a model that never saw it. Out-of-fold accuracy is 78.3 % over 702,617 stands, matching a single Transformer on the test split (78.3 %).
+- `figures/accuracy_map_2022_cv.png` (`error_map_2022.py --source cv`): the same accuracy map for all 509 squares with at least 50 stands. Islands 81 %, mainland subregions 77–79 %; same pattern as above.
+- `figures/species_map_2022.png` (`species_map_2022.py`): every stand coloured by its predicted species.
+- `figures/species_errors_map_2022.png`: the 152,736 wrong predictions (21.7 %), predicted species on the left and register species on the right. 40 % of the errors are stands that are birch in the register; the commonest are birch → spruce (18,244), spruce → birch (12,789) and birch → aspen (12,746). Counts by species pair: `figures/species_errors_table.csv`. Accuracy rises with the number of usable 10-day windows: 72.5 % with 12 or fewer, 84.0 % with 22 or more.
 
 **Per species (final model, test):**
 

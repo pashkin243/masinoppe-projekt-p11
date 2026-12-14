@@ -67,6 +67,17 @@ def static_group(col):
     return "derived"  # seasonal means, signatures and season statistics from Sentinel-2
 
 
+def cv_folds(ids, centroids, k, seed=42):
+    """Fold per stand: 5 km blocks of the stand centroid, blocks shuffled into k folds."""
+    c = pd.read_parquet(centroids).set_index("id").reindex(ids)
+    if c.x.isna().any():
+        raise ValueError(f"{int(c.x.isna().sum())} stands have no centroid in {centroids}")
+    block = (np.floor(c.x / 5000).astype(np.int64) * 100_000 + np.floor(c.y / 5000).astype(np.int64)).to_numpy()
+    uniq = np.unique(block)
+    order = np.random.default_rng(seed).permutation(len(uniq))
+    return (order % k)[np.searchsorted(uniq, block)]
+
+
 def load_sequences(parquet, ids):
     pos_index = pd.Index(ids)
     win_index = {w: i for i, w in enumerate(WINDOWS)}
@@ -188,6 +199,13 @@ def main():
                     help="Stand-level inputs: 'all', 'none', or a comma list of " + ", ".join(STATIC_GROUPS) +
                          " (height = canopy height, elevation = terrain, soil = soil map, derived = seasonal and "
                          "signature features computed from Sentinel-2).")
+    ap.add_argument("--cv-fold", type=int, default=None,
+                    help="Spatial cross-validation: predict fold K (all its labelled stands), train on the other "
+                         "folds; the other folds' validation stands pick the epoch. Folds are 5 km blocks "
+                         "(as in the shared split), assigned at random with seed 42.")
+    ap.add_argument("--cv-folds", type=int, default=5)
+    ap.add_argument("--centroids", type=Path, default=Path("outputs/metsaregister_2022/stand_centroids.parquet"),
+                    help="Stand centroids for --cv-fold (written by scripts/error_map_2022.py).")
     ap.add_argument("--train-fraction", type=float, default=1.0,
                     help="Train on this random share of the training stands (learning curve); val and test unchanged.")
     ap.add_argument("--seed", type=int, default=42)
@@ -216,6 +234,11 @@ def main():
     y = lab[target].map({s: i for i, s in enumerate(classes)}).to_numpy(np.int64)
     shares = lab[SPECIES_7].to_numpy(np.float32) / 100.0
     tr, va, te = split == "train", split == "val", split == "test"
+    if args.cv_fold is not None:
+        fold = cv_folds(ids, args.centroids, args.cv_folds)
+        out_fold = fold == args.cv_fold
+        tr, va, te = ~out_fold & (split != "val"), ~out_fold & (split == "val"), out_fold
+        log(f"cross-validation fold {args.cv_fold}/{args.cv_folds}: predicting {te.sum():,} stands")
     log(f"stands: train {tr.sum():,} val {va.sum():,} test {te.sum():,}")
 
     seq = load_sequences(args.sentinel2, ids)
