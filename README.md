@@ -1,7 +1,18 @@
-# masinoppe-projekt-p11
+# Tree species in Estonian forests from satellite data
 
-Tree species / stand composition from Sentinel-2 time series for Estonian
-forest stands (Metsaregister).
+We predict the main tree species of a forest stand from a season of Sentinel-2 satellite images. The labels come from the Estonian forest register (Metsaregister): about 700,000 stands inventoried in 2022 or later.
+
+![Predicted main tree species of every stand](analysis/metsaregister_2022/figures/species_map_2022.png)
+
+| Model (6 species, same 111,376 test stands) | Accuracy | Macro F1 |
+| --- | ---: | ---: |
+| XGBoost, same satellite measurements | 72.6 % | 0.681 |
+| One Transformer (width 128, mean of 3 seeds) | 78.7 % | 0.748 |
+| **Average of six Transformers (final)** | **79.4 %** | **0.758** |
+
+Models were chosen on a separate validation set. Method, confidence intervals and limitations: [models_2022_report.md](analysis/metsaregister_2022/models_2022_report.md).
+
+Team project for the machine learning course at the University of Tartu.
 
 ## Documentation
 
